@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-13T04:16:05+07:00",
-  "notes": "2.11.0: Cloud Screen new look - day / night / auto colours, smooth Inter fonts, icon dock, battery cards",
+  "updated": "2026-12-01T06:26:34+07:00",
+  "notes": "Cloud Screen 2.11.1: one screen = one account (the screen tells the cloud its hardware id). Looks the same as 2.11.0.",
   "boards": {
     "s3": {
       "version": "2.10.1",
@@ -29,16 +29,16 @@
       "title": "CYD 3.5\" (BMS screen)"
     },
     "cloudscreen": {
-      "version": "2.11.0",
-      "url": "fw/2.11.0/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
-      "size": 1555984,
-      "sha256": "a920e5778a1b1de03fc4eae9db5019a18d67df60de48652452847e9d6fc571ee",
+      "version": "2.11.1",
+      "url": "fw/2.11.1/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
+      "size": 1556048,
+      "sha256": "2ab98b3b1e591c37677986f8cce3d6c805135ef8436e476fcf1827a06abab06d",
       "install": {
-        "url": "fw/2.11.0/BATTLAB_CLOUDSCREEN_INSTALL.bin",
-        "size": 1621520,
-        "sha256": "a4efe29be9fe5d1d1cd919dc796d904c741ca7fedfa5e0ed352377c5bb30b005"
+        "url": "fw/2.11.1/BATTLAB_CLOUDSCREEN_INSTALL.bin",
+        "size": 1621584,
+        "sha256": "26d37b6facb6aabf638e541f8069503a2efb9a4d160654464a3e3c024700f59f"
       },
-      "webtools": "fw/2.11.0/webtools-cloudscreen.json",
+      "webtools": "fw/2.11.1/webtools-cloudscreen.json",
       "title": "Cloud Screen (CYD 3.5\")"
     },
     "es3c40": {
@@ -55,20 +55,48 @@
       "title": "ES3C40 4.0\" (BMS screen, S3)"
     },
     "cloudscreen_es3c40": {
-      "version": "2.11.0",
-      "url": "fw/2.11.0/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
-      "size": 1501552,
-      "sha256": "08729b4570222f1869ca20c2c991c6c9c24ffb0abdae02c0ea67dbbca058e612",
+      "version": "2.11.1",
+      "url": "fw/2.11.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
+      "size": 1501632,
+      "sha256": "270289501b733fc70ec659c6e7d70d2c608212bc002cccf02b1887d2ee06328a",
       "install": {
-        "url": "fw/2.11.0/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin",
-        "size": 1567088,
-        "sha256": "9147ec170c67e8d72ba58b0499c738aa253842281779430139bfad1c328ed31f"
+        "url": "fw/2.11.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin",
+        "size": 1567168,
+        "sha256": "17c3cf88b09fc158233018076628d70e7cbcf49080ec8ec9c336dfb2ec94fe6c"
       },
-      "webtools": "fw/2.11.0/webtools-cloudscreen_es3c40.json",
+      "webtools": "fw/2.11.1/webtools-cloudscreen_es3c40.json",
       "title": "Cloud Screen (ES3C40 4.0\")"
     }
   },
   "history": [
+    {
+      "version": "2.11.1",
+      "date": "2026-12-01",
+      "notes": "Cloud Screen 2.11.1: one screen = one account (the screen tells the cloud its hardware id). Looks the same as 2.11.0.",
+      "zip": null,
+      "boards": {
+        "s3": {
+          "app": "fw/2.10.1/BATTLAB_S3_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_S3_BLEFIX_INSTALL.bin"
+        },
+        "cyd35": {
+          "app": "fw/2.10.1/BATTLAB_CYD35_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_CYD35_INSTALL.bin"
+        },
+        "cloudscreen": {
+          "app": "fw/2.11.1/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
+          "install": "fw/2.11.1/BATTLAB_CLOUDSCREEN_INSTALL.bin"
+        },
+        "es3c40": {
+          "app": "fw/2.10.1/BATTLAB_ES3C40_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_ES3C40_INSTALL.bin"
+        },
+        "cloudscreen_es3c40": {
+          "app": "fw/2.11.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
+          "install": "fw/2.11.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin"
+        }
+      }
+    },
     {
       "version": "2.11.0",
       "date": "2026-11-13",
@@ -145,29 +173,6 @@
         "cloudscreen": {
           "app": "fw/2.9.3/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
           "install": "fw/2.9.3/BATTLAB_CLOUDSCREEN_INSTALL.bin"
-        }
-      }
-    },
-    {
-      "version": "2.9.2",
-      "date": "2026-11-04",
-      "notes": "จับคู่บลูทูธ RS485 ไม่พึ่งชื่อ (รองรับลูกเปลี่ยนชื่อ) + ยืนยันลูกด้วยข้อมูล RS485 — เฉพาะบอร์ด S3",
-      "zip": {
-        "url": "fw/2.9.2/BATTLAB_v2.9.2_READY_TO_FLASH.zip",
-        "size": 17013782
-      },
-      "boards": {
-        "s3": {
-          "app": "fw/2.9.2/BATTLAB_S3_APP_UPDATE.bin",
-          "install": "fw/2.9.2/BATTLAB_S3_BLEFIX_INSTALL.bin"
-        },
-        "cyd35": {
-          "app": "fw/2.9.1/BATTLAB_CYD35_APP_UPDATE.bin",
-          "install": "fw/2.9.1/BATTLAB_CYD35_INSTALL.bin"
-        },
-        "cloudscreen": {
-          "app": "fw/2.8.8/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
-          "install": "fw/2.8.8/BATTLAB_CLOUDSCREEN_INSTALL.bin"
         }
       }
     }
