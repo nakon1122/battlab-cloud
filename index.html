@@ -1518,12 +1518,12 @@ function svRender(dev){const c=$('svCard'),s=SV[dev.id];if(!c||!s||c.dataset.k!=
  h+='<div class="svToday"><div class="svB save"><span>ประหยัดได้วันนี้</span><b>'+B(t.save)+'</b><small>ใช้ไฟโซลาร์/แบต '+K(t.free)+' kWh</small></div><div class="svB cost"><span>ค่าซื้อไฟวันนี้</span><b>'+B(t.cost)+'</b><small>ซื้อ '+K(t.gi)+' kWh'+(t.go>0.05?' · ขาย '+K(t.go)+' kWh':'')+'</small></div></div>';
  h+='<div class="svSplit" title="สัดส่วนไฟบ้านวันนี้"><i class="s" style="width:'+pct+'%"></i><i class="c" style="width:'+(100-pct)+'%"></i></div><div class="svLeg small"><span><i class="s"></i>ไม่ต้องซื้อ '+pct+'%</span><span><i class="c"></i>ซื้อจากการไฟฟ้า '+(100-pct)+'%</span><span class="muted">ถ้าไม่มีโซลาร์ วันนี้ต้องจ่าย '+B(t.full)+'</span></div>';
  const life=all.reduce((a,d)=>a+d.save,0),since=all[0].d;
- h+='<div class="svLife"><span>ประหยัดสะสมตั้งแต่ '+since.getDate()+' '+SV_TH_M[since.getMonth()]+' '+String(since.getFullYear()+543).slice(-2)+'</span><b>'+B(life)+'</b></div>';
- const RG=[[7,'7 วัน'],[30,'30 วัน'],[90,'90 วัน'],[365,'1 ปี'],[0,'ทั้งหมด']];
+ h+='<div class="svLife"><span>ประหยัดสะสม '+(all.length>=180?'180 วันล่าสุด':'ตั้งแต่ ')+(all.length>=180?'':since.getDate()+' '+SV_TH_M[since.getMonth()]+' '+String(since.getFullYear()+543).slice(-2))+'</span><b>'+B(life)+'</b></div>';
+ const RG=[[7,'7 วัน'],[30,'30 วัน'],[90,'90 วัน'],[180,'180 วัน (รายเดือน)']];
  h+='<div class="svRange" role="group" aria-label="ช่วงเวลา">'+RG.map(r=>'<button type="button" data-svn="'+r[0]+'" class="'+(s.nv===r[0]?'on':'')+'">'+r[1]+'</button>').join('')+'</div>';
- const monthly=s.nv===365||s.nv===0;let D;
+ const monthly=s.nv===180;let D;
  if(!monthly)D=all.filter(d=>(t0-d.d)/86400e3<s.nv).map(d=>Object.assign({lab:d.d.getDate()+'/'+(d.d.getMonth()+1),title:d.d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})},d));
- else{const from=s.nv?new Date(t0.getFullYear()-1,t0.getMonth()+1,1):new Date(0),m={};all.filter(d=>d.d>=from).forEach(d=>{const k=d.d.getFullYear()*12+d.d.getMonth(),e=m[k]||(m[k]={k,ld:0,gi:0,go:0,free:0,save:0,cost:0,full:0,n:0});['ld','gi','go','free','save','cost','full'].forEach(f=>e[f]+=d[f]);e.n++});
+ else{const from=new Date(t0.getTime()-179*86400e3),m={};all.filter(d=>d.d>=from).forEach(d=>{const k=d.d.getFullYear()*12+d.d.getMonth(),e=m[k]||(m[k]={k,ld:0,gi:0,go:0,free:0,save:0,cost:0,full:0,n:0});['ld','gi','go','free','save','cost','full'].forEach(f=>e[f]+=d[f]);e.n++});
   D=Object.values(m).sort((a,b)=>a.k-b.k).map(e=>{const y=Math.floor(e.k/12),mo=e.k%12;return Object.assign(e,{lab:SV_TH_M[mo],title:SV_TH_M[mo]+' '+(y+543)+' ('+e.n+' วัน)'})})}
  const N=D.length,mx=Math.max(1,...D.map(d=>d.full+d.go*SR)),W=Math.max(280,(c.clientWidth||360)-34),H=150,gw=W/Math.max(N,1),bw=Math.max(2,Math.min(26,gw*.7));
  const ts=D.reduce((a,d)=>a+d.save,0),tc=D.reduce((a,d)=>a+d.cost,0),tf=D.reduce((a,d)=>a+d.full,0),nd=monthly?D.reduce((a,d)=>a+d.n,0):N;
@@ -1536,7 +1536,7 @@ function svRender(dev){const c=$('svCard'),s=SV[dev.id];if(!c||!s||c.dataset.k!=
  const sd=s.sel!=null&&D[s.sel]?D[s.sel]:null;
  h+=g+'<div class="svInfo small">'+(sd?'<b>'+sd.title+'</b> · ประหยัด <b class="svS">'+B(sd.save)+'</b> · ซื้อไฟ <b class="svC">'+B(sd.cost)+'</b> ('+K(sd.gi)+' kWh) · บ้านใช้ '+K(sd.ld)+' kWh':'แตะแท่งกราฟเพื่อดู'+(monthly?'แต่ละเดือน':'แต่ละวัน'))+'</div>';
  h+='<div class="svTot"><div><span>ประหยัดรวม '+nd+' วัน</span><b class="svS">'+B(ts)+'</b></div><div><span>จ่ายค่าไฟ '+nd+' วัน</span><b class="svC">'+B(tc)+'</b></div><div><span>ถ้าไม่มีโซลาร์</span><b>'+B(tf)+'</b></div></div>';
- h+='<div class="tiny muted" style="margin-top:6px">คำนวณจากพลังงานที่อินเวอร์เตอร์วัดได้ × ค่าไฟที่ตั้งไว้ในวันนั้น · เก็บสรุปรายวันไว้ตลอดอายุอุปกรณ์ · ตัวเลขโดยประมาณ ไม่รวมค่าบริการรายเดือน</div>';
+ h+='<div class="tiny muted" style="margin-top:6px">คำนวณจากพลังงานที่อินเวอร์เตอร์วัดได้ × ค่าไฟที่ตั้งไว้ในวันนั้น · เก็บสรุปรายวันย้อนหลัง 180 วัน · ตัวเลขโดยประมาณ ไม่รวมค่าบริการรายเดือน</div>';
  c.innerHTML=h;svBind(dev)}
 function svBind(dev){const c=$('svCard'),s=SV[dev.id];if(!c||!s||c.dataset.w)return;c.dataset.w=1;
  c.addEventListener('click',async e=>{const b=e.target.closest('[data-sv],[data-svn],[data-svi]');if(!b)return;
