@@ -184,6 +184,16 @@ body.shared #btnLogin,body.shared #btnBack{display:none!important}
 @media (prefers-reduced-motion:reduce){.pflow .pfloat,.pflow .ppulse,.pflow .porbit{animation:none}}
 .flt-p{font-size:26px;font-variant-numeric:tabular-nums}.flt-s{font-size:20px;font-variant-numeric:tabular-nums}.flt-bar{height:7px;border-radius:4px;background:var(--grid);overflow:hidden;margin:6px 0 4px;min-width:180px}.flt-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#14b8a6,#22c55e);transition:width .9s ease}
 .dDel{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.svHd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}.svHd>div{display:flex;flex-direction:column;gap:2px}.svHd b{font-size:16px}.svRateB{flex:none;font-size:13px;padding:8px 12px}
+.svEdit{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}.svEr{display:flex;gap:8px;align-items:center}.svEr input{margin:6px 0;flex:1;min-width:0}.svEr button{flex:none}
+.svToday{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.svB{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}.svB span{font-size:12px;color:var(--muted)}.svB b{font-size:28px;font-variant-numeric:tabular-nums;line-height:1.15}.svB small{font-size:12px;color:var(--muted)}
+.svB.save{background:color-mix(in srgb,#16a34a 12%,var(--card2))}.svB.save b{color:var(--good)}.svB.cost{background:color-mix(in srgb,#3b82f6 12%,var(--card2))}.svB.cost b{color:#3b82f6}
+.svSplit{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:12px 0 6px;background:var(--line);gap:2px}.svSplit i{display:block;height:100%;transition:width .8s ease}.svSplit .s,.svLeg .s{background:#22c55e}.svSplit .c,.svLeg .c{background:#3b82f6}
+.svLeg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}.svLeg span{display:inline-flex;align-items:center;gap:6px}.svLeg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.svRange{display:flex;gap:6px;margin:14px 0 6px}.svRange button{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;background:var(--card2)!important;color:var(--muted)!important;border:1px solid var(--line)!important;box-shadow:none!important}.svRange button.on{background:var(--accent)!important;color:var(--on-accent)!important;border-color:var(--accent)!important}
+.svCh{display:block;overflow:visible}.svCh .svGl{stroke:var(--line);stroke-width:1}.svCh .svAx{fill:var(--muted);font-size:10px}.svCh .s{fill:#22c55e}.svCh .c{fill:#3b82f6}.svCh .svBar{cursor:pointer}.svCh .svBar.sel rect.s,.svCh .svBar.sel rect.c{stroke:var(--text);stroke-width:1.5}
+.svInfo{min-height:20px;margin:4px 0 8px;color:var(--muted)}.svInfo b{color:var(--text)}.svS{color:var(--good)!important}.svC{color:#3b82f6!important}
+.svTot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.svTot>div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column}.svTot span{font-size:11px;color:var(--muted)}.svTot b{font-size:18px;font-variant-numeric:tabular-nums}
 .invline{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 0 2px}.invline b{font-variant-numeric:tabular-nums}
 .iHero .iflow{width:100%;max-width:380px;display:block;margin:6px auto 0}.iflow .ilab{fill:#8fa3ae;font-size:12px}.iflow .ival{fill:#ecf1f4;font-size:14px;font-weight:700}
 .ifl{stroke-dasharray:3 12;animation:iflow .9s linear infinite}.ifl.rev{animation-direction:reverse}@keyframes iflow{to{stroke-dashoffset:-15}}
@@ -1334,7 +1344,7 @@ function renderOv(){const l=latest[cur.id],s=dset(cur),d=l&&l.data||{},x=derive(
  if(x.live){const soc=num(d.soc)?Math.max(0,Math.min(100,d.soc)):0,L=2*Math.PI*80*0.75,ev=isEvP(s),rk=evRange(d,s);
   const st=ev?(x.mode==='chg'?'ชาร์จ / ชาร์จคืน':x.mode==='dsg'?'กำลังขับขี่':'จอด'):x.mode==='chg'?'กำลังชาร์จ':x.mode==='dsg'?'กำลังจ่ายไฟ':'พัก';
   const oSoc=twOld('soc:'+cur.id,soc),oRk=rk!=null?twOld('rk:'+cur.id,rk):null,frac=ev&&rk!=null?soc:soc;
-  if(d.inv){h+=invHero(d,x,soc)+'<div class="card" id="pvCard" data-k="pv:'+esc(cur.id)+'"></div>'}else{const DS=dstyle(cur.id);h+=styleSeg(DS);
+  if(d.inv){h+=invHero(d,x,soc)+'<div class="card" id="pvCard" data-k="pv:'+esc(cur.id)+'"></div><div class="card" id="svCard" data-k="sv:'+esc(cur.id)+'"></div>'}else{const DS=dstyle(cur.id);h+=styleSeg(DS);
   if(DS==='O'){
   h+='<div class="card hero" style="--socc:'+socColor(soc)+'"><div class="ring"><svg viewBox="0 0 190 190" width="190" height="190"><g transform="rotate(135 95 95)"><circle cx="95" cy="95" r="80" fill="none" stroke="var(--line)" stroke-width="16" stroke-dasharray="'+L+' 999" stroke-linecap="round"/><circle class="arc" cx="95" cy="95" r="80" fill="none" stroke="'+socColor(soc)+'" stroke-width="16" stroke-dasharray="'+(L*(oSoc??0)/100)+' 999" data-dash="'+(L*frac/100)+' 999" stroke-linecap="round" style="filter:drop-shadow(0 0 7px '+socColor(soc)+')"/></g></svg>'+
    (ev&&rk!=null?'<div class="v"><b data-count="'+Math.round(rk)+'" data-from="'+Math.round(oRk??0)+'">'+Math.round(oRk??0)+'</b><span class="muted small">กม. · SOC '+Math.round(soc)+'%</span></div>':'<div class="v"><b data-count="'+Math.round(soc)+'" data-from="'+Math.round(oSoc??0)+'" data-suf="%">'+Math.round(oSoc??0)+'%</b><span class="muted small">SOC'+(ev?' · ใส่ Wh/กม. เพื่อดูระยะทาง':'')+'</span></div>')+'</div>'+
@@ -1349,10 +1359,11 @@ function renderOv(){const l=latest[cur.id],s=dset(cur),d=l&&l.data||{},x=derive(
   h+='<div class="card"><div class="row"><h3 style="margin:0">ค่าทั้งหมด</h3>'+(d.inv?'':'<button class="ghost nf" style="padding:6px 12px;font-size:13px" onclick="go(\'d/'+esc(cur.id)+'/set\')">ปรับแต่ง</button>')+'</div><div class="tiles" style="margin-top:10px">'+tiles+'</div></div>';
   if(x.cells)h+='<div class="card" style="cursor:pointer" onclick="go(\'d/'+esc(cur.id)+'/cells\')"><div class="row"><h3 style="margin:0">เซลล์ '+x.cells.length+' ก้อน</h3><span class="nf small muted">ดูทั้งหมด ›</span></div>'+cellDevSvg(x,120)+'<div class="small muted">ต่ำสุด '+x.cmin.toFixed(3)+' V (#'+x.imin+') · สูงสุด '+x.cmax.toFixed(3)+' V (#'+x.imax+') · Δ '+x.delta+' mV · '+balanceTxt(x.delta)+'</div></div>'}
  if(x.live)h+=bankHtml(d,l);
- h+=infoHtml(d,l);const keepFlow=$('flowBox'),keepPv=$('pvCard'),keepIv=$('ivFlow');$('tab_ov').innerHTML=h;
+ h+=infoHtml(d,l);const keepFlow=$('flowBox'),keepPv=$('pvCard'),keepIv=$('ivFlow'),keepSv=$('svCard');$('tab_ov').innerHTML=h;
  {const ni=$('ivFlow');if(keepIv&&ni&&keepIv.dataset.k===ni.dataset.k){ni.querySelectorAll('[data-t]').forEach(e=>{const o=keepIv.querySelector('[data-t="'+e.dataset.t+'"]');if(o&&o.textContent!==e.textContent)o.textContent=e.textContent});ni.replaceWith(keepIv)}}
  {const nf=$('flowBox');if(keepFlow&&nf&&keepFlow.dataset.k===nf.dataset.k)nf.replaceWith(keepFlow)}
  {const np=$('pvCard');if(np){if(keepPv&&keepPv.dataset.k===np.dataset.k&&keepPv.firstChild)np.replaceWith(keepPv);else pvLoad(cur)}}
+ {const ns=$('svCard');if(ns){if(keepSv&&keepSv.dataset.k===ns.dataset.k&&keepSv.firstChild)ns.replaceWith(keepSv);else svLoad(cur)}}
  enterAnim('tab_ov');runTweens($('tab_ov'));$('tab_ov').querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ls.set('bl_dstyle_'+cur.id,b.dataset.ds);renderOv()});$('tab_ov').querySelectorAll('[data-pk]').forEach(e=>e.onclick=()=>{packSel=+e.dataset.pk;go('d/'+cur.id+'/cells')})}
 const IC_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',IC_BAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg>',IC_LOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
 function flowHtml(mode,d){const w=num(d.p)?Math.abs(d.p).toFixed(0)+' W':'';return mode==='chg'?'<div class="pflow chg">'+IC_BAT+'<i></i>'+IC_SUN+'<span>ชาร์จเข้า '+w+'</span></div>':mode==='dsg'?'<div class="pflow dsg">'+IC_BAT+'<i></i>'+IC_LOAD+'<span>จ่ายออก '+w+'</span></div>':'<div class="pflow idle">'+IC_BAT+'<i></i><span>พัก</span></div>'}
@@ -1483,6 +1494,43 @@ function enRender(id){const c=$(id),s=EN[id];if(!c||!s)return;const D=s.D;
  eg.onpointerup=e=>{const was=moved;x0=null;if(was)return;const g=e.target.closest('[data-j]');if(g)pick(+g.dataset.j,false)};
  if(!s.ro&&window.ResizeObserver){let lw=0;s.ro=new ResizeObserver(()=>{const w=c.clientWidth;if(w&&Math.abs(w-lw)>8){lw=w;if(document.body.contains(c))enRender(id)}});s.ro.observe(c)}}
 // ---------- solar production (inverters): day power curve + daily kWh, 90 days (energy_hourly / inv_curve)
+const SV={};
+async function svLoad(dev){const s=SV[dev.id]||(SV[dev.id]={nv:7,sel:null,edit:false});let p=PV[dev.id];
+ if(!p||!p.D||Date.now()-(p.at||0)>300e3){p=PV[dev.id]||(PV[dev.id]={mode:'day',off:0,nv:7,sel:null,C:{},show:{pv:1,ld:1,gr:1,bt:0},hx:null});p.at=Date.now();try{await pvLoadDays(dev,p);s.err=null}catch(e){s.err=e.message;p.D=p.D||[]}}
+ svRender(dev)}
+function svRate(dev){const st=dset(dev),r=+st.rate;return r>0&&r<50?r:4.5}
+function svRender(dev){const c=$('svCard'),s=SV[dev.id],p=PV[dev.id];if(!c||!s||c.dataset.k!=='sv:'+dev.id)return;
+ const B=v=>'฿'+(v>=1000?Math.round(v).toLocaleString('th-TH'):v.toFixed(v>=100?0:1)),K=v=>v.toFixed(1),R=svRate(dev),SR=+dset(dev).sellRate>0?+dset(dev).sellRate:0;
+ const all=(p&&p.D||[]).map(d=>{const free=Math.max(0,d.ld-d.gi);return {d:d.d,ld:d.ld,gi:d.gi,go:d.go,free,save:free*R+d.go*SR,cost:d.gi*R,full:d.ld*R}});
+ const canEdit=!dev.shared&&!dev.demo&&!share;
+ let h='<div class="svHd"><div><b>ค่าไฟ &amp; การประหยัด</b><span class="small muted">จากโซลาร์และแบต เทียบกับซื้อไฟการไฟฟ้า</span></div>'+(canEdit?'<button class="ghost svRateB" type="button" data-sv="edit">'+R.toFixed(2)+' ฿/หน่วย ✎</button>':'<span class="pill">'+R.toFixed(2)+' ฿/หน่วย</span>')+'</div>';
+ if(s.edit&&canEdit)h+='<div class="svEdit"><label class="small muted" for="svIn">ค่าไฟเฉลี่ยต่อหน่วย (ดูได้จากบิลค่าไฟ: ยอดเงินรวม ÷ จำนวนหน่วย)</label><div class="svEr"><input id="svIn" type="number" inputmode="decimal" min="0.5" max="30" step="0.01" value="'+R.toFixed(2)+'"><button type="button" data-sv="save">บันทึก</button><button class="ghost" type="button" data-sv="cancel">ยกเลิก</button></div></div>';
+ if(!all.length){c.innerHTML=h+'<div class="muted small" style="padding:14px 0">'+(s.err?'โหลดข้อมูลไม่ได้: '+esc(s.err):'ยังไม่มีข้อมูลพลังงาน · จะเริ่มนับตั้งแต่อินเวอร์เตอร์ส่งข้อมูลครบ 1 ชั่วโมง')+'</div>';svBind(dev);return}
+ const t=all[all.length-1],pct=t.ld>0?Math.round(t.free/t.ld*100):0;
+ h+='<div class="svToday"><div class="svB save"><span>ประหยัดได้วันนี้</span><b>'+B(t.save)+'</b><small>ใช้ไฟโซลาร์/แบต '+K(t.free)+' kWh</small></div><div class="svB cost"><span>ค่าซื้อไฟวันนี้</span><b>'+B(t.cost)+'</b><small>ซื้อ '+K(t.gi)+' kWh'+(t.go>0.05?' · ขาย '+K(t.go)+' kWh':'')+'</small></div></div>';
+ h+='<div class="svSplit" title="สัดส่วนไฟบ้านวันนี้"><i class="s" style="width:'+pct+'%"></i><i class="c" style="width:'+(100-pct)+'%"></i></div><div class="svLeg small"><span><i class="s"></i>ไม่ต้องซื้อ '+pct+'%</span><span><i class="c"></i>ซื้อจากการไฟฟ้า '+(100-pct)+'%</span><span class="muted">ถ้าไม่มีโซลาร์ วันนี้ต้องจ่าย '+B(t.full)+'</span></div>';
+ h+='<div class="svRange" role="group" aria-label="ช่วงเวลา">'+[7,30,90].map(n=>'<button type="button" data-svn="'+n+'" class="'+(s.nv===n?'on':'')+'">'+n+' วัน</button>').join('')+'</div>';
+ const D=all.slice(-s.nv),N=D.length,mx=Math.max(1,...D.map(d=>d.full+d.go*SR)),W=Math.max(280,(c.clientWidth||360)-34),H=150,gw=W/Math.max(N,1),bw=Math.max(2,Math.min(26,gw*.7));
+ const ts=D.reduce((a,d)=>a+d.save,0),tc=D.reduce((a,d)=>a+d.cost,0),tf=D.reduce((a,d)=>a+d.full,0);
+ let g='<svg class="svCh" viewBox="0 0 '+W+' '+(H+18)+'" width="100%" role="img" aria-label="กราฟค่าไฟรายวัน">';
+ [0,.5,1].forEach(f=>{const y=H-f*(H-8);g+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" class="svGl"/>'+(f===1?'<text x="2" y="'+(y-3)+'" class="svAx">'+B(mx*f)+'</text>':'')});
+ D.forEach((d,i)=>{const x=i*gw+(gw-bw)/2,hc=d.cost/mx*(H-8),hs=(d.save)/mx*(H-8),sel=s.sel===i;
+  g+='<g class="svBar'+(sel?' sel':'')+'" data-svi="'+i+'"><rect x="'+(i*gw)+'" y="0" width="'+gw+'" height="'+(H+18)+'" fill="transparent"/><rect x="'+x+'" y="'+(H-hc)+'" width="'+bw+'" height="'+Math.max(0,hc)+'" rx="2" class="c"/><rect x="'+x+'" y="'+(H-hc-hs)+'" width="'+bw+'" height="'+Math.max(0,hs)+'" rx="2" class="s"/></g>';
+  if(N<=10||i%Math.ceil(N/7)===0||i===N-1)g+='<text x="'+(i*gw+gw/2)+'" y="'+(H+14)+'" text-anchor="middle" class="svAx">'+d.d.getDate()+'/'+(d.d.getMonth()+1)+'</text>'});
+ g+='</svg>';
+ const sd=s.sel!=null&&D[s.sel]?D[s.sel]:null;
+ h+=g+'<div class="svInfo small">'+(sd?'<b>'+sd.d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})+'</b> · ประหยัด <b class="svS">'+B(sd.save)+'</b> · ซื้อไฟ <b class="svC">'+B(sd.cost)+'</b> ('+K(sd.gi)+' kWh) · บ้านใช้ '+K(sd.ld)+' kWh':'แตะแท่งกราฟเพื่อดูแต่ละวัน')+'</div>';
+ h+='<div class="svTot"><div><span>ประหยัดรวม '+N+' วัน</span><b class="svS">'+B(ts)+'</b></div><div><span>จ่ายค่าไฟ '+N+' วัน</span><b class="svC">'+B(tc)+'</b></div><div><span>ถ้าไม่มีโซลาร์</span><b>'+B(tf)+'</b></div></div>';
+ h+='<div class="tiny muted" style="margin-top:6px">คำนวณจากพลังงานที่อินเวอร์เตอร์วัดได้ × ค่าไฟเฉลี่ยที่ตั้งไว้ · ตัวเลขโดยประมาณ ไม่รวมค่าบริการรายเดือน</div>';
+ c.innerHTML=h;svBind(dev)}
+function svBind(dev){const c=$('svCard'),s=SV[dev.id];if(!c||!s||c.dataset.w)return;c.dataset.w=1;
+ c.addEventListener('click',async e=>{const b=e.target.closest('[data-sv],[data-svn],[data-svi]');if(!b)return;
+  if(b.dataset.svn){s.nv=+b.dataset.svn;s.sel=null;svRender(dev);return}
+  if(b.dataset.svi!=null){const i=+b.dataset.svi;s.sel=s.sel===i?null:i;svRender(dev);return}
+  const a=b.dataset.sv;if(a==='edit'){s.edit=!s.edit;svRender(dev);if(s.edit){const i=$('svIn');i&&i.focus()}return}
+  if(a==='cancel'){s.edit=false;svRender(dev);return}
+  if(a==='save'){const v=parseFloat(($('svIn')||{}).value);if(!(v>=0.5&&v<=30)){toast('ใส่ค่าไฟ 0.5 - 30 บาทต่อหน่วย');return}
+   const ok=await saveDset(dev,{...(dev.settings||{}),rate:Math.round(v*100)/100});if(ok!==false){s.edit=false;toast('บันทึกค่าไฟแล้ว');svRender(dev)}}})}
 const PV={};
 function pvDayStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return d}
 async function pvLoadDays(dev,s){const to=Date.now(),from=to-90*86400e3;let rows;
