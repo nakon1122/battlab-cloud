@@ -8,7 +8,7 @@ function renderTrackCockpit({speed,rpm,volt,amp,max=120}={}){
     if(mj)h+=`<text x="${150+90*c}" y="${154+90*s}" fill="#8A9098" font-size="11" text-anchor="middle" font-family="Chakra Petch,monospace">${Math.round(max*i/n)}</text>`}$('cpaTicks').innerHTML=h}
   const set=(id,v,d,u)=>{const el=$(id),t=F(v)?v.toFixed(d)+(u?'<small>'+u+'</small>':''):'—';if(el.innerHTML!==t)el.innerHTML=t};
   const r=F(speed)?Math.min(1,Math.max(0,speed/(max>0?max:120))):0;
-  $('cpaArc').style.strokeDasharray=(75*r).toFixed(2)+' 100';$('cpaG').classList.toggle('hot',r>.9);
+  $('cpaArc').style.strokeDasharray=(75*r).toFixed(2)+' 100';$('cpaArc').classList.toggle('zero',r<.005);$('cpaG').classList.toggle('hot',r>.9);
   $('cpaSpd').textContent=F(speed)?speed.toFixed(0):'—';$('cpaRpm').textContent=F(rpm)?rpm.toFixed(0):'—';
   [...$('cpaGears').children].forEach(i=>i.classList.toggle('on',live&&cpX.gear===i.textContent));
   const kw=F(volt)&&F(amp)?volt*amp/1000:null,ma=200,a=F(amp)?amp:0;

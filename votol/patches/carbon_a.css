@@ -17,5 +17,7 @@
 .cpa-bar{height:6px;border-radius:3px;background:#22262B;margin-top:8px;overflow:hidden}.cpa-bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .3s}
 .cpa-temps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:12px;color:var(--mu)}.cpa-temps b{color:#F4F4F5;font-size:15px}.cpa-temps b small{font-size:11px}
 #metrics.temperatures{display:none}
+#tcCockpit.cpa b.cpa-n{color:#F4F4F5;font-family:"Chakra Petch",ui-monospace,monospace;font-weight:700}#tcCockpit.cpa .cpa-tiles b.cpa-n{font-size:28px;line-height:1.15}#tcCockpit.cpa .cpa-temps b.cpa-n{font-size:15px}#tcCockpit.cpa .cpa-c>b.cpa-n{font-size:clamp(52px,12vw,88px);line-height:1}#tcCockpit.cpa .cpa-rpm b.cpa-n{font-size:19px}#tcCockpit.cpa small,#tcCockpit.cpa .cpa-k span{font-family:inherit}
+#tcCockpit.cpa .cpa-arc.zero{opacity:0}
 @media(prefers-reduced-motion:reduce){#tcCockpit.cpa *{animation:none!important;transition:none!important}}
 </style>
