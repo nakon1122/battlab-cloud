@@ -1796,7 +1796,7 @@ const ctRaw=(d,v)=>d[9]===3?Math.round((v*100-2)*255/550):Math.round(v*10**d[4])
 const ctClamp=(d,r)=>Math.min(d[7],Math.max(d[6],r));
 function ctOrig(i){return CT.snap?.fields?.[i]?.[2];}
 function ctVal(i){return CT.edits.has(i)?CT.edits.get(i):ctOrig(i);}
-function ctSet(i,r){const d=CT.snap.defs[i];r=ctClamp(d,r);if(r===ctOrig(i))CT.edits.delete(i);else CT.edits.set(i,r);ctRender();}
+function ctSet(i,r,quiet){const d=CT.snap.defs[i];r=ctClamp(d,r);if(r===ctOrig(i))CT.edits.delete(i);else CT.edits.set(i,r);if(!quiet)ctRender();}
 async function ctLoad(){const id=$('devices').value;if(!id)return;
   if(id!==CT.dev){CT.dev=id;CT.snap=null;CT.edits.clear();ctRender();}
   try{const rows=await api('/rest/v1/votol_events?select=received_at,detail&device_id=eq.'+id+'&code=eq.params&order=received_at.desc&limit=1');
@@ -1825,18 +1825,17 @@ function ctRender(){const s=CT.snap,online=receivedAgo(lastReading)<6000;
   if(s.msg)$('ctMsg').textContent='โมดูล: '+s.msg;
   const adv=$('ctAdv').checked,defs=s.defs||[],groups=new Map();
   for(const d of defs){if(d[8]&&!adv&&!CT.edits.has(d[0]))continue;if(!groups.has(d[1]))groups.set(d[1],[]);groups.get(d[1]).push(d);}
-  const box=$('ctGroups'),focus=document.activeElement?.dataset?.i;
-  box.replaceChildren(...[...groups].map(([g,list])=>{const det=document.createElement('details');det.className='ct-g';det.open=CT.open.has(g);det.ontoggle=()=>det.open?CT.open.add(g):CT.open.delete(g);
+  const box=$('ctGroups'),focus=document.activeElement?.dataset?.i,editing=focus!=null&&box.contains(document.activeElement);
+  if(!editing)box.replaceChildren(...[...groups].map(([g,list])=>{const det=document.createElement('details');det.className='ct-g';det.open=CT.open.has(g);det.ontoggle=()=>det.open?CT.open.add(g):CT.open.delete(g);
     const ch=list.filter(d=>CT.edits.has(d[0])).length;const sm=document.createElement('summary');const sl=document.createElement('small');sl.textContent=list.length+' ค่า'+(ch?' · แก้ '+ch:'');if(ch)sl.className='ch';sm.append(g,sl);det.append(sm);
     for(const d of list){const i=d[0],v=ctVal(i),o=ctOrig(i),row=document.createElement('div');row.className='ct-row'+(CT.edits.has(i)?' ch':'');
       const nm=document.createElement('div');nm.className='nm';const b=document.createElement('b');b.textContent=d[2]+(d[8]?' ★':'');const sm2=document.createElement('small');sm2.textContent=CT.edits.has(i)?'เดิม '+ctShown(d,o)+' '+d[3]+' → ใหม่':'ช่วง '+ctShown(d,d[6])+' – '+ctShown(d,d[7]);nm.append(b,sm2);
-      const ed=document.createElement('div');ed.className='ct-ed';const mi=document.createElement('button');mi.type='button';mi.className='secondary';mi.textContent='−';mi.onclick=()=>ctSet(i,v-d[5]);
-      const inp=document.createElement('input');inp.inputMode='decimal';inp.value=ctShown(d,v);inp.dataset.i=i;inp.onchange=()=>{const x=parseFloat(inp.value);if(Number.isFinite(x))ctSet(i,ctRaw(d,x));else ctRender();};
-      const pl=document.createElement('button');pl.type='button';pl.className='secondary';pl.textContent='+';pl.onclick=()=>ctSet(i,v+d[5]);
+      const ed=document.createElement('div');ed.className='ct-ed';const mi=document.createElement('button');mi.type='button';mi.className='secondary';mi.textContent='−';mi.onclick=()=>ctSet(i,ctVal(i)-d[5]);
+      const inp=document.createElement('input');inp.inputMode='decimal';inp.value=ctShown(d,v);inp.dataset.i=i;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};inp.onchange=()=>{const x=parseFloat(inp.value);if(Number.isFinite(x))ctSet(i,ctRaw(d,x),1);inp.value=ctShown(d,ctVal(i));$('ctBar').hidden=!CT.edits.size;$('ctCount').textContent='แก้ไข '+CT.edits.size+' ค่า';};
+      const pl=document.createElement('button');pl.type='button';pl.className='secondary';pl.textContent='+';pl.onclick=()=>ctSet(i,ctVal(i)+d[5]);
       const u=document.createElement('span');u.className='u';u.textContent=d[3];
       const dis=!s.have;mi.disabled=pl.disabled=inp.disabled=dis;ed.append(mi,inp,pl,u);row.append(nm,ed);det.append(row);}
     return det;}));
-  if(focus!=null)box.querySelector('input[data-i="'+focus+'"]')?.focus();
   // launch profiles saved on the module
   const pf=$('ctProf');pf.replaceChildren();const P=s.prof;
   if(P&&P.have&&P.names){[0,1].forEach(q=>{if(!P.p?.[q]?.have)return;const b=document.createElement('button');b.type='button';b.className=q?'':'secondary';b.textContent=q?'ใช้โปรไฟล์ LAUNCH':'ใช้โปรไฟล์ STREET';
@@ -1849,6 +1848,7 @@ function ctRender(){const s=CT.snap,online=receivedAgo(lastReading)<6000;
 $('ctRead').onclick=()=>ctSend('params_read',{});
 $('ctRefresh').onclick=()=>ctSend('params_get',{});
 $('ctAdv').onchange=ctRender;
+$('ctGroups').addEventListener('focusout',()=>setTimeout(()=>{if(!$('ctGroups').contains(document.activeElement))ctRender();},0));
 $('ctUndo').onclick=()=>{CT.edits.clear();ctRender();};
 $('ctWrite').onclick=()=>{const s=CT.snap;if(!s)return;const ul=$('ctDiff');ul.replaceChildren(...[...CT.edits].map(([i,r])=>{const d=s.defs[i],li=document.createElement('li');const b=document.createElement('b');b.textContent=ctShown(d,r)+' '+d[3];li.append(d[1]+' · '+d[2]+': '+ctShown(d,ctOrig(i))+' → ',b);return li;}));$('ctDlg').showModal();};
 $('ctDlg').onclose=async()=>{if($('ctDlg').returnValue!=='ok'||!CT.snap)return;const set=[...CT.edits].map(([i,r])=>[i,r]);
@@ -1919,7 +1919,7 @@ function bmCheck(i,v){const d=BM.snap.defs[i];if(v<d[3]-d[5]/2||v>d[4]+d[5]/2)re
   if(d[8]>=0&&v>=bmVal(d[8]))return'ต้องต่ำกว่า '+BM.snap.defs[d[8]][1]+' ('+bmFix(BM.snap.defs[d[8]],bmVal(d[8]))+')';
   if(d[9]>=0&&v<=bmVal(d[9]))return'ต้องสูงกว่า '+BM.snap.defs[d[9]][1]+' ('+bmFix(BM.snap.defs[d[9]],bmVal(d[9]))+')';
   for(const o of BM.snap.defs){if(o[8]===i&&v<=bmVal(o[0]))return'ต้องสูงกว่า '+o[1];if(o[9]===i&&v>=bmVal(o[0]))return'ต้องต่ำกว่า '+o[1];}return null;}
-function bmSet(i,v){const d=BM.snap.defs[i];v=Math.round(v/d[5])*d[5];v=+v.toFixed(d[6]);if(Math.abs(v-bmOrig(i))<1e-6)BM.edits.delete(i);else BM.edits.set(i,v);bmRenderSet();}
+function bmSet(i,v,quiet){const d=BM.snap.defs[i];v=Math.round(v/d[5])*d[5];v=+v.toFixed(d[6]);if(Math.abs(v-bmOrig(i))<1e-6)BM.edits.delete(i);else BM.edits.set(i,v);if(!quiet)bmRenderSet();}
 function bmRenderSet(){const s=BM.snap,online=receivedAgo(lastReading)<6000,b=bmLive();
   const pill=$('bmSetPill');pill.className='rn-pill'+(online&&b?.st==='online'?' ok':'');pill.textContent=online&&b?.st==='online'?'เขียนได้':online?'BMS ไม่ออนไลน์':'โมดูลออฟไลน์';
   $('bmRead').disabled=!online||BM.busy||b?.st!=='online';
@@ -1927,18 +1927,17 @@ function bmRenderSet(){const s=BM.snap,online=receivedAgo(lastReading)<6000,b=bm
   const info=$('bmSetInfo');info.replaceChildren(bmEl('b',null,'อ่านค่าเมื่อ '+(s.when||'-')),' · '+(s.brand||'')+' · '+s.defs.length+' ค่า');
   if(s.msg)$('bmSetMsg').textContent='โมดูล: '+s.msg;
   const groups=[['สวิตช์ MOS',s.defs.filter(d=>d[7])],['ค่าป้องกันแรงดัน',s.defs.filter(d=>!d[7]&&d[2]==='V')],['กระแส อุณหภูมิ และอื่น ๆ',s.defs.filter(d=>!d[7]&&d[2]!=='V')]].filter(g=>g[1].length);
-  const focus=document.activeElement?.dataset?.bi;
-  $('bmGroups').replaceChildren(...groups.map(([g,list],gi)=>{const det=bmEl('details','ct-g');det.open=gi<2||list.some(d=>BM.edits.has(d[0]));const ch=list.filter(d=>BM.edits.has(d[0])).length;
+  const focus=document.activeElement?.dataset?.bi,editing=focus!=null&&$('bmGroups').contains(document.activeElement);
+  if(!editing)$('bmGroups').replaceChildren(...groups.map(([g,list],gi)=>{const det=bmEl('details','ct-g');det.open=gi<2||list.some(d=>BM.edits.has(d[0]));const ch=list.filter(d=>BM.edits.has(d[0])).length;
     const sm=bmEl('summary');const sl=bmEl('small',ch?'ch':null,list.length+' ค่า'+(ch?' · แก้ '+ch:''));sm.append(g,sl);det.append(sm);
     for(const d of list){const i=d[0],v=bmVal(i),o=bmOrig(i),bad=BM.edits.has(i)?bmCheck(i,v):null,row=bmEl('div','ct-row'+(BM.edits.has(i)?' ch':'')+(bad?' bad':''));
       const nm=bmEl('div','nm');nm.append(bmEl('b',null,d[1]),bmEl('small',null,bad||(BM.edits.has(i)?'เดิม '+bmFix(d,o)+(d[7]?'':' '+d[2])+' → ใหม่':d[7]?'':'ช่วง '+bmFix(d,d[3])+' – '+bmFix(d,d[4]))));
       const ed=bmEl('div','ct-ed');
       if(d[7]){const sw=bmEl('div','bm-sw');for(const [k,val,c] of [['ปิด',0,'off'],['เปิด',1,'on']]){const bt=bmEl('button',c,k);bt.type='button';bt.setAttribute('aria-pressed',String((v>.5?1:0)===val));bt.disabled=!s.have;bt.onclick=()=>bmSet(i,val);sw.append(bt);}ed.append(sw);}
-      else{const mi=bmEl('button','secondary','−');mi.type='button';mi.onclick=()=>bmSet(i,v-d[5]);const inp=bmEl('input');inp.inputMode='decimal';inp.value=bmFix(d,v);inp.dataset.bi=i;
-        inp.onchange=()=>{const x=parseFloat(inp.value);if(Number.isFinite(x))bmSet(i,x);else bmRenderSet();};const pl=bmEl('button','secondary','+');pl.type='button';pl.onclick=()=>bmSet(i,v+d[5]);
+      else{const mi=bmEl('button','secondary','−');mi.type='button';mi.onclick=()=>bmSet(i,bmVal(i)-d[5]);const inp=bmEl('input');inp.inputMode='decimal';inp.value=bmFix(d,v);inp.dataset.bi=i;
+        inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();};inp.onchange=()=>{const x=parseFloat(inp.value);if(Number.isFinite(x))bmSet(i,x,1);inp.value=bmFix(d,bmVal(i));$('bmBar').hidden=!BM.edits.size;};const pl=bmEl('button','secondary','+');pl.type='button';pl.onclick=()=>bmSet(i,bmVal(i)+d[5]);
         mi.disabled=pl.disabled=inp.disabled=!s.have;ed.append(mi,inp,pl,bmEl('span','u',d[2]));}
       row.append(nm,ed);det.append(row);}return det;}));
-  if(focus!=null)$('bmGroups').querySelector('input[data-bi="'+focus+'"]')?.focus();
   const n=BM.edits.size,bad=[...BM.edits].some(([i,v])=>bmCheck(i,v));$('bmBar').hidden=!n;$('bmCount').textContent=bad?'มีค่าที่เขียนไม่ได้':'แก้ไข '+n+' ค่า';
   $('bmWrite').disabled=bad||!online||BM.busy||!s.have||b?.st!=='online';
   $('bmHist').replaceChildren(...(BM.hist.length?BM.hist:[]).map(h=>{const li=bmEl('li');const who=h.by==='cloud'?'Cloud'+(h.who?' ('+h.who+')':''):'หน้าจอบนรถ';
@@ -1966,6 +1965,7 @@ $('bmNext').onclick=()=>bmDlgStep(2);$('bmBack').onclick=()=>bmDlgStep(1);
 $('bmDlg').onclose=async()=>{if($('bmDlg').returnValue!=='ok'||!BM.snap||!$('bmAck').checked)return;const set=[...BM.edits];
   if(await bmSend('bms_write',{set}))$('bmSetMsg').textContent='ส่งคำสั่งเขียนแล้ว · รอโมดูลเขียนและอ่านกลับเพื่อตรวจสอบ';};
 setInterval(()=>{if(!$('cloud-bms').hidden){bmRender();bmRenderSet();}},1000);
+$('bmGroups').addEventListener('focusout',()=>setTimeout(()=>{if(!$('bmGroups').contains(document.activeElement))bmRenderSet();},0));
 setInterval(()=>{if(!$('cloud-bms').hidden){bmLoad();if(BM.range<=5)bmLoadLog();}},3000);
 document.querySelector('[data-cloud="bms"]')?.addEventListener('click',()=>{bmRender();bmLoad();bmLoadLog();});
 </script></html>
