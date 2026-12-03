@@ -5,10 +5,9 @@ function vEligible(d, L) {
   const tgt = verNum(L && L.version), fw = verNum(d.fw);
   if (!d.fw) return ['', 'ยังไม่เคยส่งข้อมูล'];
   if (fw < 1007000) return ['err', 'เฟิร์มแวร์เก่า รับคำสั่งจาก Cloud ไม่ได้ · อัปผ่าน USB'];
-  if (d.board === 'cyd35' && fw >= 1009000) return ['err', 'จอ CYD 1.9 ขึ้นไปอัปผ่าน USB เท่านั้น'];
+  if (d.board === 'cyd35' && fw === 1009000) return ['err', 'จอ CYD 1.9.0 อัปผ่าน USB เท่านั้น'];
   if (!tgt) return ['', 'ยังไม่ทราบเวอร์ชันบนเซิร์ฟเวอร์อัปเดต'];
   if (!(L.boards || []).includes(d.board)) return ['err', 'รุ่นนี้ยังไม่มีไฟล์บนเซิร์ฟเวอร์อัปเดต'];
-  if (d.board === 'cyd35' && tgt >= 1009000) return ['err', 'จอ CYD อัปเป็น 1.9 ผ่านเน็ตไม่ได้ · ใช้ USB'];
   if (fw >= tgt) return ['ok', fw > tgt ? 'ใหม่กว่าเซิร์ฟเวอร์อัปเดต' : 'ล่าสุดแล้ว'];
   return ['new', 'มีเวอร์ชันใหม่ ' + L.version];
 }

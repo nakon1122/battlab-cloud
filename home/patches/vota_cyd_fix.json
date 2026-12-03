@@ -1,0 +1,1 @@
+[["  if (d.board === 'cyd35' && fw >= 1009000) return ['err', 'จอ CYD 1.9 ขึ้นไปอัปผ่าน USB เท่านั้น'];\n", "  if (d.board === 'cyd35' && fw === 1009000) return ['err', 'จอ CYD 1.9.0 อัปผ่าน USB เท่านั้น'];\n"], ["  if (d.board === 'cyd35' && tgt >= 1009000) return ['err', 'จอ CYD อัปเป็น 1.9 ผ่านเน็ตไม่ได้ · ใช้ USB'];\n", ""]]

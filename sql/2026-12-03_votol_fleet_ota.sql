@@ -117,7 +117,7 @@ begin
        and public.votol_ver_num(t.payload->>'firmware') >= 1007000
        and public.votol_ver_num(t.payload->>'firmware') < public.votol_ver_num(s->>'version')
        and (s->'boards') ? (t.payload->>'board')
-       and not ((t.payload->>'board') = 'cyd35' and public.votol_ver_num(s->>'version') >= 1009000)
+       and not ((t.payload->>'board') = 'cyd35' and public.votol_ver_num(t.payload->>'firmware') = 1009000)  -- 1.9.0 CYD: one app slot, USB only
        and coalesce((t.payload->>'ota_state')::int, 0) not in (1, 2, 3)
        and (select count(*) from public.votol_telemetry x where x.device_id = v.id and x.received_at > now() - interval '5 minutes') >= 20
        and not exists (select 1 from public.votol_telemetry x where x.device_id = v.id and x.received_at > now() - interval '5 minutes'
