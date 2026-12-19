@@ -1421,12 +1421,15 @@ function drawCharts(){destroyCharts();const box=$('charts');
   charts.push(new uPlot(opts,[ts,...ys],el))}}
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>charts.forEach(u=>{const el=u.root.parentNode;u.setSize({width:el.clientWidth,height:170})}),150)});
 // ---------- energy: hourly kWh in / out kept 90 days on the cloud (table energy_hourly)
+// hourly kWh rows, fetched in 30-day chunks: the API returns at most 1000 rows per call
+async function enHours(d,from,to){const step=30*86400e3,qs=[];for(let a=from;a<to;a+=step){const F=new Date(a).toISOString(),T=new Date(Math.min(to,a+step)).toISOString();
+  qs.push(d.shared?sb.rpc('share_energy',{p_token:share.token,p_device:d.id,p_from:F,p_to:T}):sb.rpc('energy_hours',{p_device:d.id,p_from:F,p_to:T}))}
+ const rs=await Promise.all(qs);const out=[];for(const r of rs){if(r.error)throw r.error;if(r.data)out.push(...r.data)}return out}
 const EN={};const EN_DAYS=90,EN_ZOOM=[7,14,30,60,90];
 async function enFetch(ds){const to=Date.now(),from=to-EN_DAYS*86400e3,F=new Date(from).toISOString(),T=new Date(to).toISOString(),sum={};
  const parts=await Promise.all(ds.map(async d=>{
   if(d.demo){const rows=demoHist(from,to,3600);return rows.map(r=>({hour:r.t,e_in:Math.max(0,(r.power||0)/1000),e_out:Math.max(0,-(r.power||0)/1000)}))}
-  const q=d.shared?sb.rpc('share_energy',{p_token:share.token,p_device:d.id,p_from:F,p_to:T}):sb.rpc('energy_hours',{p_device:d.id,p_from:F,p_to:T});
-  const {data,error}=await q;if(error)throw error;return data||[]}));
+  return await enHours(d,from,to)}));
  parts.forEach(rows=>rows.forEach(r=>{const k=new Date(r.hour).getTime(),e=sum[k]||(sum[k]={i:0,o:0});e.i+=+r.e_in||0;e.o+=+r.e_out||0}));return sum}
 function enDays(sum){const ks=Object.keys(sum).map(Number);if(!ks.length)return [];const first=new Date(Math.min(...ks));first.setHours(0,0,0,0);
  const today=new Date();today.setHours(0,0,0,0);const out=[];
@@ -1550,7 +1553,7 @@ const PV={};
 function pvDayStart(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return d}
 async function pvLoadDays(dev,s){const to=Date.now(),from=to-90*86400e3;let rows;
  if(dev.demo){rows=[];for(let t=Math.ceil(from/3600e3)*3600e3;t<to;t+=3600e3){const h=new Date(t).getHours(),day=Math.floor(t/86400e3),k=.6+.4*Math.abs(Math.sin(day*1.7)),pv=h>=6&&h<=18?Math.sin((h-6)/12*Math.PI)*4.2*k:0,ld=h>=18||h<6?.9:.7;rows.push({hour:new Date(t).toISOString(),e_pv:pv,e_load:ld,e_grid_in:Math.max(0,ld-pv)*.4,e_grid_out:Math.max(0,pv-ld)*.2,pv_peak:pv*1100})}}
- else{const F=new Date(from).toISOString(),T=new Date(to).toISOString();const r=await (dev.shared?sb.rpc('share_energy',{p_token:share.token,p_device:dev.id,p_from:F,p_to:T}):sb.rpc('energy_hours',{p_device:dev.id,p_from:F,p_to:T}));if(r.error)throw r.error;rows=r.data||[]}
+ else rows=await enHours(dev,from,to);
  const by={};rows.forEach(r=>{const t=new Date(r.hour),k=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime(),e=by[k]||(by[k]={pv:0,ld:0,gi:0,go:0,pk:0,h:Array.from({length:24},()=>0)});e.pv+=+r.e_pv||0;e.ld+=+r.e_load||0;e.gi+=+r.e_grid_in||0;e.go+=+r.e_grid_out||0;e.pk=Math.max(e.pk,+r.pv_peak||0);e.h[t.getHours()]+=+r.e_pv||0});
  const ks=Object.keys(by).map(Number).filter(k=>by[k].pv>0||by[k].ld>0);if(!ks.length){s.D=[];return}
  const out=[];for(let d=new Date(Math.min(...ks));d<=pvDayStart(0);d.setDate(d.getDate()+1)){const k=d.getTime();out.push(Object.assign({d:new Date(d)},by[k]||{pv:0,ld:0,gi:0,go:0,pk:0,h:Array(24).fill(0)}))}s.D=out}
