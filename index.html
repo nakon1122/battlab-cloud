@@ -761,6 +761,8 @@ main a:not([class]),.card a:not([class]){color:var(--text);text-underline-offset
 @keyframes tiCellL{0%,55%,100%{opacity:0}22%{opacity:.86}}
 @media(prefers-reduced-motion:reduce){[data-theme=light] .tiW{animation:none;opacity:.3}}
 @media(max-width:899px){[data-theme=light] .tiH{background:linear-gradient(90deg,#e3e2e0,#cbcac8)}[data-theme=light] .tiD.bat{background:#e6e5e2}[data-theme=light] .tiN{background:#fff}}
+
+.tiL.lk{display:none}[data-theme=light] .tiL.lk{display:block}
 </style></head>
 <body>
 <header>
@@ -1277,7 +1279,7 @@ function tiScene(o){const on=w=>Math.abs(w)>10,n=o.ni>=2?2:1,b=Math.max(1,Math.m
  return {key,html:'<div class="tiS tiM'+(S!=null&&S<=15?' low':'')+'"><div class="in"><img '+tiSrc('b'+n+b+(day?'d':'n'))+' alt="'+alt+'">'+ly('s'+n,on(o.pv))+ly('j'+n,flow)+ly('o',on(o.ld))+ly('b',on(o.bt))+ly('g'+n,on(o.gr))+
   '<svg viewBox="0 0 1840 866" aria-hidden="true">'+TI_DEF+
   (on(o.pv)?TIC.w.map((L,i)=>'<g class="tiW" style="animation-delay:'+(i*.16).toFixed(2)+'s;animation-duration:'+(o.pv>4000?'2.4s':o.pv>1500?'3.2s':'4.4s')+'">'+L.map(p=>'<polygon points="'+p+'"/>').join('')+'</g>').join(''):'')+
-  P.S.map(d=>run(d,o.pv)).join('')+run(P.O,o.ld)+run(P.B,o.bt,o.bt<0)+run(P.G,o.gr,o.gr<0,' gr')+
+  (n===2&&flow?'<path class="tiL lk" d="M991 555L1184 555"/>':'')+P.S.map(d=>run(d,o.pv)).join('')+run(P.O,o.ld)+run(P.B,o.bt,o.bt<0)+run(P.G,o.gr,o.gr<0,' gr')+
   TIC['i'+n].map((q,i)=>{const w=(o.inv&&o.inv[i]!=null)?o.inv[i]:0;return tiTxt(q,.09,.6,30,tiPw(w)[0],'iv'+i)+tiTxt(q,.93,.6,17,tiPw(w)[1],'iu'+i,'end')+tiStrip([[q[0][0],q[0][1]+(q[3][1]-q[0][1])*.62],[q[1][0],q[1][1]+(q[2][1]-q[1][1])*.62],q[2],q[3]],on(w)?100:0,false,'il'+i)}).join('')+
   tiTxt(TIC.mt,.5,.5,20,tiPw(o.gr)[0],'mt','middle')+tiTxt(TIC.mt,.5,.84,13,tiPw(o.gr)[1],'mu','middle')+
   (S!=null?tiTxt(bat.cap,.95,.8,28,Math.round(S)+'%','cp','end')+bat.mod.map((q,i)=>{const z=b-1-i,v=o.packs&&num(o.packs[z])?o.packs[z]:S;return tiTxt(q,.045,.74,15,Math.round(v)+'%','m'+i)+tiStrip(q,v,true,'l'+i)}).join(''):'')+
