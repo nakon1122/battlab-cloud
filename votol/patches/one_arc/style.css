@@ -1,5 +1,5 @@
 body{background:#0E1013;color:#F6F7F8;font-family:"IBM Plex Sans Thai","Leelawadee UI",Thonburi,system-ui,sans-serif;font-size:16px;line-height:1.45}
-:root{--cp-bg:#0E1013;--cp-card:#1A1E23;--cp-line:#2B3138;--cp-text:#F6F7F8;--cp-muted:#A9B0B8;--cp-y:#FF6A1A;--cp-ok:#4ADE97;--gold:#FF6A1A;--y:#FF6A1A;--volt:#FF6A1A;--track-gold:#FF6A1A;--track-panel:#1A1E23}
+:root{background:#0E1013;--cp-bg:#0E1013;--cp-card:#1A1E23;--cp-line:#2B3138;--cp-text:#F6F7F8;--cp-muted:#A9B0B8;--cp-y:#FF6A1A;--cp-ok:#4ADE97;--gold:#FF6A1A;--y:#FF6A1A;--volt:#FF6A1A;--track-gold:#FF6A1A;--track-panel:#1A1E23}
 body p,body small{color:#A9B0B8}
 body b{color:inherit}
 body button{border-radius:12px;font-weight:600;background:#FF6A1A;color:#160800;min-height:44px}
