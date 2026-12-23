@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T06:26:34+07:00",
-  "notes": "Cloud Screen 2.11.1: one screen = one account (the screen tells the cloud its hardware id). Looks the same as 2.11.0.",
+  "updated": "2026-12-24T05:34:57+07:00",
+  "notes": "Cloud Screen 2.12.0: หน้าตาใหม่แบบเดียวกับเว็บ มีฉากโซลาร์และแสงวิ่งตามไฟจริง โทนสว่าง/มืด สลับภาษาไทย/อังกฤษได้",
   "boards": {
     "s3": {
       "version": "2.10.1",
@@ -29,16 +29,16 @@
       "title": "CYD 3.5\" (BMS screen)"
     },
     "cloudscreen": {
-      "version": "2.11.1",
-      "url": "fw/2.11.1/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
-      "size": 1556048,
-      "sha256": "2ab98b3b1e591c37677986f8cce3d6c805135ef8436e476fcf1827a06abab06d",
+      "version": "2.12.0",
+      "url": "fw/2.12.0/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
+      "size": 1725680,
+      "sha256": "78d2afe10d462a40ed848a06613cda19ad075a097546f91671567099b9e8c8a5",
       "install": {
-        "url": "fw/2.11.1/BATTLAB_CLOUDSCREEN_INSTALL.bin",
-        "size": 1621584,
-        "sha256": "26d37b6facb6aabf638e541f8069503a2efb9a4d160654464a3e3c024700f59f"
+        "url": "fw/2.12.0/BATTLAB_CLOUDSCREEN_INSTALL.bin",
+        "size": 1791216,
+        "sha256": "3266e39f0f8cd3ecb591c73d81aa3c31b26da61ad9beea984fafe59fa9b6ef45"
       },
-      "webtools": "fw/2.11.1/webtools-cloudscreen.json",
+      "webtools": "fw/2.12.0/webtools-cloudscreen.json",
       "title": "Cloud Screen (CYD 3.5\")"
     },
     "es3c40": {
@@ -55,20 +55,55 @@
       "title": "ES3C40 4.0\" (BMS screen, S3)"
     },
     "cloudscreen_es3c40": {
-      "version": "2.11.1",
-      "url": "fw/2.11.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
-      "size": 1501632,
-      "sha256": "270289501b733fc70ec659c6e7d70d2c608212bc002cccf02b1887d2ee06328a",
+      "version": "2.12.0",
+      "url": "fw/2.12.0/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
+      "size": 1671248,
+      "sha256": "67178c6f52b25d9c0ca936a4576ce140c357be064be882fb5fb3b488b3f16adb",
       "install": {
-        "url": "fw/2.11.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin",
-        "size": 1567168,
-        "sha256": "17c3cf88b09fc158233018076628d70e7cbcf49080ec8ec9c336dfb2ec94fe6c"
+        "url": "fw/2.12.0/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin",
+        "size": 1736784,
+        "sha256": "6d0bfd235dcbba6ba57bd63f28d5e134c257bb406ea077ca4ae3f4bf58697e77"
       },
-      "webtools": "fw/2.11.1/webtools-cloudscreen_es3c40.json",
+      "webtools": "fw/2.12.0/webtools-cloudscreen_es3c40.json",
       "title": "Cloud Screen (ES3C40 4.0\")"
     }
   },
+  "zip": {
+    "url": "fw/2.12.0/BATTLAB_v2.12.0_READY_TO_FLASH.zip",
+    "size": 12560223
+  },
   "history": [
+    {
+      "version": "2.12.0",
+      "date": "2026-12-24",
+      "notes": "Cloud Screen 2.12.0: หน้าตาใหม่แบบเดียวกับเว็บ มีฉากโซลาร์และแสงวิ่งตามไฟจริง โทนสว่าง/มืด สลับภาษาไทย/อังกฤษได้",
+      "zip": {
+        "url": "fw/2.12.0/BATTLAB_v2.12.0_READY_TO_FLASH.zip",
+        "size": 12560223
+      },
+      "boards": {
+        "s3": {
+          "app": "fw/2.10.1/BATTLAB_S3_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_S3_BLEFIX_INSTALL.bin"
+        },
+        "cyd35": {
+          "app": "fw/2.10.1/BATTLAB_CYD35_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_CYD35_INSTALL.bin"
+        },
+        "cloudscreen": {
+          "app": "fw/2.12.0/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
+          "install": "fw/2.12.0/BATTLAB_CLOUDSCREEN_INSTALL.bin"
+        },
+        "es3c40": {
+          "app": "fw/2.10.1/BATTLAB_ES3C40_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_ES3C40_INSTALL.bin"
+        },
+        "cloudscreen_es3c40": {
+          "app": "fw/2.12.0/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
+          "install": "fw/2.12.0/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin"
+        }
+      }
+    },
     {
       "version": "2.11.1",
       "date": "2026-12-01",
