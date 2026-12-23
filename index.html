@@ -678,7 +678,7 @@ summary{font-weight:400!important}
 #tab_ov .tiH{margin:0 0 14px;border-radius:22px;cursor:default}
 #tab_ov .tiN>div{padding-left:22px;padding-right:22px}
 @media(min-width:900px){#tab_ov .tiD{height:clamp(420px,42vw,560px)}#tab_ov .tiD .tiT{padding:34px 0 0 30px}#tab_ov .tiM .in{left:auto;right:0;transform:none;min-width:100%;-webkit-mask-image:none;mask-image:none}#tab_ov .tiP b{font-size:clamp(120px,12vw,160px)}}
-.tiX{display:flex;flex-wrap:wrap;gap:4px 22px;padding:0 22px 18px;background:#141416;color:#b9b7b2;font-size:14px}
+.tiX b{color:#f3f2ef}.tiX{display:flex;flex-wrap:wrap;gap:4px 22px;padding:0 22px 18px;background:#141416;color:#b9b7b2;font-size:14px}
 /* energy on the home page */
 .tiE{display:grid;gap:44px;padding:44px 0 40px}
 .tiE h2{margin:0;font-size:16px;font-weight:300;color:var(--muted)}
@@ -739,6 +739,28 @@ summary{font-weight:400!important}
 /* cell deviation chart: .bars (signal icon) forced 16px height on it */
 .cdev .bars{height:auto;align-items:stretch}
 main a:not([class]),.card a:not([class]){color:var(--text);text-underline-offset:3px}
+
+/* ---- light theme: the same room as a white studio (pictures in img/ti/l) ---- */
+[data-theme=light] .tiH{background:#e9e8e5;color:#17171a}
+[data-theme=light] .tiS{background:#e4e3e0}[data-theme=light] .tiM{background:none}
+[data-theme=light] .tiS img.ly{mix-blend-mode:multiply}
+[data-theme=light] .tiT .grp0,[data-theme=light] .tiP i,[data-theme=light] .tiT p+p{color:#55534e}
+[data-theme=light] .tiL{stroke:#f2a900;stroke-width:4.4}[data-theme=light] .tiL.gr{stroke:#4f6f94}
+[data-theme=light] .tiR{stroke:#fff3c4;stroke-width:4.4}[data-theme=light] .tiR.gr{stroke:#dbe8f6}
+[data-theme=light] .tiW polygon{fill:#ffd55e}
+[data-theme=light] .tiN,[data-theme=light] .tiX{background:#fff}[data-theme=light] .tiN{border-bottom:1px solid var(--line)}
+[data-theme=light] #tab_ov .tiN{border-bottom:0}
+[data-theme=light] .tiN span,[data-theme=light] .tiN small,[data-theme=light] .tiX{color:#5f5d58}[data-theme=light] .tiX b{color:#17171a}
+[data-theme=light] .tiN b.y{color:#946500}
+[data-theme=light] .tiPk{background:rgba(255,255,255,.78)!important;border-color:#bdbbb5;color:#17171a}
+[data-theme=light] .tiH .fhpick{background:#fff;box-shadow:0 8px 26px rgba(20,18,10,.14)}[data-theme=light] .tiH .fhpick button{color:#17171a;border-color:#d3d1cb}
+[data-theme=light] .dcard.ti .pic{background:#e4e3e0}[data-theme=light] .dcard.ti .pic.off img{filter:grayscale(1) opacity(.6)}
+[data-theme=light] .dcard.ti .gl{color:#2b2b2e;background:rgba(255,255,255,.8)}
+@media(min-width:1573px){[data-theme=light] .tiD{background:linear-gradient(90deg,#edecea calc(50% - 700px),#c9c9c8 calc(50% + 700px))}}
+[data-theme=light] .tiW{animation-name:tiCellL}
+@keyframes tiCellL{0%,55%,100%{opacity:0}22%{opacity:.86}}
+@media(prefers-reduced-motion:reduce){[data-theme=light] .tiW{animation:none;opacity:.3}}
+@media(max-width:899px){[data-theme=light] .tiH{background:linear-gradient(90deg,#e3e2e0,#cbcac8)}[data-theme=light] .tiD.bat{background:#e6e5e2}[data-theme=light] .tiN{background:#fff}}
 </style></head>
 <body>
 <header>
@@ -845,8 +867,8 @@ const ACCENTS={gold:'#ffcd14',cyan:'#3ee6ff',teal:'#36c4a8',blue:'#4f8ff0',viole
 const PREF_DEF={theme:'dark',accent:'gold',tempUnit:'C',refresh:5,upd:'B',notify:false,metrics:['soc','v','i','p','t','d'],range:24};
 let P={...PREF_DEF,...ls.get('bl_prefs',{})};if(!P.thT){P.accent='gold';P.theme='dark';P.thA=1;P.thT=1;try{ls.set('bl_prefs',P)}catch(e){}}
 const dark=()=>P.theme==='dark'||(P.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
-function applyTheme(){const d=dark();document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.setProperty('--accent',ACCENTS[P.accent]||ACCENTS.cyan);document.documentElement.style.setProperty('--on-accent',P.accent==='gold'?'#17150c':'#041218');document.querySelector('meta[name=theme-color]').content=d?'#0d0d0e':'#f4f3f1'}
-$('btnThemeQuick').onclick=()=>{P.theme=dark()?'light':'dark';ls.set('bl_prefs',P);applyTheme()};
+function applyTheme(){const d=dark();document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.setProperty('--accent',ACCENTS[P.accent]||ACCENTS.cyan);document.documentElement.style.setProperty('--on-accent',P.accent==='gold'?'#17150c':'#041218');document.querySelector('meta[name=theme-color]').content=d?'#0d0d0e':'#f4f3f1';tiSwap()}
+$('btnThemeQuick').onclick=()=>{P.theme=dark()?'light':'dark';savePrefs()};
 $('btnShowPass').onclick=()=>{const show=$('pass').type==='password';$('pass').type=show?'text':'password';$('btnShowPass').textContent=show?'ซ่อน':'แสดง';$('btnShowPass').setAttribute('aria-pressed',String(show));$('btnShowPass').setAttribute('aria-label',show?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน')};
 function savePrefs(){ls.set('bl_prefs',P);applyTheme();if(!demo)sb.auth.updateUser({data:{prefs:P}}).catch(()=>{});if(cur&&tab==='hist')loadHistory();else if(cur)renderDev()}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyTheme();if(cur&&tab==='hist')drawCharts()});
@@ -1231,8 +1253,11 @@ const FH_IC={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function fhW(n){return Math.round(Math.abs(n)).toLocaleString('en-US')+' W'}
 // ---------- studio look: real-time scene made of rendered pictures + live overlays (img/ti)
 const TIC={"w":[["887,36 931,36 932,73 886,73","1109,36 1153,36 1155,73 1110,73"],["934,36 979,36 979,73 934,73","886,75 932,75 932,114 886,114","1156,36 1200,36 1203,73 1158,73","1110,75 1156,75 1157,114 1112,114"],["981,36 1026,36 1027,73 982,73","934,75 979,75 980,114 934,114","886,116 932,116 932,155 886,155","1203,36 1248,36 1250,73 1205,73","1158,75 1203,75 1205,114 1160,114","1112,116 1158,116 1160,155 1114,155"],["1028,36 1073,36 1074,73 1029,73","982,75 1027,75 1028,114 982,114","934,116 980,116 980,155 934,155","886,157 932,157 932,197 886,197","1250,36 1295,36 1298,73 1253,73","1206,75 1251,75 1253,114 1208,114","1160,116 1206,116 1208,155 1162,155","1114,157 1160,157 1162,197 1115,197"],["1029,75 1074,75 1076,114 1030,114","982,116 1028,116 1028,155 983,155","934,157 980,157 981,197 934,197","1253,75 1298,75 1301,114 1256,114","1208,116 1254,116 1256,155 1210,155","1162,157 1208,157 1211,197 1164,197"],["1030,116 1076,116 1077,155 1031,155","983,157 1029,157 1030,197 983,197","1256,116 1302,116 1305,155 1259,155","1211,157 1256,157 1259,197 1213,197"],["1031,157 1077,157 1078,197 1032,197","1259,157 1305,157 1308,197 1262,197"]],"mt":[[772,340],[822,340],[822,392],[772,392]],"bat":{"1":{"cap":[[1443,698],[1697,698],[1697,730],[1442,730]],"mod":[[[1442,756],[1697,756],[1697,778],[1442,778]]]},"2":{"cap":[[1443,609],[1698,609],[1698,641],[1443,641]],"mod":[[[1442,756],[1697,756],[1697,778],[1442,778]],[[1443,666],[1697,666],[1697,689],[1443,689]]]},"3":{"cap":[[1443,520],[1698,520],[1698,551],[1443,551]],"mod":[[[1442,756],[1697,756],[1697,778],[1442,778]],[[1443,666],[1697,666],[1697,689],[1443,689]],[[1443,577],[1698,577],[1698,600],[1443,600]]]},"4":{"cap":[[1444,430],[1699,430],[1698,462],[1444,462]],"mod":[[[1442,756],[1697,756],[1697,778],[1442,778]],[[1443,666],[1697,666],[1697,689],[1443,689]],[[1443,577],[1698,577],[1698,600],[1443,600]],[[1444,487],[1698,487],[1698,510],[1443,510]]]}},"i1":[[[1039,304],[1143,304],[1143,363],[1039,363]]],"p1":{"S":["M1088 202L1088 285"],"O":"M1088 473L1088 555L991 555L991 655","B":"M1088 473L1088 555L1184 555L1184 747L1388 747","G":"M833 379L1018 379"},"i2":[[[940,304],[1045,304],[1045,363],[940,363]],[[1137,304],[1242,304],[1242,363],[1137,363]]],"p2":{"S":["M991 202L991 285","M1184 202L1184 285"],"O":"M991 473L991 555L991 655","B":"M1184 473L1184 555L1184 747L1388 747","G":"M833 379L921 379"},"t":{"bat4":{"mod":[[[277.5,401.2],[496.6,421.9],[496.5,443.6],[277.7,421.8]],[[276.6,319.4],[497.2,335.6],[497.0,357.6],[276.8,340.3]],[[275.6,236.6],[497.7,248.1],[497.5,270.5],[275.9,257.7]],[[274.7,152.7],[498.2,159.4],[498.1,182.1],[274.9,174.1]]],"cap":[[274.1,98.4],[498.6,102.1],[498.4,134.0],[274.4,128.6]]},"bat3":{"mod":[[[244.0,380.3],[514.7,400.8],[514.5,427.9],[244.3,405.9]],[[243.0,278.8],[515.2,293.6],[515.1,320.9],[243.3,304.6]],[[242.0,176.1],[515.8,185.0],[515.7,212.7],[242.3,202.3]]],"cap":[[241.4,109.8],[516.2,114.9],[516.0,153.9],[241.7,146.7]]},"bat2":{"mod":[[[212.0,336.2],[531.9,356.9],[531.8,388.9],[212.3,366.5]],[[210.8,215.8],[532.6,229.6],[532.4,262.1],[211.1,246.5]]],"cap":[[210.0,138.1],[533.0,147.5],[532.8,193.2],[210.5,181.3]]},"bat1":{"mod":[[[211.4,273.7],[532.3,290.9],[532.1,323.1],[211.7,304.3]]],"cap":[[210.6,196.4],[532.7,209.2],[532.5,254.7],[211.0,239.5]]},"inv2":{"scr":[[[217.9,154.0],[363.0,154.1],[363.2,237.5],[218.3,238.1]],[[484.0,154.2],[624.9,154.3],[624.5,236.5],[483.9,237.0]]]},"inv1":{"scr":[[[350.4,153.6],[494.5,153.7],[494.4,236.9],[350.5,237.3]]]},"ups1":{"mod":[[[216.8,237.1],[541.3,255.9],[541.1,288.6],[217.2,267.9]]]}}};
-const TI_V='1';
-const tiImg=n=>'img/ti/'+n+'.webp?v='+TI_V;
+const TI_V='1',TI_VL='1';
+// dark() picks the studio: black wall or white wall (img/ti/l)
+const tiImg=n=>dark()?'img/ti/'+n+'.webp?v='+TI_V:'img/ti/l/'+n+'.webp?v='+TI_VL;
+const tiSrc=n=>'data-ti="'+n+'" src="'+tiImg(n)+'"';
+function tiSwap(){document.querySelectorAll('img[data-ti]').forEach(e=>{const u=tiImg(e.dataset.ti);if(e.getAttribute('src')!==u)e.src=u})}
 const tiPt=q=>q.map(p=>p.join(',')).join(' ');
 const tiKw=w=>(Math.abs(w||0)/1000).toFixed(Math.abs(w||0)>=9950?0:1);
 const tiPw=w=>{const a=Math.abs(w||0);return a>=100?[(a/1000).toFixed(1),'kW']:[String(Math.round(a)),'W']};
@@ -1244,12 +1269,12 @@ function tiTxt(q,u,v,size,t,k,anchor){const x=q[0][0]+(q[1][0]-q[0][0])*u,y=q[0]
 const TI_DEF='<defs><filter id="tiGl" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
 // o: {ni inverters, nb batteries, soc, pv, ld, gr (+buy −sell), bt (+charge −discharge), inv:[w,…]}
 function tiScene(o){const on=w=>Math.abs(w)>10,n=o.ni>=2?2:1,b=Math.max(1,Math.min(4,o.nb||1)),day=o.pv>30,P=TIC['p'+n],bat=TIC.bat[b],S=o.soc;
- const du=w=>{const a=Math.abs(w);return a<500?'3.8s':a<1500?'3s':a<4000?'2.2s':'1.6s'},ly=(id,v)=>v?'<img class="ly on" src="'+tiImg(id)+'" alt="" loading="eager">':'';
+ const du=w=>{const a=Math.abs(w);return a<500?'3.8s':a<1500?'3s':a<4000?'2.2s':'1.6s'},ly=(id,v)=>v?'<img class="ly on" '+tiSrc(id)+' alt="" loading="eager">':'';
  const run=(d,w,rev,c)=>on(w)?'<path class="tiL'+(c||'')+'" d="'+d+'"/><path class="tiR'+(rev?' rev':'')+(c||'')+'" d="'+d+'" style="animation-duration:'+du(w)+'"/>':'';
  const flow=on(o.bt)||on(o.ld)||on(o.gr);
  const key=[n,b,day,on(o.pv),on(o.ld),on(o.gr),o.gr<0,on(o.bt),o.bt>0,du(o.pv),du(o.ld),du(o.gr),du(o.bt),S!=null,S>0,S!=null&&S<=15].join('|');
  const alt=(on(o.pv)?'แผงโซลาร์กำลังผลิตไฟ ':'แผงโซลาร์ยังไม่ผลิตไฟ ')+(o.bt>10?'แบตกำลังชาร์จ ':o.bt<-10?'แบตกำลังจ่ายไฟ ':'')+(o.gr>10?'กำลังซื้อไฟจากการไฟฟ้า':o.gr<-10?'กำลังขายไฟ':'');
- return {key,html:'<div class="tiS tiM'+(S!=null&&S<=15?' low':'')+'"><div class="in"><img src="'+tiImg('b'+n+b+(day?'d':'n'))+'" alt="'+alt+'">'+ly('s'+n,on(o.pv))+ly('j'+n,flow)+ly('o',on(o.ld))+ly('b',on(o.bt))+ly('g'+n,on(o.gr))+
+ return {key,html:'<div class="tiS tiM'+(S!=null&&S<=15?' low':'')+'"><div class="in"><img '+tiSrc('b'+n+b+(day?'d':'n'))+' alt="'+alt+'">'+ly('s'+n,on(o.pv))+ly('j'+n,flow)+ly('o',on(o.ld))+ly('b',on(o.bt))+ly('g'+n,on(o.gr))+
   '<svg viewBox="0 0 1840 866" aria-hidden="true">'+TI_DEF+
   (on(o.pv)?TIC.w.map((L,i)=>'<g class="tiW" style="animation-delay:'+(i*.16).toFixed(2)+'s;animation-duration:'+(o.pv>4000?'2.4s':o.pv>1500?'3.2s':'4.4s')+'">'+L.map(p=>'<polygon points="'+p+'"/>').join('')+'</g>').join(''):'')+
   P.S.map(d=>run(d,o.pv)).join('')+run(P.O,o.ld)+run(P.B,o.bt,o.bt<0)+run(P.G,o.gr,o.gr<0,' gr')+
@@ -1261,7 +1286,7 @@ function tiScene(o){const on=w=>Math.abs(w)>10,n=o.ni>=2?2:1,b=Math.max(1,Math.m
 function tiPic(kind,n,soc,w,packs){const id=kind==='inv'?'inv'+(n>=2?2:1):kind==='bat'?'bat'+Math.max(1,Math.min(4,n||1)):'ups1',c=TIC.t[id];let s='';
  if(kind==='inv')s=c.scr.map((q,i)=>{const v=w&&w[i]!=null?w[i]:0;return tiTxt(q,.09,.6,46,tiPw(v)[0],'iv'+i)+tiTxt(q,.93,.6,24,tiPw(v)[1],'iu'+i,'end')+tiStrip([[q[0][0],q[0][1]+(q[3][1]-q[0][1])*.62],[q[1][0],q[1][1]+(q[2][1]-q[1][1])*.62],q[2],q[3]],Math.abs(v)>10?100:0,false,'il'+i)}).join('');
  else if(soc!=null)s=c.mod.map((q,i)=>{const z=c.mod.length-1-i,v=packs&&num(packs[z])?packs[z]:soc,h=q[3][1]-q[0][1];return tiTxt(q,.045,.74,+(h*.66).toFixed(1),Math.round(v)+'%','m'+i)+tiStrip(q,v,true,'l'+i)}).join('')+(c.cap?tiTxt(c.cap,.95,.78,+((c.cap[3][1]-c.cap[0][1])*.8).toFixed(1),Math.round(soc)+'%','cp','end'):'');
- return '<img src="'+tiImg('t_'+id)+'" alt="" loading="lazy"><svg viewBox="0 0 840 560" aria-hidden="true"'+(soc!=null&&soc<=15?' class="low"':'')+'>'+TI_DEF+s+'</svg>'}
+ return '<img '+tiSrc('t_'+id)+' alt="" loading="lazy"><svg viewBox="0 0 840 560" aria-hidden="true"'+(soc!=null&&soc<=15?' class="low"':'')+'>'+TI_DEF+s+'</svg>'}
 const tiMembers=()=>{const m=new Set();devs.forEach(d=>{const a=((latest[d.id]||{}).data||{}).members;if(Array.isArray(a))a.forEach(x=>m.add(x.sn))});return m};
 const tiShown=()=>{const m=tiMembers();return devs.filter(d=>!(d.ext_id&&m.has(d.ext_id)))};
 const tiIsInv=d=>d.kind==='inverter'||!!((latest[d.id]||{}).data||{}).inv;
@@ -1536,7 +1561,7 @@ function invHero(d,x,soc){const P=v=>num(v)?Math.round(v):0,ppv=P(d.ppv),pl=P(d.
   '<text x="285" y="340" text-anchor="middle" class="pm">ไฟบ้าน</text><text x="285" y="364" text-anchor="middle" class="pv">'+tp('hm',pl)+'</text></svg>';
  const chips=[num(d.vac)&&d.vac>0?['ไฟ AC',(+d.vac).toFixed(0)+' V']:null,num(d.t1)&&d.t1>-50?['อุณหภูมิเครื่อง',fmtT(d.t1)+' '+tU()]:null,num(d.pinv)?['อินเวอร์เตอร์',W(P(d.pinv))]:null].filter(Boolean);
  const TH=tiHero(cur,latest[cur.id],true);chips.push(['ที่มาข้อมูล',d.src==='dongle'?'ดองเกิล ทุก 10 วินาที':'คลาวด์ ทุก '+(d.fw&&d.fw!=='luxpower'?'2-5 นาที':'1 นาที')]);if(self!=null)chips.unshift(['ใช้ไฟตัวเอง',self+'%']);
- const hero='<div class="tiH" id="ivFlow" data-k="'+esc(TH.key)+'">'+TH.html+'<div class="tiX">'+chips.map(c=>'<span>'+c[0]+' <b data-t="x_'+esc(c[0])+'" style="color:#f3f2ef">'+c[1]+'</b></span>').join('')+'</div></div>';
+ const hero='<div class="tiH" id="ivFlow" data-k="'+esc(TH.key)+'">'+TH.html+'<div class="tiX">'+chips.map(c=>'<span>'+c[0]+' <b data-t="x_'+esc(c[0])+'">'+c[1]+'</b></span>').join('')+'</div></div>';
  const E=k=>num(d[k])?+d[k]:null,ep=E('epv'),el=E('eload'),eg=E('egrid'),ei=E('ein'),eo=E('eout'),mx=Math.max(1,ep||0,el||0,eg||0,ei||0,eo||0);
  const IC={sun:'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2',home:'M3 11l9-8 9 8M5 10v10h14V10',grid:'M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5',bat:'M3 8h15a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3zM22 11v2'};
  const tl=(lab,v,col,ic,txt)=>v==null?'':'<div class="pTile"><div class="pTl"><i style="background:'+col+'22"><svg viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+ic+'"/></svg></i><span>'+lab+'</span></div><b'+(txt?' style="font-size:17px;white-space:nowrap"':'')+'>'+(txt||v.toFixed(1))+'<small> kWh</small></b><div class="pBar"><i style="width:'+Math.min(100,v/mx*100).toFixed(0)+'%;background:'+col+'"></i></div></div>';
@@ -1596,7 +1621,7 @@ function renderOv(){const l=latest[cur.id],s=dset(cur),d=l&&l.data||{},x=derive(
    '<div class="muted" style="margin-top:4px">'+(ev&&rk!=null?'วิ่งได้อีกประมาณ <b style="color:var(--text)">'+Math.round(rk)+' กม.</b> ที่ '+s.profile.whkm+' Wh/กม.':x.mode==='chg'&&num(x.eta)?'เต็มในอีกประมาณ <b style="color:var(--text)">'+hm(x.eta)+'</b>':x.mode==='dsg'&&num(x.eta)?'ใช้ได้อีกประมาณ <b style="color:var(--text)">'+hm(x.eta)+'</b>':'')+'</div>'+
    '<div style="margin-top:10px;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums">'+rollHtml('v:'+cur.id,fmt(d.v,2))+' <span class="muted" style="font-size:16px">V</span> &nbsp; '+rollHtml('i:'+cur.id,fmt(d.i,1))+' <span class="muted" style="font-size:16px">A</span></div>'+
    '<div class="pills"><span class="pill '+(d.chg?'on':'off')+'">ชาร์จ '+(d.chg?'เปิด':'ปิด')+'</span><span class="pill '+(d.dsg?'on':'off')+'">จ่ายไฟ '+(d.dsg?'เปิด':'ปิด')+'</span><span class="pill">'+esc(CHEM[x.chem].n)+'</span>'+(x.cells?'<span class="pill">'+x.cells.length+'S</span>':'')+(packsOf(d)?'<span class="pill on">ทั้งแบงก์ '+packsOf(d).length+' ลูก</span>':'')+'</div>'+flowSvg(x.mode,d,s)+'</div></div>';
-  }else if(DS==='S'){const BH=tiBatHero(cur,l,true);h+='<div class="tiH" id="ivFlow" data-k="'+esc(BH.key)+'">'+BH.html+'<div class="tiX">'+[['ชาร์จ',d.chg?'เปิด':'ปิด'],['จ่ายไฟ',d.dsg?'เปิด':'ปิด'],['ชนิดเซลล์',esc(CHEM[x.chem].n)]].concat(num(x.delta)?[['เซลล์ต่างกัน',x.delta+' mV']]:[]).map(c=>'<span>'+c[0]+' <b data-t="x_'+c[0]+'" style="color:#f3f2ef">'+c[1]+'</b></span>').join('')+'</div></div>'}else h+=heroABC(DS,d,x,s,soc,rk,ev,st);}
+  }else if(DS==='S'){const BH=tiBatHero(cur,l,true);h+='<div class="tiH" id="ivFlow" data-k="'+esc(BH.key)+'">'+BH.html+'<div class="tiX">'+[['ชาร์จ',d.chg?'เปิด':'ปิด'],['จ่ายไฟ',d.dsg?'เปิด':'ปิด'],['ชนิดเซลล์',esc(CHEM[x.chem].n)]].concat(num(x.delta)?[['เซลล์ต่างกัน',x.delta+' mV']]:[]).map(c=>'<span>'+c[0]+' <b data-t="x_'+c[0]+'">'+c[1]+'</b></span>').join('')+'</div></div>'}else h+=heroABC(DS,d,x,s,soc,rk,ev,st);}
   const invKeys=['soc','ppv','pload','pgrid','v','i','vac','t1','einv'].filter(k=>{if(k==='vac')return num(d.vac)&&d.vac>0;if(k==='t1')return num(d.t1)&&d.t1>-50;if(k==='einv')return num(d.epv)||num(d.eload);return true});
   const tkeys=d.inv?invKeys:s.order.filter(k=>!s.hidden.includes(k));
   const tiles=tkeys.map(k=>tileHtml(k,d,x,s)).join('');
