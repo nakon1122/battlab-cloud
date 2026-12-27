@@ -2,117 +2,118 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0c0f13">
+<meta name="theme-color" content="#0d0d0e">
 <title>หลังบ้าน BATTLAB</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23101820%22%2F%3E%3Cpath%20fill%3D%22%23FFD326%22%20d%3D%22M38%205%2013%2035h16l-4%2024%2026-32H35z%22%2F%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bl_admin_theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500&display=swap">
 <style>
-:root{--bg:#07090c;--card:#11161c;--card2:#0e1318;--line:#232c36;--text:#eef2f5;--muted:#a3afba;--dim:#6f7c88;--y:#ffcf22;--ok:#3ddc84;--bad:#ff6b5a;--warn:#ffb020;--blue:#59c3ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;
-  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px)}
-.num{font-family:"Chakra Petch",sans-serif;font-variant-numeric:tabular-nums}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-a{color:var(--y)}a.btn{color:var(--text)}
-.wrap{max-width:1240px;margin:0 auto;padding:18px clamp(12px,3vw,28px) 60px}
-.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:6px 0 16px}
-.head h1{margin:0;font:700 26px "Chakra Petch",sans-serif;letter-spacing:.04em}
-.head h1 b{color:var(--y)}
-.role{padding:4px 10px;border-radius:999px;background:#ffcf2222;color:var(--y);font-size:12px;font-weight:700}
-.sp{flex:1}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:var(--card2);border:1px solid var(--line);border-radius:18px;margin-bottom:16px}
-.tabs button{min-height:44px;padding:8px 16px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
-.tabs button[aria-pressed=true]{background:var(--y);color:#151000}
-.tabs .cnt{font:600 12px "Chakra Petch";padding:1px 7px;border-radius:99px;background:#ffffff14}
-.tabs button[aria-pressed=true] .cnt{background:#0000001f}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.tile{position:relative;overflow:hidden}
-.tile .l{font-size:12px;color:var(--muted)}
-.tile .v{font:700 30px "Chakra Petch",sans-serif;margin-top:2px}
-.tile .s{font-size:12px;color:var(--dim)}
-.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 4s ease-in-out infinite}
-@keyframes sheen{60%,100%{transform:translateX(100%)}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.bar input[type=search]{flex:1 1 240px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
-.chip{min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:600}
-.chip[aria-pressed=true]{border-color:var(--y);color:var(--y);background:#ffcf2214}
-.list{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);width:100%;text-align:left;transition:border-color .2s,transform .2s}
-.row:hover{border-color:#3a4652;transform:translateY(-1px)}
-.row .main{flex:1;min-width:0}
-.row .t,.row .m{display:block}
-.row .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .m{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .r{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
-.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:#ffffff0d}
-.ic svg{width:22px;height:22px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px;vertical-align:middle}
-.dot.on{background:var(--ok);box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
-.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:1px}
-.b-super{background:#ffcf2226;color:var(--y)}.b-support{background:#59c3ff22;color:var(--blue)}.b-ban{background:#ff6b5a26;color:var(--bad)}.b-unc{background:#ffb02026;color:var(--warn)}
-.empty{padding:30px;text-align:center;color:var(--muted)}
-.sk{height:62px;border-radius:14px;background:linear-gradient(90deg,#11161c,#18202a,#11161c);background-size:200% 100%;animation:sk 1.2s infinite}
-@keyframes sk{to{background-position:-200% 0}}
-/* drawer */
-.drawer{position:fixed;inset:0;z-index:2147483100;display:flex;justify-content:flex-end;background:#000a;backdrop-filter:blur(4px);animation:fade .2s}
-.drawer[hidden]{display:none}
-.panel{width:min(520px,100%);height:100%;overflow:auto;background:#0d1217;border-left:1px solid var(--line);padding:20px;animation:slide .28s cubic-bezier(.2,.9,.2,1)}
-@keyframes slide{from{transform:translateX(40px);opacity:0}}
-@keyframes fade{from{opacity:0}}
-.panel h2{margin:0;font:700 22px "Chakra Petch",sans-serif;word-break:break-all}
-.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin:14px 0}
-.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-all}
-.sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.sec h3{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600}
-.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#16202a;font-weight:600}
-.btn:hover{filter:brightness(1.2)}
-.btn.y{background:var(--y);border-color:var(--y);color:#151000}
-.btn.red{background:transparent;border-color:#ff6b5a88;color:var(--bad)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 200px}
-.field input,.field select{min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
-.x{float:right;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:20px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483200;padding:12px 18px;border-radius:12px;background:#1b252f;border:1px solid var(--line);box-shadow:0 10px 30px #0008;animation:fade .2s;max-width:90vw}
-.toast.err{border-color:var(--bad);color:#ffd4ce}
-.gate{max-width:460px;margin:12vh auto;text-align:center}
-.note{font-size:12px;color:var(--dim)}
-.log .row{cursor:default}
-.otaRow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.otaRow input[type=checkbox]{width:22px;height:22px;accent-color:#ffcf22;flex:none}
-.otaRow label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer}
-.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#ffffff12;color:var(--muted);white-space:nowrap}
-.st.ok{background:#3ddc8422;color:var(--ok)}.st.err{background:#ff6b5a22;color:var(--bad)}.st.run{background:#ffcf2222;color:var(--y)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
-.confirm{position:fixed;inset:0;z-index:2147483150;display:grid;place-items:center;background:#000b;backdrop-filter:blur(4px)}
-.confirm>div{width:min(460px,92vw)}
-@media(max-width:640px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}.row .r{display:none}}
+:root{color-scheme:dark;--bg:#0d0d0e;--side:#111113;--card:#161618;--card2:#1c1c1f;--line:#28282c;--line2:#38383d;--text:#f3f2ef;--muted:#aaa8a3;--dim:#8a8883;--y:#ffcd14;--yt:#ffcd14;--on:#17150c;--ok:#6fd58a;--bad:#ff7a6b;--warn:#ffb54a;--info:#8ab8ff;--hover:#ffffff08;--shade:#000000a8}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4f0;--side:#fff;--card:#fff;--card2:#f6f4f0;--line:#e6e2da;--line2:#cfcac0;--text:#1c1b19;--muted:#5f5c56;--dim:#7a766f;--yt:#7a5a00;--ok:#1c7a3b;--bad:#c0321f;--warn:#96600a;--info:#2a5fb8;--hover:#00000008;--shade:#1c1b1966}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:300 15px/1.55 Kanit,"Noto Sans Thai",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:500}h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:400}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* shell */
+#app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--line);padding:22px 14px 14px;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:0 10px 20px;text-decoration:none}.logo img{height:28px;width:auto;display:block}.logo span{font-size:12px;color:var(--muted);border-left:1px solid var(--line2);padding-left:10px;line-height:1.2}
+:root[data-theme=light] .lgD,:root[data-theme=dark] .lgL{display:none!important}
+.side h4{margin:16px 10px 6px;font-size:12px;font-weight:400;color:var(--dim)}
+.nv{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);text-align:left;text-decoration:none;font-weight:300}
+.nv:hover{background:var(--hover);color:var(--text)}.nv[aria-current=page]{background:var(--card2);color:var(--text);font-weight:400}.nv[aria-current=page]:before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--y)}
+.nv[aria-current=page] svg{color:var(--yt)}.nv .c{margin-left:auto;font-size:13px;color:var(--dim)}.nv .c.al{color:var(--on);background:var(--y);border-radius:9px;padding:0 7px;font-weight:500;line-height:18px;font-size:12px}
+.side .foot{margin-top:auto;padding-top:14px}.who{display:flex;align-items:center;gap:10px;padding:12px 10px 4px;border-top:1px solid var(--line);margin-top:10px}.who .av{flex:none}.who div{flex:1;font-size:13px;line-height:1.35}.who div span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who div span:last-child{color:var(--dim);font-size:12px}
+.main{padding:0 clamp(16px,3vw,40px) 60px;max-width:1480px;width:100%}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:18px 0 14px;background:var(--bg)}
+.top h1{font-size:26px;font-weight:300;line-height:1.25}.top p{font-size:13px;color:var(--dim)}.top .sp{flex:1}
+.mob{display:none}
+/* pieces */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:21px;border:1px solid var(--line2);background:transparent;color:var(--text);font-weight:400;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--text)}.btn.y{background:var(--y);border-color:var(--y);color:var(--on)}.btn.y:hover{filter:brightness(1.07)}.btn.red{border-color:color-mix(in srgb,var(--bad) 55%,transparent);color:var(--bad)}.btn.red:hover{border-color:var(--bad)}.btn.s{min-height:34px;padding:0 14px;font-size:14px}.btn.q{border-color:transparent;color:var(--muted)}.btn.q:hover{color:var(--text);background:var(--hover)}.btn.ic{width:42px;padding:0}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}.hd h2{font-size:17px;flex:1}.hd .n{font-size:13px;color:var(--dim)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-top:16px;align-items:start}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px}
+.kpi>button,.kpi>div{padding:20px 22px;border:0;border-left:1px solid var(--line);background:transparent;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.kpi>:first-child{border-left:0}.kpi>button:hover{background:var(--hover)}
+.kpi .l{font-size:14px;color:var(--muted);display:block}.kpi .v{display:block;font-size:38px;font-weight:200;line-height:1.25;font-variant-numeric:tabular-nums}.kpi .v small{font-size:17px;font-weight:300;color:var(--dim)}.kpi .s{display:block;font-size:13px;color:var(--dim)}
+.br{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.br i{display:block;height:100%;border-radius:2px;background:var(--text)}
+.todo{display:flex;flex-direction:column}.todo>div{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}.todo>div:first-child{border-top:0;padding-top:2px}.todo .tx{flex:1}.todo .tx b{display:block;font-weight:400}.todo .tx span{display:block;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none;display:inline-block}.pip.on{background:var(--ok)}.pip.warn{background:var(--warn)}.pip.bad{background:var(--bad)}
+.kd{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px;gap:4px 14px;align-items:center;padding:11px 0;border:0;border-top:1px solid var(--line);background:transparent;width:100%;text-align:left}.kd:first-of-type{border-top:0}.kd:hover .nm{text-decoration:underline;text-underline-offset:4px}.kd .nm{display:flex;align-items:center;gap:12px}.kd .nm svg{color:var(--muted)}.kd .r{text-align:right}
+.fwr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}.fwr .br{grid-column:1/3}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}.st.ok{color:var(--ok)}.st.err{color:var(--bad)}.st.run{color:var(--yt)}.st.warn{color:var(--warn)}.st.off{color:var(--dim)}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);margin-left:8px;font-weight:300;white-space:nowrap}.tag.y{border-color:color-mix(in srgb,var(--y) 55%,transparent);color:var(--yt)}.tag.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);color:var(--bad)}.tag.warn{border-color:color-mix(in srgb,var(--warn) 55%,transparent);color:var(--warn)}
+/* toolbar + table */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.srch{position:relative;flex:1 1 260px;max-width:440px}.srch svg{position:absolute;left:14px;top:11px;color:var(--dim)}.srch input{width:100%;min-height:42px;padding:0 14px 0 42px;border-radius:21px;border:1px solid var(--line2);background:var(--card)}
+input::placeholder{color:var(--dim)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:21px;background:var(--card);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;min-height:34px;padding:0 14px;border:0;border-radius:17px;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap}.seg button:hover{color:var(--text)}.seg button[aria-pressed=true]{background:var(--card2);color:var(--text);box-shadow:0 0 0 1px var(--line2)}.seg .num{color:var(--dim);margin-left:4px}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tr{display:grid;gap:4px 18px;align-items:center;width:100%;padding:11px 20px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;font-weight:300}
+button.tr:hover,label.tr:hover{background:var(--hover)}.tr.h{border-top:0;padding:4px 20px;background:var(--card2);min-height:42px}.tr.h button,.tr.h span{border:0;background:transparent;padding:0;font-size:13px;color:var(--muted);text-align:left;display:inline-flex;align-items:center;gap:5px;min-height:34px}.tr.h button:hover{color:var(--text)}.tr.h [aria-sort]{color:var(--text)}
+.tr>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .sub{display:block;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .mt{color:var(--muted);font-size:14px}
+.c-mem{grid-template-columns:minmax(220px,2.2fr) minmax(170px,1.4fr) 110px 130px 130px}.c-dev{grid-template-columns:minmax(210px,1.9fr) 132px minmax(150px,1.4fr) minmax(130px,1fr) minmax(120px,1fr) 96px}
+.c-ota{grid-template-columns:22px minmax(200px,1.6fr) 130px minmax(130px,1fr) minmax(170px,1.2fr);cursor:pointer}.c-ota.nosel{grid-template-columns:minmax(200px,1.6fr) 130px minmax(130px,1fr) minmax(170px,1.2fr);cursor:default}
+.nmc{display:flex!important;align-items:center;gap:13px}.nmc>span{overflow:hidden}.nmc .t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}.nmc .t.f{display:flex;align-items:center}.nmc .t.f>span{overflow:hidden;text-overflow:ellipsis}.nmc .tag{flex:none;font-style:normal}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2);font-weight:400;flex:none;color:var(--muted)}.av.sq{border-radius:10px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--y);flex:none;margin:0}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.sk{height:58px;border-radius:12px;background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}@keyframes sk{to{background-position:-200% 0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:16px}
+.go{position:sticky;bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;padding:14px 14px 14px 20px;border-radius:16px;background:var(--card2);border:1px solid var(--line2);box-shadow:0 12px 30px #00000040}.go p{flex:1 1 320px;font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--dim)}
+.log{padding:4px 20px}.log h3{padding:16px 0 4px;font-size:14px;color:var(--muted)}.log .e{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-top:1px solid var(--line)}.log .e>span:first-child{color:var(--dim);font-size:14px}.log .e b{font-weight:400}.log .e .d{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}.log .e .by{color:var(--dim);font-size:13px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+/* drawer, dialog, toast */
+.drawer{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end;background:var(--shade);animation:fade .18s}
+.panel{width:min(540px,100%);height:100%;overflow:auto;background:var(--side);border-left:1px solid var(--line);padding:24px 26px calc(30px + env(safe-area-inset-bottom));animation:slide .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(32px);opacity:0}}@keyframes fade{from{opacity:0}}
+.ph{display:flex;align-items:center;gap:14px;padding-right:50px}.ph h2{font-size:21px;font-weight:400;overflow-wrap:anywhere;line-height:1.35}.ph p{color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:0 12px}.x{position:absolute;right:20px;top:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--side);display:grid;place-items:center}.x:hover{border-color:var(--text)}
+.kv{margin:18px 0 0}.kv div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.kv div:first-child{border-top:0}.kv dt{color:var(--dim)}.kv dd{overflow-wrap:anywhere}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sec h3{font-size:16px;margin-bottom:10px}.sec .note{margin-top:8px}.sec.dg h3{color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);flex:1 1 200px}.field input,.field select{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:15px;width:100%}
+.mini{display:flex;align-items:center;gap:12px;width:100%;padding:9px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-radius:10px;background:transparent;text-align:left}.mini:hover{background:var(--hover)}.mini .t{display:block;font-weight:400}.mini .sub{display:block;font-size:13px;color:var(--dim)}
+.dlg{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:var(--shade);animation:fade .15s}.dlg>div{width:min(460px,100%);background:var(--side);border:1px solid var(--line2);border-radius:20px;padding:26px}.dlg h2{font-size:20px;margin-bottom:8px}.dlg p{color:var(--muted);white-space:pre-line}.dlg .act{justify-content:flex-end;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;padding:12px 20px;border-radius:14px;background:var(--text);color:var(--bg);font-weight:400;animation:fade .2s;max-width:90vw}.toast.err{background:var(--bad);color:#1d0a07}:root[data-theme=light] .toast.err{color:#fff}
+.gate{max-width:460px;margin:14vh auto 0;padding:32px;text-align:center}.gate img{height:34px;margin-bottom:22px}.gate h2{font-size:22px;margin-bottom:8px}.gate p{color:var(--muted)}
+@media(max-width:1180px){.g2{grid-template-columns:1fr}.c-mem{grid-template-columns:minmax(180px,2fr) minmax(130px,1.3fr) 80px 120px}.c-dev{grid-template-columns:minmax(170px,1.7fr) 116px minmax(130px,1.3fr) minmax(130px,1fr)}.c-dev>.net,.c-dev>.o6,.c-mem>.o4{display:none!important}}
+@media(max-width:900px){
+ #app{display:block}.side{display:none}.main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.top{padding:calc(12px + env(safe-area-inset-top)) 0 10px}.top h1{font-size:23px}
+ .mob{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:var(--side);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.mob button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;justify-content:center;border:0;border-radius:12px;background:transparent;color:var(--dim);font-size:12px}.mob button[aria-current=page]{color:var(--text)}.mob button[aria-current=page] svg{color:var(--yt)}
+ .kpi{grid-template-columns:1fr 1fr}.kpi>*{padding:16px}.kpi>:nth-child(odd){border-left:0}.kpi>:nth-child(n+3){border-top:1px solid var(--line)}.kpi .v{font-size:32px}
+ .tr.h{display:none}.tr{padding:12px 16px}.tw .tr:nth-child(2){border-top:0}
+ .c-mem,.c-dev{grid-template-columns:minmax(0,1fr) auto}.c-mem>.o3,.c-mem>.o4,.c-dev>.o3,.c-dev>.o4,.c-dev>.net,.c-dev>.o6{display:none}.c-mem>.o2{grid-column:1/3;grid-row:2;padding-left:49px}.c-mem>.o5{text-align:right}
+ .c-ota{grid-template-columns:22px minmax(0,1fr) auto}.c-ota.nosel{grid-template-columns:minmax(0,1fr) auto}.c-ota>.o4{grid-column:2/4;grid-row:2;white-space:normal}.c-ota.nosel>.o4{grid-column:1/3}.c-ota>.o2{display:none}.c-ota>.o3{text-align:right}
+ .steps>*{grid-column:auto!important}.steps{grid-template-columns:1fr}.go{bottom:calc(74px + env(safe-area-inset-bottom))}.go p{display:none}.go .btn{flex:1}.srch{max-width:none;flex-basis:100%}.seg{max-width:100%}.panel{padding:20px 18px 40px;border-left:0}.log .e{grid-template-columns:48px minmax(0,1fr)}.log .e .by{grid-column:2}
+}
+@media(max-width:520px){.kv div{grid-template-columns:108px minmax(0,1fr)}.todo>div{flex-wrap:wrap}.todo .tx{flex:1 1 70%}.todo .act{padding-left:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="gate" class="gate card" hidden></div>
-  <div id="app" hidden>
-    <div class="head">
-      <h1><b>⚡</b> หลังบ้าน BATTLAB</h1><span class="role" id="who"></span><span class="sp"></span>
-      <button class="btn" id="reload" type="button">↻ โหลดใหม่</button>
-    </div>
-    <nav class="tabs" aria-label="ส่วนของหลังบ้าน">
-      <button type="button" data-tab="ov" aria-pressed="true">ภาพรวม</button>
-      <button type="button" data-tab="mem" aria-pressed="false">สมาชิก <span class="cnt num" id="cMem">–</span></button>
-      <button type="button" data-tab="esp" aria-pressed="false">ESP32 / อุปกรณ์ <span class="cnt num" id="cEsp">–</span></button>
-      <button type="button" data-tab="ota" aria-pressed="false">อัปเดตเฟิร์มแวร์</button><button type="button" data-tab="vota" aria-pressed="false">อัปเดต VOTOL</button><button type="button" data-tab="web" aria-pressed="false">เทมเพลตเว็บ</button><button type="button" data-tab="log" aria-pressed="false">บันทึกการแก้ไข</button>
-    </nav>
+<div id="gate" class="gate card" hidden></div>
+<div id="app" hidden>
+  <aside class="side" aria-label="เมนูหลังบ้าน">
+    <a class="logo" href="/" aria-label="หน้าหลัก BATTLAB"><img class="lgD" src="/battlab-logo-light.png" alt="BattLab"><img class="lgL" src="/battlab-logo.png" alt="BattLab"><span>หลังบ้าน</span></a>
+    <nav id="nav"></nav>
+    <div class="foot"><a class="nv" id="lkCloud" href="/cloud/"><svg class="i" viewBox="0 0 24 24"><path d="M7 7h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM21 10.5v3M9 10v4M12 10v4"/></svg>Battery Cloud</a><a class="nv" id="lkVotol" href="/votol/"><svg class="i" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5"/></svg>VOTOL Monitor</a>
+      <div class="who"><span class="av" id="whoA"></span><div><span id="whoM"></span><span id="whoR"></span></div><button class="btn ic q" id="out" type="button" aria-label="ออกจากระบบ" title="ออกจากระบบ"><svg class="i" viewBox="0 0 24 24"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12h-9"/></svg></button></div></div>
+  </aside>
+  <div class="main">
+    <header class="top"><div><h1 id="ttl"></h1><p id="stamp"></p></div><span class="sp"></span>
+      <button class="btn ic" id="theme" type="button" aria-label="สลับโทนสว่าง / มืด" title="สลับโทนสว่าง / มืด"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg></button>
+      <button class="btn ic" id="reload" type="button" aria-label="โหลดข้อมูลใหม่" title="โหลดข้อมูลใหม่"><svg class="i" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9M19 4v4h-4"/></svg></button></header>
     <main id="view"></main>
   </div>
+  <nav class="mob" id="mob" aria-label="เมนู"></nav>
 </div>
 <div class="drawer" id="drawer" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle"></div></div>
 
@@ -136,45 +137,63 @@ a{color:var(--y)}a.btn{color:var(--text)}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/session-client.js?v=2"></script>
-<script src="/battlab-nav.js?v=3" defer></script>
 <script>
 'use strict';
 const sb = supabase.createClient('https://zpsxcdzkayqhzbdcdoed.supabase.co','sb_publishable_roXek86Fm64tr_vEG2pYRw_4onX6cBJ',{auth:window.battlabAuthOptions});
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago = ts => { if (!ts) return 'ไม่เคย'; const s = (Date.now() - new Date(ts)) / 1000;
   if (s < 60) return 'เมื่อสักครู่'; if (s < 3600) return Math.floor(s/60)+' นาทีที่แล้ว'; if (s < 86400) return Math.floor(s/3600)+' ชม.ที่แล้ว'; return Math.floor(s/86400)+' วันที่แล้ว'; };
 const dt = ts => ts ? new Date(ts).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—';
+const day = ts => ts ? new Date(ts).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}) : '—';
+const nf = n => Number(n || 0).toLocaleString('en-US');
+const verNum = v => (String(v || '').match(/(\d+)\.(\d+)\.(\d+)/) || [0, 0, 0, 0]).slice(1).reduce((a, x) => a * 1000 + +x, 0);
 const ERR = {'admin only':'บัญชีนี้ไม่ใช่แอดมิน','super admin only':'ต้องเป็น Super admin','cannot suspend yourself':'ระงับบัญชีตัวเองไม่ได้','cannot delete yourself':'ลบบัญชีตัวเองไม่ได้',
   'remove super admin role first':'ถอดสิทธิ์ Super admin ก่อน','type the e-mail to confirm':'พิมพ์อีเมลให้ตรงเพื่อยืนยัน','no account with that e-mail':'ไม่พบบัญชีอีเมลนี้',
   'no account with that email':'ไม่พบบัญชีอีเมลนี้','type the module name to confirm':'พิมพ์ชื่อโมดูลให้ตรงเพื่อยืนยัน','type the device name to confirm':'พิมพ์ชื่ออุปกรณ์ให้ตรงเพื่อยืนยัน',
   "move this account's VOTOL modules first":'ย้ายโมดูล VOTOL ของบัญชีนี้ไปบัญชีอื่นก่อน','password must be 8-72 characters':'รหัสผ่าน 8–72 ตัวอักษร','cannot remove yourself':'ถอดสิทธิ์ตัวเองไม่ได้','cannot demote yourself':'ลดสิทธิ์ตัวเองไม่ได้'};
 const thErr = e => { const m = e?.message || String(e); for (const k in ERR) if (m.includes(k)) return ERR[k]; return m; };
-function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.setAttribute('role','status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3200); }
+function toast(msg, err) { $$('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.setAttribute('role', err ? 'alert' : 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), err ? 6000 : 3200); }
 async function rpc(fn, args) { const { data, error } = await sb.rpc(fn, args || {}); if (error) throw error; return data; }
+// yes/no question in the page's own look; resolves true or false
+function ask(title, text, yes, danger) { return new Promise(done => {
+  const back = document.activeElement, c = document.createElement('div'); c.className = 'dlg';
+  c.innerHTML = `<div role="alertdialog" aria-modal="true" aria-labelledby="qT" aria-describedby="qP"><h2 id="qT">${esc(title)}</h2><p id="qP">${esc(text)}</p><div class="act"><button type="button" class="btn" data-a="0">ยกเลิก</button><button type="button" class="btn ${danger ? 'red' : 'y'}" data-a="1">${esc(yes)}</button></div></div>`;
+  const end = v => { document.removeEventListener('keydown', key, true); c.remove(); if (back && back.isConnected) back.focus(); done(v); };
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); end(false); } else if (e.key === 'Tab') { e.preventDefault(); const b = $$('button', c); b[document.activeElement === b[0] ? 1 : 0].focus(); } };
+  document.addEventListener('keydown', key, true); document.body.append(c);
+  c.onclick = e => { if (e.target === c) end(false); else if (e.target.dataset.a) end(e.target.dataset.a === '1'); };
+  c.querySelector('[data-a="0"]').focus(); }); }
 
+const svg = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const P = { ov:'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z', mem:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14.8c1.8.8 3 2.6 3 5.2',
+  esp:'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', ota:'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14', vota:'M4 17a8 8 0 1 1 16 0M12 17l4-5', web:'M4 5h16v14H4zM4 9h16M9 9v10',
+  log:'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3', more:'M5 12h.01M12 12h.01M19 12h.01', find:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', x:'M6 6l12 12M18 6 6 18', up:'M7 14l5-5 5 5', dn:'M7 10l5 5 5-5' };
 const KIND = {
-  board:   {n:'บอร์ด BATTLAB', c:'#ffcf22', p:'M7 2v4M17 2v4M7 18v4M17 18v4M2 7h4M2 17h4M18 7h4M18 17h4M6 6h12v12H6zM10 10h4v4h-4z'},
-  inverter:{n:'อินเวอร์เตอร์', c:'#59c3ff', p:'M4 4h16v16H4zM8 12h8M12 8v8'},
-  screen:  {n:'จอ Cloud Screen', c:'#b98cff', p:'M3 5h18v11H3zM8 20h8M12 16v4'},
-  votol:  {n:'โมดูล VOTOL', c:'#3ddc84', p:'M13 2 4 14h7l-1 8 9-12h-7z'}
+  board:   {n:'บอร์ด BATTLAB', p:P.esp},
+  inverter:{n:'อินเวอร์เตอร์', p:'M5 4h14v16H5zM9 8h6M9 14c1-2 2-2 3 0s2 2 3 0'},
+  screen:  {n:'จอ Cloud Screen', p:'M3 5h18v11H3zM8 20h8M12 16v4'},
+  votol:   {n:'โมดูล VOTOL', p:P.vota}
 };
-const icon = k => `<span class="ic" style="color:${KIND[k]?.c||'#fff'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KIND[k]?.p||''}"></path></svg></span>`;
+const icon = k => `<span class="av sq">${svg(KIND[k]?.p || '')}</span>`;
+const TABS = { ov:['ภาพรวม'], mem:['สมาชิก'], esp:['อุปกรณ์'], ota:['อัปเดตบอร์ดและจอ'], vota:['อัปเดต VOTOL'], web:['เทมเพลตเว็บ VOTOL'], log:['บันทึกการแก้ไข'] };
+const NAV = [['', ['ov','mem','esp']], ['เฟิร์มแวร์', ['ota','vota']], ['ระบบ', ['web','log']]];
 
-const S = { tab:'ov', me:null, members:null, esp:null, q:'', memFilter:'all', espKind:'all', espOnline:false };
+const S = { tab:'ov', me:null, members:null, esp:null, man:null, q:'', memFilter:'all', espKind:'all', espOnline:false, mSort:['last_login',-1], dSort:['last',-1] };
 const isSuper = () => S.me?.role === 'super';
 
 // never leave a blank page: every startup step has a time limit, failures show the reason + retry
 const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what + ' ใช้เวลานานเกิน ' + ms / 1000 + ' วินาที')), ms))]);
 function failGate(err) {
   if (!$('#app').hidden) return;
-  gate('เปิดหลังบ้านไม่สำเร็จ', esc((err && err.message) || err || 'ไม่ทราบสาเหตุ') + '<br>กด "ลองใหม่" · ถ้ายังไม่ได้ ให้ออกจากระบบแล้วเข้าใหม่');
-  $('#gate').insertAdjacentHTML('beforeend', '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn y" type="button" id="gRetry">ลองใหม่</button><button class="btn" type="button" id="gOut">ออกจากระบบแล้วเข้าใหม่</button></div>');
+  gate('เปิดหลังบ้านไม่สำเร็จ', esc((err && err.message) || err || 'ไม่ทราบสาเหตุ') + '<br>กด "ลองใหม่" ถ้ายังไม่ได้ ให้ออกจากระบบแล้วเข้าใหม่');
+  $('#gate').insertAdjacentHTML('beforeend', '<div class="act" style="justify-content:center;margin-top:20px"><button class="btn y" type="button" id="gRetry">ลองใหม่</button><button class="btn" type="button" id="gOut">ออกจากระบบแล้วเข้าใหม่</button></div>');
   $('#gRetry').onclick = () => location.reload();
-  $('#gOut').onclick = async () => { try { await withTimeout(sb.auth.signOut(), 5000, 'ออกจากระบบ'); } catch (e) {} location.href = '/'; };
+  $('#gOut').onclick = async () => { try { await withTimeout(sb.auth.signOut({scope:'local'}), 5000, 'ออกจากระบบ'); } catch (e) {} location.href = '/'; };
 }
 addEventListener('error', e => failGate(e.message));
 addEventListener('unhandledrejection', e => failGate(e.reason));
+function gate(t, msg, login) { const g = $('#gate'); g.hidden = false; g.innerHTML = `<img class="lgD" src="/battlab-logo-light.png" alt="BattLab"><img class="lgL" src="/battlab-logo.png" alt="BattLab"><h2>${t}</h2><p>${msg}</p>` + (login ? '<a class="btn y" style="margin-top:20px" href="/">ไปหน้าเข้าสู่ระบบ</a>' : ''); }
 async function boot() {
   let data;
   try { ({ data } = await withTimeout(sb.auth.getSession(), 12000, 'ตรวจการเข้าสู่ระบบ')); } catch (e) { return failGate(e); }
@@ -183,73 +202,152 @@ async function boot() {
     if (/นานเกิน|fetch|network|JWT|expired/i.test(String(e && e.message))) return failGate(e);
     return gate('หน้านี้สำหรับแอดมินเท่านั้น', 'บัญชี ' + esc(data.session.user.email) + ' ไม่มีสิทธิ์เข้าหลังบ้าน');
   }
-  $('#who').textContent = (S.me.role === 'super' ? 'Super admin' : 'Support') + ' · ' + S.me.email;
-  $('#app').hidden = false;
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
-  $('#reload').onclick = () => { S.members = S.esp = null; render(); };
-  const h = location.hash.slice(1); go(['ov','mem','esp','ota','vota','web','log'].includes(h) ? h : 'ov');
-  loadCounts();
+  $('#whoA').textContent = (S.me.email || '?')[0].toUpperCase(); $('#whoM').textContent = S.me.email; $('#whoM').title = S.me.email; $('#whoR').textContent = S.me.role === 'super' ? 'Super admin' : 'Support';
+  $('#gate').hidden = true; $('#app').hidden = false;
+  $('#nav').innerHTML = NAV.map(([h, t]) => (h ? `<h4>${h}</h4>` : '') + t.map(k => `<button type="button" class="nv" data-tab="${k}">${svg(P[k])}${TABS[k][0]}<span class="c num" id="c_${k}"></span></button>`).join('')).join('');
+  $('#mob').innerHTML = [['ov','ภาพรวม'],['mem','สมาชิก'],['esp','อุปกรณ์'],['ota','อัปเดต'],['more','เพิ่มเติม']].map(([k, n]) => `<button type="button" ${k === 'more' ? 'id="more"' : `data-tab="${k}"`}>${svg(P[k]).replace('class="i"', k === 'more' ? 'class="i" style="stroke-width:3"' : 'class="i"')}${n}</button>`).join('');
+  $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
+  $('#more').onclick = moreMenu; $('#out').onclick = signOut; $('#theme').onclick = flip;
+  $('#reload').onclick = () => { S.members = S.esp = S.man = null; loadCounts(); render(); };
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS[h] && h !== S.tab) go(h); });
+  const h = location.hash.slice(1); go(TABS[h] ? h : 'ov');
+  if (S.tab !== 'ov') loadCounts();
+  setInterval(() => { if (S.tab === 'ov' && !document.hidden && $('#drawer').hidden && !$('.dlg')) renderOv($('#view'), true); }, 60000);
 }
-function gate(t, msg, login) { const g = $('#gate'); g.hidden = false; g.innerHTML = `<h2 style="margin-top:0">${t}</h2><p class="note" style="font-size:14px">${msg}</p>` + (login ? '<a class="btn y" style="display:inline-flex;align-items:center;text-decoration:none" href="/">ไปหน้าเข้าสู่ระบบ</a>' : ''); }
-async function loadCounts() { try { [S.members, S.esp] = await Promise.all([rpc('admin_members'), rpc('admin_esp32')]); $('#cMem').textContent = S.members.length; $('#cEsp').textContent = S.esp.length; if (S.tab === 'mem' || S.tab === 'esp') render(); } catch (e) { toast(thErr(e), 1); } }
-function go(tab) { S.tab = tab; S.q = ''; history.replaceState(null, '', '#' + tab); document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab)); render(); }
-const skel = n => '<div class="list">' + '<div class="sk"></div>'.repeat(n) + '</div>';
+function flip() { const n = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = n; $('meta[name=theme-color]').content = n === 'light' ? '#f6f4f0' : '#0d0d0e'; try { localStorage.setItem('bl_admin_theme', n); } catch (e) {} }
+async function signOut() { if (!await ask('ออกจากระบบ?', 'ออกจากระบบบนเครื่องนี้ ทั้งหลังบ้าน Battery Cloud และ VOTOL', 'ออกจากระบบ')) return; try { await withTimeout(sb.auth.signOut({scope:'local'}), 5000, ''); } catch (e) {} try { window.battlabSession?.clear(); } catch (e) {} location.href = '/'; }
+function moreMenu() {
+  openDrawer(`<div class="ph"><h2 id="dTitle">เพิ่มเติม</h2></div><div style="margin-top:16px">` + ['vota','web','log'].map(k => `<button type="button" class="mini" data-go="${k}">${`<span class="av sq">${svg(P[k])}</span>`}<span class="t">${TABS[k][0]}</span></button>`).join('') +
+    `<a class="mini" style="text-decoration:none" href="${$('#lkCloud').href}"><span class="av sq">${svg('M7 7h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM21 10.5v3')}</span><span class="t">Battery Cloud</span></a><a class="mini" style="text-decoration:none" href="${$('#lkVotol').href}"><span class="av sq">${svg(P.vota)}</span><span class="t">VOTOL Monitor</span></a><a class="mini" style="text-decoration:none" href="/"><span class="av sq">${svg('M4 11l8-7 8 7M6 10v10h12V10')}</span><span class="t">หน้าหลัก</span></a></div>
+    <div class="sec"><p class="note" style="margin:0 0 12px">${esc(S.me.email)}</p><button type="button" class="btn" id="out2">ออกจากระบบ</button></div>`);
+  $$('#panel [data-go]').forEach(b => b.onclick = () => { closeDrawer(); go(b.dataset.go); }); $('#out2').onclick = signOut;
+}
+function setCounts() { if (S.members && $('#c_mem')) $('#c_mem').textContent = S.members.length; if (S.esp && $('#c_esp')) $('#c_esp').textContent = S.esp.length;
+  if (S.esp && S.man && $('#c_ota')) { const n = oldFw().length; $('#c_ota').textContent = n || ''; $('#c_ota').classList.toggle('al', n > 0); } }
+async function loadCounts() { try { [S.members, S.esp] = await Promise.all([rpc('admin_members'), rpc('admin_esp32')]); if (!S.man) await loadMan().catch(() => {}); setCounts(); if (S.tab === 'mem' || S.tab === 'esp') render(); } catch (e) { toast(thErr(e), 1); } }
+function go(tab) { S.tab = tab; S.q = ''; clearTimeout(S.vTimer); history.replaceState(null, '', '#' + tab); $$('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); $('#ttl').textContent = TABS[tab][0]; $('#stamp').textContent = ''; scrollTo(0, 0); render(); }
+const skel = n => '<div class="sk"></div>'.repeat(n);
+const fail = (v, e) => { v.innerHTML = `<div class="card empty">${esc(thErr(e))}<br><button type="button" class="btn" style="margin-top:16px" onclick="render()">ลองใหม่</button></div>`; };
+const stamp = () => { $('#stamp').textContent = 'ข้อมูลเมื่อ ' + new Date().toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'}) + ' น.'; };
+const live = (d, short) => d.online ? '<span class="st ok"><i class="pip on"></i>ออนไลน์</span>' : `<span class="st off"><i class="pip"></i>${short ? ago(d.last) : 'ออฟไลน์ ' + ago(d.last)}</span>`;
+
+// ---------- firmware list (one entry per board type; a screen or board only ever gets the file made for it)
+const FW_BASE = 'https://nakon1122.github.io/battlab-cloud/';   // boards on v2.9.2 and older accept firmware only from this address
+const OTA_T = { s3: {n:'บอร์ด ESP32-S3', match: d => d.kind === 'board' && /-s3$/.test(d.fw || '')},
+  cyd35: {n:'บอร์ดจอ CYD 3.5"', match: d => d.kind === 'board' && /-cyd35$/.test(d.fw || '')},
+  es3c40: {n:'บอร์ดจอ 4.0"', match: d => d.kind === 'board' && /-es3c40$/.test(d.fw || '')},
+  cloudscreen: {n:'Cloud Screen 3.5"', match: d => d.kind === 'screen' && /-cloudscreen$/.test(d.fw || '')},
+  cloudscreen_es3c40: {n:'Cloud Screen 4.0"', match: d => d.kind === 'screen' && /-cloudscreen-es3c40$/.test(d.fw || '')} };
+const typeOf = d => Object.keys(OTA_T).find(k => OTA_T[k].match(d));
+async function loadMan() { S.man = await (await fetch(FW_BASE + 'fw/manifest.json', {cache: 'no-store'})).json(); return S.man; }
+const newest = d => { const t = typeOf(d); return t && S.man?.boards?.[t]?.version; };
+const isOld = d => { const n = newest(d); return !!n && verNum(d.fw) < verNum(n); };
+const oldFw = () => (S.esp || []).filter(d => d.owner && isOld(d));
 
 async function render() {
-  const v = $('#view');
-  if (S.tab === 'ov') {
-    v.innerHTML = skel(2);
-    try { const o = await rpc('admin_overview'); const t = (l, val, s) => `<div class="card tile"><div class="l">${l}</div><div class="v">${val}</div><div class="s">${s||''}</div></div>`;
-      v.innerHTML = '<div class="tiles">' + t('สมาชิก', o.users, 'ใช้งานใน 7 วัน ' + o.users_7d) + t('บอร์ด BATTLAB ออนไลน์', o.boards_online + ' / ' + o.boards, o.boards_unpaired ? 'ยังไม่จับคู่ ' + o.boards_unpaired : 'จับคู่ครบ') +
-        t('โมดูล VOTOL ออนไลน์', (o.votol_online||0) + ' / ' + (o.votol||0), 'ข้อมูล 24 ชม. ' + (o.votol_rows_24h||0) + ' แถว') + t('จอ Cloud Screen', o.screens_online + ' / ' + o.screens, 'ออนไลน์ / ทั้งหมด') +
-        t('อินเวอร์เตอร์', o.inverters, 'บัญชี LuxPower ' + o.lux_accounts) + t('คำสั่ง 24 ชม.', o.cmds_24h) + t('ข้อมูลแบต 24 ชม.', o.readings_24h) + t('ฐานข้อมูล', o.db_mb + ' MB', 'จาก 500 MB') + '</div>' +
-        '<div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px;font-size:14px;color:var(--muted)">เฟิร์มแวร์บอร์ด BATTLAB</h3><div class="act">' + Object.entries(o.fw || {}).sort().map(([k, n]) => `<span class="chip num" style="cursor:default">${esc(k)} · ${n}</span>`).join('') + '</div></div>';
-    } catch (e) { v.innerHTML = `<div class="card empty">${esc(thErr(e))}</div>`; }
-  } else if (S.tab === 'mem') {
-    if (!S.members) { v.innerHTML = skel(5); try { S.members = await rpc('admin_members'); $('#cMem').textContent = S.members.length; } catch (e) { v.innerHTML = `<div class="card empty">${esc(thErr(e))}</div>`; return; } }
-    const F = [['all','ทั้งหมด'],['admin','แอดมิน'],['ban','ถูกระงับ'],['unc','ยังไม่ยืนยันอีเมล'],['dev','มีอุปกรณ์']];
-    v.innerHTML = `<div class="bar"><input type="search" id="q" placeholder="ค้นหาอีเมล" aria-label="ค้นหาสมาชิก" value="${esc(S.q)}">${F.map(([k,n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${S.memFilter===k}">${n}</button>`).join('')}</div><div class="list" id="list"></div>`;
-    const paint = () => { const q = S.q.toLowerCase(); const rows = S.members.filter(m => (!q || (m.email||'').toLowerCase().includes(q)) &&
-        (S.memFilter === 'all' || (S.memFilter === 'admin' && m.role) || (S.memFilter === 'ban' && m.banned) || (S.memFilter === 'unc' && !m.confirmed) || (S.memFilter === 'dev' && (m.boards + m.inverters + m.screens + m.votol) > 0)));
-      $('#list').innerHTML = rows.length ? rows.map(m => `<button type="button" class="row" data-u="${m.id}"><span class="ic" style="color:var(--y);font:700 16px 'Chakra Petch'">${esc((m.email||'?')[0].toUpperCase())}</span><span class="main"><span class="t">${esc(m.email)}${m.role ? `<span class="badge b-${m.role}">${m.role === 'super' ? 'Super' : 'Support'}</span>` : ''}${m.banned ? '<span class="badge b-ban">ระงับ</span>' : ''}${m.confirmed ? '' : '<span class="badge b-unc">ยังไม่ยืนยัน</span>'}</span><span class="m">BATTLAB ${m.boards} · อินเวอร์เตอร์ ${m.inverters} · จอ ${m.screens} · VOTOL ${m.votol}${m.online ? ' · <span class="dot on"></span>ออนไลน์ ' + m.online : ''}</span></span><span class="r">สมัคร ${dt(m.created)}<br>เข้าล่าสุด ${ago(m.last_login)}</span></button>`).join('') : '<div class="card empty">ไม่พบสมาชิก</div>';
-      document.querySelectorAll('[data-u]').forEach(r => r.onclick = () => openMember(r.dataset.u)); };
-    $('#q').oninput = e => { S.q = e.target.value; paint(); };
-    document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.memFilter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); });
-    paint();
-  } else if (S.tab === 'esp') {
-    if (!S.esp) { v.innerHTML = skel(6); try { S.esp = await rpc('admin_esp32'); $('#cEsp').textContent = S.esp.length; } catch (e) { v.innerHTML = `<div class="card empty">${esc(thErr(e))}</div>`; return; } }
-    const cnt = k => S.esp.filter(d => k === 'all' || d.kind === k).length;
-    v.innerHTML = `<div class="bar"><input type="search" id="q" placeholder="ค้นหา ชื่อ / อีเมล / รหัสจับคู่ / เฟิร์มแวร์ / IP" aria-label="ค้นหาอุปกรณ์" value="${esc(S.q)}">` +
-      [['all','ทั้งหมด'],['board','BATTLAB'],['votol','VOTOL'],['screen','Cloud Screen'],['inverter','อินเวอร์เตอร์']].map(([k,n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${S.espKind===k}">${n} <span class="num">${cnt(k)}</span></button>`).join('') +
-      `<button type="button" class="chip" id="onl" aria-pressed="${S.espOnline}"><span class="dot on"></span>ออนไลน์เท่านั้น</button></div><div class="list" id="list"></div>`;
-    const paint = () => { const q = S.q.toLowerCase(); const rows = S.esp.filter(d => (S.espKind === 'all' || d.kind === S.espKind) && (!S.espOnline || d.online) &&
-        (!q || [d.name, d.email, d.pair, d.fw, d.ip, d.label].some(x => String(x || '').toLowerCase().includes(q))));
-      $('#list').innerHTML = rows.length ? rows.map(d => `<button type="button" class="row" data-d="${d.id}">${icon(d.kind)}<span class="main"><span class="t">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="m"><span class="dot ${d.online ? 'on' : ''}"></span>${d.online ? 'ออนไลน์' : 'ออฟไลน์ · ' + ago(d.last)} · ${KIND[d.kind].n} · ${esc(d.email || 'ยังไม่จับคู่')}</span></span><span class="r num">${esc(d.fw || '')}${d.ip ? '<br>' + esc(d.ip) : d.pair ? '<br>' + esc(d.pair) : ''}</span></button>`).join('') : '<div class="card empty">ไม่พบอุปกรณ์</div>';
-      document.querySelectorAll('[data-d]').forEach(r => r.onclick = () => openDevice(r.dataset.d)); };
-    $('#q').oninput = e => { S.q = e.target.value; paint(); };
-    document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { S.espKind = b.dataset.k; document.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); });
-    $('#onl').onclick = e => { S.espOnline = !S.espOnline; e.currentTarget.setAttribute('aria-pressed', S.espOnline); paint(); };
-    paint();
-  } else if (S.tab === 'vota') {
-    renderVota(v);
-  } else if (S.tab === 'ota') {
-    renderOta(v);
-  } else if (S.tab === 'web') {
-    renderWeb(v);
-  } else {
-    v.innerHTML = skel(6);
-    const A = {site_setting:'เปลี่ยนเทมเพลตเว็บ VOTOL',update_device:'แก้ไขอุปกรณ์',transfer_device:'ย้ายเจ้าของบอร์ด',release_device:'ปลดบอร์ดจากบัญชี',command:'ส่งคำสั่ง',update_screen:'แก้ไขจอ',release_screen:'ปลดจอ',transfer_screen:'ย้ายเจ้าของจอ',set_role:'ตั้งสิทธิ์',set_password:'ตั้งรหัสผ่านใหม่',confirm_email:'ยืนยันอีเมล',suspend_user:'ระงับบัญชี',restore_user:'เปิดบัญชีคืน',delete_user:'ลบบัญชี',votol_set_owner:'ย้ายเจ้าของ VOTOL',votol_rename:'เปลี่ยนชื่อ VOTOL',votol_delete:'ลบโมดูล VOTOL',delete_device:'ลบอุปกรณ์',bulk_ota:'สั่งอัปเดตเฟิร์มแวร์หลายเครื่อง'};
-    try { const L = await rpc('admin_log_list', {p_limit: 200});
-      v.innerHTML = '<div class="list log">' + (L.length ? L.map(g => `<div class="row"><span class="main"><span class="t">${esc(A[g.action] || g.action)}</span><span class="m">${dt(g.at)} · ${esc(g.by || '')} · ${esc(JSON.stringify(g.detail || {}).slice(0, 160))}</span></span></div>`).join('') : '<div class="card empty">ยังไม่มีบันทึก</div>') + '</div>';
-    } catch (e) { v.innerHTML = `<div class="card empty">${esc(thErr(e))}</div>`; }
-  }
+  const v = $('#view'), T = {ov:renderOv, mem:renderMem, esp:renderEsp, ota:renderOta, vota:renderVota, web:renderWeb, log:renderLog};
+  return T[S.tab](v);
+}
+
+// ---------- overview
+async function renderOv(v, quiet) {
+  if (!quiet) v.innerHTML = skel(4);
+  let o, X = [], L = [];
+  try { [o, S.members, S.esp, X, L] = await Promise.all([rpc('admin_overview'), rpc('admin_members'), rpc('admin_esp32'), rpc('admin_transfers').catch(() => []), rpc('admin_log_list', {p_limit: 6}).catch(() => []), S.man ? 0 : loadMan().catch(() => 0)]); }
+  catch (e) { if (S.tab === 'ov' && !quiet) fail(v, e); return; }
+  if (S.tab !== 'ov') return;
+  setCounts(); stamp();
+  const E = S.esp, by = k => E.filter(d => d.kind === k), on = a => a.filter(d => d.online).length, own = E.filter(d => d.owner);
+  const off = own.filter(d => !d.online && d.kind !== 'votol'), free = E.filter(d => !d.owner), old = oldFw(), unc = S.members.filter(m => !m.confirmed), pct = o.db_mb / 5;
+  const names = a => a.slice(0, 3).map(d => esc(d.name || d.email || '(ไม่มีชื่อ)')).join(', ') + (a.length > 3 ? ` และอีก ${a.length - 3}` : '');
+  const T = [];
+  X.forEach(r => T.push(['bad', `ขอย้าย ${esc(r.device || r.pair)}`, `${esc(r.from || '—')} → ${esc(r.to || '—')} (${ago(r.at)})`, isSuper() ? `<button class="btn s y" type="button" data-xok="${+r.id}">อนุมัติ</button><button class="btn s" type="button" data-xno="${+r.id}">ปฏิเสธ</button>` : '']));
+  if (pct >= 70) T.push([pct >= 90 ? 'bad' : 'warn', `ฐานข้อมูลใช้ไป ${Math.round(pct)}%`, `${o.db_mb} จาก 500 MB`, '']);
+  if (off.length) T.push(['warn', `ออฟไลน์ ${off.length} เครื่อง`, names(off), '<button class="btn s" type="button" data-t="off">ดูรายการ</button>']);
+  if (old.length) T.push(['warn', `มีเฟิร์มแวร์ใหม่ให้ ${old.length} เครื่อง`, names(old), '<button class="btn s" type="button" data-t="ota">ไปอัปเดต</button>']);
+  if (free.length) T.push(['', `ยังไม่จับคู่กับบัญชี ${free.length} เครื่อง`, names(free), '<button class="btn s" type="button" data-t="free">ดูรายการ</button>']);
+  if (unc.length) T.push(['', `ยังไม่ยืนยันอีเมล ${unc.length} บัญชี`, unc.slice(0, 2).map(m => esc(m.email)).join(', ') + (unc.length > 2 ? ` และอีก ${unc.length - 2}` : ''), '<button class="btn s" type="button" data-t="unc">ดูรายการ</button>']);
+  const fw = Object.entries(o.fw || {}).sort((a, b) => b[1] - a[1]), fwN = fw.reduce((a, x) => a + x[1], 0) || 1;
+  const k = (l, val, tot, s, t, extra) => `<button type="button" data-t="${t}"><span class="l">${l}</span><span class="v">${val}${tot != null ? `<small> / ${tot}</small>` : ''}</span><span class="s">${s}</span>${extra || ''}</button>`;
+  v.innerHTML = `<div class="kpi">${k('สมาชิก', S.members.length, null, `ใช้งานใน 7 วัน ${o.users_7d} คน`, 'mem')}${k('บอร์ดออนไลน์', on(by('board')), by('board').length, o.boards_unpaired ? `ยังไม่จับคู่ ${o.boards_unpaired}` : 'จับคู่ครบแล้ว', 'k:board')}${k('อินเวอร์เตอร์ออนไลน์', on(by('inverter')), by('inverter').length, `บัญชี LuxPower ${o.lux_accounts}`, 'k:inverter')}
+      <div><span class="l">ฐานข้อมูล</span><span class="v">${Math.round(pct)}<small> %</small></span><span class="s" style="margin-bottom:8px">${o.db_mb} จาก 500 MB</span><span class="br"><i style="width:${Math.min(100, pct)}%${pct >= 90 ? ';background:var(--bad)' : pct >= 70 ? ';background:var(--warn)' : ''}"></i></span></div></div>
+    <div class="grid g2"><div class="grid">
+      <section class="card"><div class="hd"><h2>เรื่องที่ต้องดูแล</h2><span class="n">${T.length ? T.length + ' เรื่อง' : ''}</span></div><div class="todo">${T.length ? T.map(t => `<div><i class="pip ${t[0]}"></i><div class="tx"><b>${t[1]}</b><span>${t[2]}</span></div><div class="act">${t[3]}</div></div>`).join('') : '<div><i class="pip on"></i><div class="tx"><b>ไม่มีเรื่องค้าง</b><span>อุปกรณ์ออนไลน์ครบ เฟิร์มแวร์เป็นรุ่นล่าสุด</span></div></div>'}</div></section>
+      <section class="card"><div class="hd"><h2>อุปกรณ์ตามประเภท</h2><span class="n">ออนไลน์ / ทั้งหมด</span></div>${Object.keys(KIND).map(x => { const a = by(x), n = on(a); return `<button type="button" class="kd" data-t="k:${x}"><span class="nm">${svg(KIND[x].p)}${KIND[x].n}</span><span class="br"><i style="width:${a.length ? n / a.length * 100 : 0}%;background:var(--ok)"></i></span><span class="r num">${n} / ${a.length}</span></button>`; }).join('')}</section></div>
+    <div class="grid">
+      <section class="card"><div class="hd"><h2>เฟิร์มแวร์บอร์ด</h2></div>${fw.map(([f, n]) => `<div class="fwr"><span class="num">${esc(f === '?' ? 'ไม่เคยส่งข้อมูล' : f)}</span><span class="num">${n}</span><span class="br"><i style="width:${n / fwN * 100}%"></i></span></div>`).join('') || '<p class="note">ยังไม่มีบอร์ด</p>'}</section>
+      <section class="card"><div class="hd"><h2>24 ชั่วโมงที่ผ่านมา</h2></div><dl class="kv" style="margin:0"><div><dt>ข้อมูลแบต</dt><dd class="num">${nf(o.readings_24h)} แถว</dd></div><div><dt>ข้อมูล VOTOL</dt><dd class="num">${nf(o.votol_rows_24h)} แถว</dd></div><div><dt>คำสั่งถึงบอร์ด</dt><dd class="num">${nf(o.cmds_24h)} คำสั่ง</dd></div></dl></section>
+      <section class="card"><div class="hd"><h2>แก้ไขล่าสุด</h2><button type="button" class="btn s q" style="margin-right:-14px" data-t="log">ดูทั้งหมด</button></div><div class="todo">${L.length ? L.slice(0, 5).map(g => `<div><div class="tx"><b>${esc(logName(g.action))}</b><span>${esc(logText(g) || g.by || '')}</span></div><span class="note">${ago(g.at)}</span></div>`).join('') : '<p class="note">ยังไม่มีบันทึก</p>'}</div></section></div></div>`;
+  $$('[data-t]', v).forEach(b => b.onclick = () => { const t = b.dataset.t; S.memFilter = 'all'; S.espKind = 'all'; S.espOnline = false; S.espState = '';
+    if (t === 'off' || t === 'free') { S.espState = t; go('esp'); } else if (t === 'unc') { S.memFilter = 'unc'; go('mem'); } else if (t.startsWith('k:')) { S.espKind = t.slice(2); go('esp'); } else if (t === 'ota') { S.otaT = typeOf(old[0]); S.otaUrl = null; go('ota'); } else go(t); });
+  $$('[data-xok],[data-xno]', v).forEach(b => b.onclick = async () => { const ok = !!b.dataset.xok;
+    if (!await ask(ok ? 'อนุมัติย้ายอุปกรณ์?' : 'ปฏิเสธคำขอนี้?', ok ? 'อุปกรณ์จะย้ายไปบัญชีผู้ขอทันที เจ้าของเดิมจะไม่เห็นอีก' : 'อุปกรณ์อยู่กับเจ้าของเดิมต่อไป', ok ? 'อนุมัติ' : 'ปฏิเสธ')) return;
+    act(b, () => rpc('decide_transfer', {p_id: +(b.dataset.xok || b.dataset.xno), p_approve: ok}), ok ? 'ย้ายแล้ว' : 'ปฏิเสธแล้ว', () => renderOv(v, true)); });
+}
+
+// ---------- tables
+function sorter(st) { const [k, dir] = st; return (a, b) => { let x = a[k], y = b[k]; const e = z => z == null || z === ''; if (e(x) || e(y)) return e(x) - e(y); if (typeof x === 'string') return x.localeCompare(y, 'th', {numeric: true}) * dir; return (x - y) * dir; }; }
+const head = (cols, st) => cols.map(([k, n, c]) => k ? `<button type="button" class="${c || ''}" data-s="${k}"${st[0] === k ? ` aria-sort="${st[1] > 0 ? 'ascending' : 'descending'}" style="color:var(--text)"` : ''}>${n}${st[0] === k ? svg(st[1] > 0 ? P.up : P.dn).replace('class="i"', 'class="i" style="width:15px;height:15px"') : ''}</button>` : `<span class="${c || ''}">${n}</span>`).join('');
+const bindSort = (v, key, paint) => $$('[data-s]', v).forEach(b => b.onclick = () => { const k = b.dataset.s, s = S[key]; S[key] = s[0] === k ? [k, -s[1]] : [k, /last|created|soc|n$/.test(k) ? -1 : 1]; paint(); });
+const search = ph => `<label class="srch">${svg(P.find)}<input type="search" id="q" placeholder="${ph}" aria-label="${ph}" value="${esc(S.q)}"></label>`;
+
+async function renderMem(v) {
+  if (!S.members) { v.innerHTML = skel(6); try { S.members = await rpc('admin_members'); setCounts(); } catch (e) { return fail(v, e); } if (S.tab !== 'mem') return; }
+  stamp();
+  const has = m => m.boards + m.inverters + m.screens + m.votol, F = {all:['ทั้งหมด', () => 1], dev:['มีอุปกรณ์', m => has(m) > 0], admin:['แอดมิน', m => m.role], unc:['ยังไม่ยืนยันอีเมล', m => !m.confirmed], ban:['ถูกระงับ', m => m.banned]};
+  v.innerHTML = `<div class="bar">${search('ค้นหาอีเมล')}<div class="seg" role="group" aria-label="กรองสมาชิก">${Object.entries(F).map(([k, f]) => `<button type="button" data-f="${k}" aria-pressed="${S.memFilter === k}">${f[0]}<span class="num">${S.members.filter(f[1]).length}</span></button>`).join('')}</div></div><div class="tw" id="list"></div>`;
+  const devs = m => [['บอร์ด', m.boards], ['อินเวอร์เตอร์', m.inverters], ['จอ', m.screens], ['VOTOL', m.votol]].filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join(', ') || 'ไม่มีอุปกรณ์';
+  const paint = () => { const q = S.q.toLowerCase(), rows = S.members.map(m => ({...m, n: has(m)})).filter(m => (!q || (m.email || '').toLowerCase().includes(q)) && F[S.memFilter][1](m)).sort(sorter(S.mSort));
+    $('#list').innerHTML = rows.length ? `<div class="tr h c-mem">${head([['email','อีเมล'],['n','อุปกรณ์'],['online','ออนไลน์'],['created','สมัครเมื่อ','o4'],['last_login','เข้าล่าสุด']], S.mSort)}</div>` + rows.map(m => `<button type="button" class="tr c-mem" data-u="${esc(m.id)}"><span class="nmc"><span class="av">${esc((m.email || '?')[0].toUpperCase())}</span><span><span class="t f"><span>${esc(m.email)}</span>${m.role ? `<i class="tag y">${m.role === 'super' ? 'Super admin' : 'Support'}</i>` : ''}${m.banned ? '<i class="tag bad">ระงับ</i>' : ''}${m.confirmed ? '' : '<i class="tag warn">ยังไม่ยืนยัน</i>'}</span></span></span><span class="mt o2">${devs(m)}</span><span class="o3">${m.online ? `<span class="st ok"><i class="pip on"></i>${m.online}</span>` : '<span class="st off">0</span>'}</span><span class="mt num o4">${day(m.created)}</span><span class="mt o5">${ago(m.last_login)}</span></button>`).join('') : '<div class="empty">ไม่พบสมาชิกตามที่ค้นหา</div>';
+    $$('[data-u]', v).forEach(r => r.onclick = () => openMember(r.dataset.u)); bindSort(v, 'mSort', paint); };
+  $('#q').oninput = e => { S.q = e.target.value; paint(); };
+  $$('[data-f]', v).forEach(b => b.onclick = () => { S.memFilter = b.dataset.f; $$('[data-f]', v).forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); });
+  paint();
+}
+
+async function renderEsp(v) {
+  if (!S.esp) { v.innerHTML = skel(6); try { S.esp = await rpc('admin_esp32'); setCounts(); } catch (e) { return fail(v, e); } if (S.tab !== 'esp') return; }
+  stamp(); if (!S.man) loadMan().then(() => { setCounts(); if (S.tab === 'esp' && $('#list')) paint(); }).catch(() => {});
+  const cnt = k => S.esp.filter(d => k === 'all' || d.kind === k).length, ST = {'':['ทุกสถานะ', () => 1], on:['ออนไลน์', d => d.online], off:['ออฟไลน์', d => !d.online && d.owner], free:['ยังไม่จับคู่', d => !d.owner]};
+  S.espState = S.espState || '';
+  v.innerHTML = `<div class="bar">${search('ค้นหาชื่อ อีเมล รหัสจับคู่ IP')}<div class="seg" role="group" aria-label="ประเภทอุปกรณ์">` + [['all','ทั้งหมด'],['board','บอร์ด'],['inverter','อินเวอร์เตอร์'],['screen','จอ'],['votol','VOTOL']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${S.espKind === k}">${n}<span class="num">${cnt(k)}</span></button>`).join('') +
+    `</div><div class="seg" role="group" aria-label="สถานะ">${Object.entries(ST).map(([k, s]) => `<button type="button" data-w="${k}" aria-pressed="${S.espState === k}">${s[0]}</button>`).join('')}</div></div><div class="tw" id="list"></div>`;
+  const paint = () => { const q = S.q.toLowerCase(), rows = S.esp.filter(d => (S.espKind === 'all' || d.kind === S.espKind) && ST[S.espState][1](d) && (!q || [d.name, d.email, d.pair, d.fw, d.ip, d.label].some(x => String(x || '').toLowerCase().includes(q)))).sort(sorter(S.dSort));
+    $('#list').innerHTML = rows.length ? `<div class="tr h c-dev">${head([['name','อุปกรณ์'],['last','สถานะ'],['email','เจ้าของ'],['fw','เฟิร์มแวร์'],['ip','เครือข่าย','net'],['soc','แบต','o6']], S.dSort)}</div>` + rows.map(d => `<button type="button" class="tr c-dev" data-d="${esc(d.id)}"><span class="nmc">${icon(d.kind)}<span><span class="t">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="sub">${KIND[d.kind]?.n || esc(d.kind)}${d.pair && d.kind !== 'inverter' ? ' ' + esc(d.pair) : ''}</span></span></span><span>${live(d, 1)}</span><span class="mt o3">${d.email ? esc(d.email) : '<span class="st off">ยังไม่จับคู่</span>'}</span><span class="mt num o4">${esc(d.fw || '—')}${isOld(d) ? `<span class="sub" style="color:var(--yt)">มีรุ่นใหม่ ${esc(newest(d))}</span>` : ''}</span><span class="mt num net">${esc(d.ip || '—')}${d.ssid ? `<span class="sub">${esc(d.ssid)}</span>` : ''}</span><span class="num o6">${d.soc != null ? Math.round(d.soc) + '%' : '<span class="st off">—</span>'}</span></button>`).join('') : '<div class="empty">ไม่พบอุปกรณ์ตามที่ค้นหา</div>';
+    $$('[data-d]', v).forEach(r => r.onclick = () => openDevice(r.dataset.d)); bindSort(v, 'dSort', paint); };
+  $('#q').oninput = e => { S.q = e.target.value; paint(); };
+  $$('[data-k]', v).forEach(b => b.onclick = () => { S.espKind = b.dataset.k; $$('[data-k]', v).forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); });
+  $$('[data-w]', v).forEach(b => b.onclick = () => { S.espState = b.dataset.w; $$('[data-w]', v).forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); });
+  paint();
+}
+
+// ---------- change log
+const LOGN = {site_setting:'เปลี่ยนการตั้งค่าเว็บ VOTOL',update_device:'แก้ไขอุปกรณ์',transfer_device:'ย้ายเจ้าของบอร์ด',transfer_request:'ตัดสินคำขอย้ายอุปกรณ์',release_device:'ปลดบอร์ดจากบัญชี',command:'ส่งคำสั่ง',update_screen:'แก้ไขจอ',release_screen:'ปลดจอ',transfer_screen:'ย้ายเจ้าของจอ',set_role:'ตั้งสิทธิ์',set_password:'ตั้งรหัสผ่านใหม่',confirm_email:'ยืนยันอีเมล',suspend_user:'ระงับบัญชี',restore_user:'เปิดบัญชีคืน',delete_user:'ลบบัญชี',votol_set_owner:'ย้ายเจ้าของ VOTOL',votol_rename:'เปลี่ยนชื่อ VOTOL',votol_delete:'ลบโมดูล VOTOL',voltol_delete:'ลบโมดูล VOTOL',delete_device:'ลบอุปกรณ์',bulk_ota:'สั่งอัปเดตเฟิร์มแวร์',
+  'pf:flash':'Print Farm: แฟลชบอร์ด','pf:ota_now':'Print Farm: สั่งอัปเดต','pf:flag':'Print Farm: เปลี่ยนการตั้งค่า','pf:fw_release':'Print Farm: ปล่อยเฟิร์มแวร์','pf:factory_private':'Print Farm: ย้ายไฟล์โรงงาน'};
+const logName = a => LOGN[a] || a, uuid = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+function logText(g) { const d = g.detail && typeof g.detail === 'object' ? g.detail : {}, out = [];
+  if (g.action === 'bulk_ota' && Array.isArray(d.items)) return `${d.items.length} เครื่อง เป็น ${((d.items[0]?.url || '').match(/fw\/([0-9.]+)\//) || [])[1] || '?'}`;
+  if (g.action === 'transfer_request') return d.approve ? 'อนุมัติ' : 'ปฏิเสธ';
+  const N = {name:'', email:'', to:'ไป ', from:'จาก ', role:'สิทธิ์ ', cmd:'', value:'ค่า ', size:'ขนาด (ไบต์) ', key:''};
+  if (g.target && !uuid.test(g.target)) out.push(g.target);
+  for (const [k, x] of Object.entries(d)) { if (x == null || x === '' || uuid.test(String(x))) continue; out.push((k in N ? N[k] : k + ' ') + (Array.isArray(x) ? x.length + ' รายการ' : typeof x === 'object' ? JSON.stringify(x).slice(0, 90) : String(x).slice(0, 90))); }
+  return out.join(', '); }
+async function renderLog(v) {
+  v.innerHTML = skel(6);
+  let L; try { L = await rpc('admin_log_list', {p_limit: 200}); } catch (e) { return fail(v, e); }
+  if (S.tab !== 'log') return; stamp();
+  v.innerHTML = `<div class="bar">${search('ค้นหาในบันทึก')}</div><div class="card log" id="list"></div>`;
+  const paint = () => { const q = S.q.toLowerCase(); let last = '';
+    $('#list').innerHTML = L.filter(g => !q || [logName(g.action), logText(g), g.by].join(' ').toLowerCase().includes(q)).map(g => { const d = new Date(g.at).toLocaleDateString('th-TH', {weekday:'long', day:'numeric', month:'long', year:'numeric'}), h = d !== last ? `<h3>${d}</h3>` : ''; last = d; const t = logText(g);
+      return h + `<div class="e"><span class="num">${new Date(g.at).toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'})}</span><div><b>${esc(logName(g.action))}</b>${t ? `<span class="d">${esc(t)}</span>` : ''}</div><span class="by">${esc(g.by || '')}</span></div>`; }).join('') || '<div class="empty">ไม่พบบันทึก</div>'; };
+  $('#q').oninput = e => { S.q = e.target.value; paint(); }; paint();
 }
 
 // ---------- VOTOL web template (votol.battlab.net): A Carbon Pro (main) / B Pit Wall (backup)
 // Stored in site_settings.votol_template; admin_set_site_setting checks super admin on the server.
 const TPL = [
-  {k:'carbon', n:'A · Carbon Pro', d:'พื้นคาร์บอน สีเหลือง BATTLAB เกจมีเข็ม กราฟเล็กในการ์ด เมนูแคปซูลลอย', bg:'#07090c', ac:'#ffcf22', rx:10},
-  {k:'pitwall', n:'B · Pit Wall', d:'สไตล์ทีมแข่ง ตารางกริด สีส้ม-ฟ้า ตัวเลขโมโน เมนูด้านซ้ายบนคอมพ์', bg:'#0c0e10', ac:'#ff6a1a', rx:2}];
+  {k:'carbon', n:'A · Carbon Pro', d:'พื้นคาร์บอน สีเหลือง BATTLAB เกจมีเข็ม มีกราฟเล็กในการ์ด', bg:'#07090c', ac:'#ffcf22', rx:10},
+  {k:'pitwall', n:'B · Pit Wall', d:'แบบทีมแข่ง ตารางกริด สีส้มกับฟ้า เมนูอยู่ด้านซ้ายบนคอม', bg:'#0c0e10', ac:'#ff6a1a', rx:2}];
 function tplThumb(t) {
   const pw = t.k === 'pitwall', x0 = pw ? 36 : 8, gx = pw ? 50 : 22;
   return `<svg viewBox="0 0 160 90" style="width:100%;display:block;border-radius:10px" aria-hidden="true"><rect width="160" height="90" fill="${t.bg}"/>` +
@@ -259,19 +357,16 @@ function tplThumb(t) {
     [0, 1].map(i => `<rect x="${pw ? 104 : 76}" y="${10 + i * 30}" width="${pw ? 50 : 76}" height="26" rx="${t.rx}" fill="#11161c" stroke="#2a2e35"/><polyline points="${[0,1,2,3,4,5].map(j => ((pw ? 108 : 80) + j * (pw ? 8 : 13)) + ',' + (30 + i * 30 - ((j * 7 + i * 3) % 9))).join(' ')}" fill="none" stroke="${i ? '#3cc8f0' : t.ac}" stroke-width="1.5"/>`).join('') + '</svg>';
 }
 async function renderWeb(v) {
-  v.innerHTML = skel(2);
+  v.innerHTML = skel(3);
   let cur = 'carbon';
   try { const { data } = await sb.from('site_settings').select('value').eq('key', 'votol_template').maybeSingle(); cur = data?.value?.active || 'carbon'; } catch (e) {}
+  if (S.tab !== 'web') return; stamp();
   const sup = isSuper();
-  v.innerHTML = `<div class="card"><h2 style="margin:0 0 4px;font:700 20px 'Chakra Petch'">เทมเพลตหน้าเว็บ VOTOL</h2>
-    <p style="margin:0 0 14px;color:var(--muted)">หน้าที่ลูกค้าเห็นที่ <a href="https://votol.battlab.net/" target="_blank" rel="noopener">votol.battlab.net</a> · เปลี่ยนแล้วมีผลกับทุกคนทันที ไม่ต้องอัปไฟล์ใหม่${sup ? '' : ' · <b>เฉพาะ Super admin เปลี่ยนได้</b>'}</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">` +
-    TPL.map(t => { const on = t.k === cur; return `<div class="card" style="background:var(--card2);border-color:${on ? t.ac : 'var(--line)'}">${tplThumb(t)}
-      <div style="display:flex;align-items:center;gap:8px;margin-top:10px"><b style="font:700 16px 'Chakra Petch'">${t.n}</b>${on ? `<span class="role" style="background:${t.ac};color:#111">ใช้งานอยู่</span>` : '<span style="color:var(--dim);font-size:13px">สำรอง</span>'}</div>
-      <p style="margin:6px 0 12px;color:var(--muted);font-size:14px">${t.d}</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://votol.battlab.net/?tpl=${t.k}" target="_blank" rel="noopener" style="text-decoration:none">ดูตัวอย่าง</a>${sup && !on ? `<button type="button" class="btn y" data-tpl="${t.k}">ตั้งเป็นหน้าหลัก</button>` : ''}</div></div>`; }).join('') + '</div></div>';
-  v.querySelectorAll('[data-tpl]').forEach(b => b.onclick = async () => {
-    const t = TPL.find(x => x.k === b.dataset.tpl); if (!t || !confirm('เปลี่ยนหน้าเว็บ VOTOL ของลูกค้าทุกคนเป็น ' + t.n + ' ?')) return;
+  v.innerHTML = `<p style="margin:0 0 16px;color:var(--muted)">หน้าที่ลูกค้าเห็นที่ <a href="https://votol.battlab.net/" target="_blank" rel="noopener">votol.battlab.net</a> เปลี่ยนแล้วมีผลกับทุกคนทันที${sup ? '' : ' (เฉพาะ Super admin เปลี่ยนได้)'}</p><div class="tpls">` +
+    TPL.map(t => { const on = t.k === cur; return `<section class="card">${tplThumb(t)}<div class="hd" style="margin:16px 0 4px"><h2>${t.n}</h2>${on ? '<span class="st ok"><i class="pip on"></i>ใช้งานอยู่</span>' : ''}</div><p style="color:var(--muted);font-size:14px">${t.d}</p>
+      <div class="act" style="margin-top:16px">${sup && !on ? `<button type="button" class="btn y" data-tpl="${t.k}">ใช้แบบนี้</button>` : ''}<a class="btn" href="https://votol.battlab.net/?tpl=${t.k}" target="_blank" rel="noopener">ดูตัวอย่าง</a></div></section>`; }).join('') + '</div>';
+  $$('[data-tpl]', v).forEach(b => b.onclick = async () => {
+    const t = TPL.find(x => x.k === b.dataset.tpl); if (!t || !await ask('เปลี่ยนหน้าเว็บ VOTOL?', 'ลูกค้าทุกคนจะเห็นแบบ ' + t.n + ' ทันที', 'เปลี่ยน')) return;
     b.disabled = true;
     try { await rpc('admin_set_site_setting', {p_key: 'votol_template', p_value: {active: t.k}}); toast('เปลี่ยนเป็น ' + t.n + ' แล้ว'); renderWeb(v); }
     catch (e) { toast(thErr(e), 1); b.disabled = false; }
@@ -279,7 +374,7 @@ async function renderWeb(v) {
 }
 
 // ---------- VOTOL modules: bulk + automatic firmware update
-// data: admin_votol_fleet · install: admin_votol_bulk_ota (super) · auto: site_settings.votol_auto_ota (cron votol_auto_ota_tick, every 5 min)
+// data: admin_votol_fleet, install: admin_votol_bulk_ota (super), auto: site_settings.votol_auto_ota (cron votol_auto_ota_tick, every 5 min)
 const VBOARD = {s3:'ESP32-S3', s340:'ESP32-S3 4.0"', cyd35:'CYD 3.5"', s3_485:'S3 RS485', s340_485:'S3 4.0" RS485', cyd35_485:'CYD RS485', p4c5:'P4', wscan:'Waveshare CAN', s3can:'S3 + CAN'};
 function vEligible(d, L) {
   const tgt = verNum(L && L.version), fw = verNum(d.fw);
@@ -310,104 +405,82 @@ function vStatus(d) {
 async function renderVota(v, quiet) {
   clearTimeout(S.vTimer);
   if (!quiet) v.innerHTML = skel(4);
-  let F; try { F = await rpc('admin_votol_fleet'); } catch (e) { if (!quiet) v.innerHTML = `<div class="card empty">${esc(thErr(e))}</div>`; return; }
-  if (S.tab !== 'vota') return;
+  let F; try { F = await rpc('admin_votol_fleet'); } catch (e) { if (!quiet) fail(v, e); else if (S.tab === 'vota') S.vTimer = setTimeout(() => renderVota(v, true), 15000); return; }
+  if (S.tab !== 'vota') return; stamp();
   S.vSel = S.vSel || new Set();
   const L = F.latest || {}, A = F.auto || {}, sup = isSuper(), on = !!A.on;
-  const devs = (F.devices || []).map(d => { const el = vEligible(d, L); return {...d, el, st: el[0] === 'ok' && d.cmd && d.cmd.status === 'done' ? ['ok', '✓ อัปเดตแล้ว · ' + ago(d.cmd.at)] : vStatus(d)}; });
+  const devs = (F.devices || []).map(d => { const el = vEligible(d, L); return {...d, el, st: el[0] === 'ok' && d.cmd && d.cmd.status === 'done' ? ['ok', 'อัปเดตแล้ว · ' + ago(d.cmd.at)] : vStatus(d)}; });
   const keep = document.activeElement && document.activeElement.id;
-  v.innerHTML = `<div class="steps">
-      <div class="card"><div class="note" style="font-size:13px">เวอร์ชันบนเซิร์ฟเวอร์อัปเดต</div><div style="font:700 26px 'Chakra Petch';margin:2px 0">${esc(L.version || '—')}</div>
-        <div class="note" style="font-size:12px">รุ่นที่มีไฟล์: ${(L.boards || []).map(b => esc(VBOARD[b] || b)).join(', ') || '—'}<br>ตรวจล่าสุด ${ago(L.fetched)} · ตรวจใหม่ทุก 30 นาที</div></div>
-      <div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font:700 16px 'Chakra Petch'">อัปเดตอัตโนมัติ</b>
-          <span class="st ${on ? 'ok' : ''}">${on ? 'เปิดอยู่' : 'ปิดอยู่'}</span><span class="sp" style="flex:1"></span>
-          ${sup ? `<button type="button" class="btn${on ? '' : ' y'}" id="vAuto">${on ? 'ปิดอัปเดตอัตโนมัติ' : 'เปิดอัปเดตอัตโนมัติ'}</button>` : ''}</div>
-        <div class="note" style="font-size:12px;margin-top:6px">โมดูลที่ออนไลน์ เปิดเครื่องมาแล้ว 3 นาที และจอดนิ่ง (0 RPM, 0 km/h) ครบ 5 นาที จะอัปเป็นเวอร์ชันบนเซิร์ฟเวอร์เอง · ลองได้ 1 ครั้งต่อโมดูลทุก 6 ชั่วโมง · ระบบตรวจทุก 5 นาที${A.at ? '<br>ตั้งค่าล่าสุด ' + dt(A.at) + (A.by ? ' โดย ' + esc(A.by) : '') : ''}${sup ? '' : '<br><b>เฉพาะ Super admin เปลี่ยนได้</b>'}</div></div>
-      ${sup ? `<div class="card"><div class="note" style="font-size:13px">สั่งอัปเดตทันที: เลือกโมดูล แล้วกดอัปเดต</div><div class="act" style="margin-top:8px"><button class="btn" type="button" id="vAllOn">เลือกที่ออนไลน์และมีเวอร์ชันใหม่</button><button class="btn" type="button" id="vNone">ล้าง</button></div></div>` : ''}</div>
-    <div class="list" id="vList">${devs.length ? devs.map(d => { const can = sup && d.el[0] === 'new';
-      return `<div class="otaRow">${sup ? `<input type="checkbox" id="v_${d.id}" data-v="${d.id}" data-on="${d.online ? 1 : 0}"${can ? '' : ' disabled'}${can && S.vSel.has(d.id) ? ' checked' : ''} aria-label="เลือก ${esc(d.name || '')}">` : ''}
-        <label for="v_${d.id}">${icon('votol')}<span class="main" style="flex:1;min-width:0"><span class="t" style="display:block;font-weight:600">${esc(d.name || '(ไม่มีชื่อ)')}</span>
-        <span class="m" style="display:block;font-size:12px;color:var(--muted)"><span class="dot ${d.online ? 'on' : ''}"></span>${d.online ? 'ออนไลน์' + (d.rpm ? ' · กำลังวิ่ง' : '') : 'ออฟไลน์ · ' + ago(d.last)} · ${esc(d.email || 'ยังไม่จับคู่')} · ${esc(VBOARD[d.board] || d.board || '?')}</span>
-        ${d.st ? `<span class="m" style="display:block;font-size:12px;margin-top:2px"><span class="st ${d.st[0]}" style="white-space:normal">${esc(d.st[1])}</span></span>` : ''}</span>
-        <span class="r num" style="text-align:right">${esc(d.fw || '—')}<br><span class="st ${d.el[0] === 'new' ? 'run' : d.el[0]}" style="white-space:normal">${esc(d.el[1])}</span></span></label></div>`; }).join('') : '<div class="card empty">ยังไม่มีโมดูล VOTOL</div>'}</div>
-    ${sup ? `<div class="card" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="note" style="flex:1 1 260px;font-size:13px">โมดูลจะดาวน์โหลดเองแล้วรีสตาร์ต (1–2 นาที) · ถ้ารถกำลังวิ่ง โมดูลจะปฏิเสธ · โมดูลที่ออฟไลน์ต้องกลับมาออนไลน์ภายใน 15 นาที · ค่าที่ตั้งไว้ไม่หาย</span><button type="button" class="btn y" id="vGo" disabled>อัปเดต</button></div>` : ''}`;
-  if (keep && document.getElementById(keep)) document.getElementById(keep).focus();
-  const boxes = () => [...v.querySelectorAll('[data-v]')].filter(b => !b.disabled);
+  v.innerHTML = `<div class="steps"><section class="card"><p class="note">เวอร์ชันบนเซิร์ฟเวอร์อัปเดต</p><p class="num" style="font-size:32px;font-weight:200;line-height:1.35">${esc(L.version || '—')}</p><p class="note">มีไฟล์สำหรับ ${(L.boards || []).map(b => esc(VBOARD[b] || b)).join(', ') || '—'}<br>ตรวจล่าสุด ${ago(L.fetched)} (ตรวจใหม่ทุก 30 นาที)</p></section>
+      <section class="card" style="grid-column:span 2"><div class="hd"><h2>อัปเดตอัตโนมัติ <span class="st ${on ? 'ok' : 'off'}" style="margin-left:8px"><i class="pip ${on ? 'on' : ''}"></i>${on ? 'เปิดอยู่' : 'ปิดอยู่'}</span></h2>${sup ? `<button type="button" class="btn s${on ? '' : ' y'}" id="vAuto">${on ? 'ปิด' : 'เปิด'}</button>` : ''}</div>
+        <p class="note">โมดูลที่ออนไลน์และจอดนิ่ง (0 RPM, 0 km/h) ครบ 5 นาที จะอัปเดตเอง ลองได้ 1 ครั้งต่อโมดูลทุก 6 ชั่วโมง${A.at ? '<br>ตั้งค่าล่าสุด ' + dt(A.at) + (A.by ? ' โดย ' + esc(A.by) : '') : ''}${sup ? '' : '<br>เฉพาะ Super admin เปลี่ยนได้'}</p></section></div>
+    ${sup && devs.length ? '<div class="bar"><button class="btn s" type="button" id="vAllOn">เลือกที่ออนไลน์และมีรุ่นใหม่</button><button class="btn s q" type="button" id="vNone">ล้างที่เลือก</button></div>' : ''}
+    <div class="tw" id="vList">${devs.length ? `<div class="tr h c-ota${sup ? '' : ' nosel'}">${sup ? '<span></span>' : ''}<span>โมดูล</span><span>สถานะ</span><span>เวอร์ชัน</span><span>การอัปเดต</span></div>` + devs.map(d => { const can = sup && d.el[0] === 'new', s = d.st || [d.el[0] === 'new' ? 'run' : d.el[0] || 'off', d.el[1]];
+      return `<label class="tr c-ota${sup ? '' : ' nosel'}"${can ? '' : ' style="cursor:default"'}>${sup ? `<input type="checkbox" id="v_${esc(d.id)}" data-v="${esc(d.id)}" data-on="${d.online ? 1 : 0}"${can ? '' : ' disabled'}${can && S.vSel.has(d.id) ? ' checked' : ''} aria-label="เลือก ${esc(d.name || '')}">` : ''}<span class="nmc">${icon('votol')}<span><span class="t">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="sub">${esc(d.email || 'ยังไม่จับคู่')}</span></span></span><span class="o2">${d.online && d.rpm ? '<span class="st run"><i class="pip warn"></i>กำลังวิ่ง</span>' : live(d, 1)}</span><span class="o3 num mt">${esc(d.fw || '—')}<span class="sub">${esc(VBOARD[d.board] || d.board || '')}</span></span><span class="o4" style="white-space:normal"><span class="st ${s[0]}" style="white-space:normal">${esc(s[1])}</span></span></label>`; }).join('') : '<div class="empty">ยังไม่มีโมดูล VOTOL</div>'}</div>
+    ${sup && devs.length ? '<div class="go"><p>โมดูลดาวน์โหลดเองแล้วรีสตาร์ต ใช้เวลา 1–2 นาที ถ้ารถกำลังวิ่งโมดูลจะปฏิเสธ เครื่องที่ออฟไลน์ต้องกลับมาออนไลน์ภายใน 15 นาที ค่าที่ตั้งไว้ไม่หาย</p><button type="button" class="btn y" id="vGo" disabled>อัปเดต</button></div>' : ''}`;
+  if (keep && document.getElementById(keep)) document.getElementById(keep).focus({preventScroll: true});
+  const boxes = () => $$('[data-v]', v).filter(b => !b.disabled);
   const sync = () => { S.vSel = new Set(boxes().filter(b => b.checked).map(b => b.dataset.v)); const n = S.vSel.size, g = $('#vGo');
-    if (g) { g.disabled = !n; g.textContent = n ? `อัปเดต ${n} โมดูล เป็น ${L.version}` : 'อัปเดต'; } };
+    if (g) { g.disabled = !n; g.textContent = n ? `อัปเดต ${n} โมดูล เป็น ${L.version}` : 'เลือกโมดูลก่อน'; } };
   boxes().forEach(b => b.onchange = sync); sync();
   if ($('#vAllOn')) $('#vAllOn').onclick = () => { boxes().forEach(b => b.checked = b.dataset.on === '1'); sync(); };
   if ($('#vNone')) $('#vNone').onclick = () => { boxes().forEach(b => b.checked = false); sync(); };
   if ($('#vAuto')) $('#vAuto').onclick = async () => {
     const want = !on;
-    if (want && !confirm('เปิดอัปเดตอัตโนมัติ?\nโมดูล VOTOL ของลูกค้าทุกคนที่จอดนิ่งและออนไลน์ จะอัปเป็นเวอร์ชัน ' + (L.version || 'ล่าสุด') + ' เอง')) return;
-    $('#vAuto').disabled = true;
+    if (want && !await ask('เปิดอัปเดตอัตโนมัติ?', 'โมดูล VOTOL ของลูกค้าทุกคนที่จอดนิ่งและออนไลน์ จะอัปเป็นเวอร์ชัน ' + (L.version || 'ล่าสุด') + ' เอง', 'เปิด')) return;
+    if ($('#vAuto')) $('#vAuto').disabled = true;
     try { await rpc('admin_set_site_setting', {p_key: 'votol_auto_ota', p_value: {on: want}}); toast(want ? 'เปิดอัปเดตอัตโนมัติแล้ว' : 'ปิดอัปเดตอัตโนมัติแล้ว'); }
     catch (e) { toast(thErr(e), 1); }
     renderVota(v, true);
   };
-  if ($('#vGo')) $('#vGo').onclick = () => {
+  if ($('#vGo')) $('#vGo').onclick = async () => {
     const ids = [...S.vSel]; if (!ids.length) return;
     const off = devs.filter(d => S.vSel.has(d.id) && !d.online).length;
-    const c = document.createElement('div'); c.className = 'confirm';
-    c.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="vcT"><h2 id="vcT" style="margin:0 0 8px;font:700 20px 'Chakra Petch'">อัปเดต ${ids.length} โมดูล เป็น ${esc(L.version)}?</h2><p class="note" style="font-size:14px">${off ? `ในนี้ออฟไลน์ ${off} โมดูล (ต้องออนไลน์ภายใน 15 นาที)<br>` : ''}ระหว่างอัปเดตโมดูลจะหยุดส่งข้อมูลชั่วคราว ห้ามถอดไฟ</p><div class="act" style="justify-content:flex-end"><button type="button" class="btn" id="vcNo">ยกเลิก</button><button type="button" class="btn y" id="vcYes">อัปเดตเลย</button></div></div>`;
-    document.body.append(c); $('#vcNo').focus();
-    $('#vcNo').onclick = () => c.remove();
-    $('#vcYes').onclick = async () => { c.remove(); $('#vGo').disabled = true;
-      try { const res = await rpc('admin_votol_bulk_ota', {p_ids: ids}); const ok = res.filter(r => r.ok).length;
-        toast('ส่งคำสั่งอัปเดต ' + ok + ' โมดูล' + (ok < res.length ? ' · ไม่สำเร็จ ' + (res.length - ok) : ''), ok < res.length); S.vSel.clear(); }
-      catch (e) { toast(thErr(e), 1); }
-      renderVota(v, true);
-    };
+    if (!await ask(`อัปเดต ${ids.length} โมดูล เป็น ${L.version}?`, (off ? `ออฟไลน์อยู่ ${off} โมดูล ต้องกลับมาออนไลน์ภายใน 15 นาที\n` : '') + 'ระหว่างอัปเดตโมดูลจะหยุดส่งข้อมูลชั่วคราว ห้ามถอดไฟ', 'อัปเดตเลย')) return;
+    if ($('#vGo')) $('#vGo').disabled = true;
+    try { const res = await rpc('admin_votol_bulk_ota', {p_ids: ids}); const ok = res.filter(r => r.ok).length;
+      toast('ส่งคำสั่งอัปเดต ' + ok + ' โมดูล' + (ok < res.length ? ' ไม่สำเร็จ ' + (res.length - ok) : ''), ok < res.length); S.vSel.clear(); }
+    catch (e) { toast(thErr(e), 1); }
+    renderVota(v, true);
   };
-  S.vTimer = setTimeout(() => { if (S.tab === 'vota' && !document.querySelector('.confirm')) renderVota(v, true); else if (S.tab === 'vota') S.vTimer = setTimeout(() => renderVota(v, true), 5000); }, 5000);
+  const next = () => { S.vTimer = setTimeout(() => { if (S.tab !== 'vota') return; if ($('.dlg') || document.hidden) next(); else renderVota(v, true); }, 5000); }; next();
 }
 
-// ---------- bulk firmware update
-const FW_BASE = 'https://nakon1122.github.io/battlab-cloud/';   // boards on v2.9.2 and older accept firmware only from this address
-const OTA_T = { s3: {n:'บอร์ด ESP32-S3 (BMS)', match: d => d.kind === 'board' && /-s3$/.test(d.fw || '')},
-               cyd35: {n:'บอร์ดจอ CYD 3.5" (BMS)', match: d => d.kind === 'board' && /-cyd35$/.test(d.fw || '')},
-               cloudscreen: {n:'จอ Cloud Screen', match: d => d.kind === 'screen'} };
-const verNum = v => (String(v || '').match(/(\d+)\.(\d+)\.(\d+)/) || [0, 0, 0, 0]).slice(1).reduce((a, x) => a * 1000 + +x, 0);
+// ---------- boards and screens: bulk firmware update
 async function renderOta(v) {
   if (!isSuper()) { v.innerHTML = '<div class="card empty">สั่งอัปเดตเฟิร์มแวร์ได้เฉพาะ Super admin</div>'; return; }
   v.innerHTML = skel(4);
-  try { if (!S.esp) S.esp = await rpc('admin_esp32'); if (!S.man) S.man = await (await fetch(FW_BASE + 'fw/manifest.json', {cache: 'no-store'})).json(); }
-  catch (e) { v.innerHTML = `<div class="card empty">โหลดรายการเฟิร์มแวร์ไม่สำเร็จ: ${esc(thErr(e))}</div>`; return; }
-  S.otaT = S.otaT || 's3';
+  try { if (!S.esp) S.esp = await rpc('admin_esp32'); if (!S.man) await loadMan(); }
+  catch (e) { return fail(v, new Error('โหลดรายการเฟิร์มแวร์ไม่สำเร็จ: ' + thErr(e))); }
+  if (S.tab !== 'ota') return; stamp(); setCounts();
+  S.otaT = OTA_T[S.otaT] ? S.otaT : typeOf(oldFw()[0] || {}) || 's3';
   const vers = t => { const seen = new Set(), out = []; const add = (url, note) => { if (!url || seen.has(url)) return; seen.add(url); const ver = (url.match(/fw\/([0-9.]+)\//) || [])[1] || '?'; out.push({url, ver, note}); };
     add(S.man.boards?.[t]?.url, 'ล่าสุด'); (S.man.history || []).forEach(h => add(h.boards?.[t]?.app, h.date)); return out.sort((a, b) => verNum(b.ver) - verNum(a.ver)); };
   const list = vers(S.otaT); if (!S.otaUrl || !list.some(x => x.url === S.otaUrl)) S.otaUrl = list[0]?.url;
-  const target = list.find(x => x.url === S.otaUrl);
-  const devs = S.esp.filter(OTA_T[S.otaT].match);
-  v.innerHTML = `<div class="steps">
-      <label class="field card">1. ประเภทบอร์ด<select id="otaT">${Object.entries(OTA_T).map(([k, o]) => `<option value="${k}"${k === S.otaT ? ' selected' : ''}>${o.n} (${S.esp.filter(o.match).length})</option>`).join('')}</select></label>
-      <label class="field card">2. เวอร์ชันที่จะติดตั้ง<select id="otaV">${list.map(x => `<option value="${esc(x.url)}"${x.url === S.otaUrl ? ' selected' : ''}>${esc(x.ver)}${x.note ? ' · ' + esc(x.note) : ''}</option>`).join('')}</select></label>
-      <div class="card"><div class="note" style="font-size:13px">3. เลือกเครื่อง แล้วกดอัปเดต</div><div class="act" style="margin-top:8px"><button class="btn" type="button" id="otaAllOn">เลือกที่ออนไลน์ทั้งหมด</button><button class="btn" type="button" id="otaNone">ล้าง</button></div></div></div>
-    <div class="list" id="otaList">${devs.length ? devs.map(d => { const same = verNum(d.fw) === verNum(target?.ver);
-      return `<div class="otaRow"><input type="checkbox" id="o_${d.id}" data-o="${d.id}" data-k="${d.kind}" data-on="${d.online ? 1 : 0}"${same ? ' data-same="1"' : ''}><label for="o_${d.id}">${icon(d.kind)}<span class="main" style="flex:1;min-width:0"><span class="t" style="display:block;font-weight:600">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="m" style="display:block;font-size:12px;color:var(--muted)"><span class="dot ${d.online ? 'on' : ''}"></span>${d.online ? 'ออนไลน์' : 'ออฟไลน์ · ' + ago(d.last)} · ${esc(d.email || 'ยังไม่จับคู่')}</span></span></label><span class="num" style="font-size:13px">${esc(d.fw || '?')}</span><span class="st" id="s_${d.id}">${same ? 'เวอร์ชันนี้อยู่แล้ว' : 'พร้อม'}</span></div>`; }).join('') : '<div class="card empty">ไม่มีเครื่องประเภทนี้</div>'}</div>
-    <div class="card" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="note" style="flex:1 1 260px;font-size:13px">บอร์ดจะดาวน์โหลดเฟิร์มแวร์เองแล้วรีสตาร์ต (ประมาณ 1–2 นาที) · เครื่องที่ออฟไลน์จะอัปเดตเมื่อกลับมาออนไลน์ภายใน 3 นาทีถัดไปเท่านั้น · ค่าที่ตั้งไว้ในบอร์ดไม่หาย · <b>โมดูล VOTOL</b> ยังสั่งอัปเดตจากคลาวด์ไม่ได้ ใช้หน้าเฟิร์มแวร์บนโมดูลแทน</span><button class="btn y" type="button" id="otaGo" disabled>อัปเดต 0 เครื่อง</button></div>`;
-  const boxes = () => [...document.querySelectorAll('[data-o]')], picked = () => boxes().filter(b => b.checked);
-  const sync = () => { const n = picked().length; $('#otaGo').disabled = !n; $('#otaGo').textContent = `อัปเดต ${n} เครื่อง เป็น ${target?.ver || ''}`; };
+  const target = list.find(x => x.url === S.otaUrl), devs = S.esp.filter(OTA_T[S.otaT].match);
+  v.innerHTML = `<div class="bar"><div class="seg" role="group" aria-label="ประเภทบอร์ด">${Object.entries(OTA_T).map(([k, o]) => `<button type="button" data-ot="${k}" aria-pressed="${k === S.otaT}">${o.n}<span class="num">${S.esp.filter(o.match).length}</span></button>`).join('')}</div></div>
+    <div class="bar" style="align-items:flex-end"><label class="field" style="flex:0 1 300px">เวอร์ชันที่จะติดตั้ง<select id="otaV">${list.map(x => `<option value="${esc(x.url)}"${x.url === S.otaUrl ? ' selected' : ''}>${esc(x.ver)}${x.note ? ' (' + esc(x.note) + ')' : ''}</option>`).join('')}</select></label><button class="btn" type="button" id="otaAllOn">เลือกที่ออนไลน์ทั้งหมด</button><button class="btn q" type="button" id="otaNone">ล้างที่เลือก</button></div>
+    <div class="tw" id="otaList">${devs.length ? '<div class="tr h c-ota"><span></span><span>เครื่อง</span><span>สถานะ</span><span>เวอร์ชันตอนนี้</span><span>การอัปเดต</span></div>' + devs.map(d => { const same = verNum(d.fw) === verNum(target?.ver), down = verNum(d.fw) > verNum(target?.ver);
+      return `<label class="tr c-ota"><input type="checkbox" data-o="${esc(d.id)}" data-k="${esc(d.kind)}" data-on="${d.online ? 1 : 0}"${same ? ' data-same="1"' : ''} aria-label="เลือก ${esc(d.name || '')}"><span class="nmc">${icon(d.kind)}<span><span class="t">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="sub">${esc(d.email || 'ยังไม่จับคู่')}</span></span></span><span class="o2">${live(d, 1)}</span><span class="o3 num mt">${esc(d.fw || '?')}</span><span class="o4"><span class="st ${same ? 'ok' : down ? 'warn' : 'run'}" id="s_${esc(d.id)}" style="white-space:normal">${same ? 'เป็นเวอร์ชันนี้แล้ว' : down ? 'จะย้อนไปรุ่นเก่ากว่า' : 'อัปเดตได้'}</span></span></label>`; }).join('') : '<div class="empty">ไม่มีเครื่องประเภทนี้</div>'}</div>
+    ${devs.length ? '<div class="go"><p>บอร์ดดาวน์โหลดเองแล้วรีสตาร์ต ใช้เวลา 1–2 นาที เครื่องที่ออฟไลน์ต้องกลับมาออนไลน์ภายใน 3 นาที ค่าที่ตั้งไว้ไม่หาย</p><button class="btn y" type="button" id="otaGo" disabled>เลือกเครื่องก่อน</button></div>' : ''}`;
+  const boxes = () => $$('[data-o]', v), picked = () => boxes().filter(b => b.checked);
+  const sync = () => { const n = picked().length, g = $('#otaGo'); if (!g) return; g.disabled = !n; g.textContent = n ? `อัปเดต ${n} เครื่อง เป็น ${target?.ver || ''}` : 'เลือกเครื่องก่อน'; };
   boxes().forEach(b => b.onchange = sync);
-  $('#otaT').onchange = e => { S.otaT = e.target.value; S.otaUrl = null; renderOta(v); };
+  $$('[data-ot]', v).forEach(b => b.onclick = () => { S.otaT = b.dataset.ot; S.otaUrl = null; renderOta(v); });
   $('#otaV').onchange = e => { S.otaUrl = e.target.value; renderOta(v); };
   $('#otaAllOn').onclick = () => { boxes().forEach(b => b.checked = b.dataset.on === '1' && !b.dataset.same); sync(); };
   $('#otaNone').onclick = () => { boxes().forEach(b => b.checked = false); sync(); };
-  $('#otaGo').onclick = () => {
+  if ($('#otaGo')) $('#otaGo').onclick = async () => {
     const sel = picked(); if (!sel.length || !target) return;
     const off = sel.filter(b => b.dataset.on !== '1').length;
-    const c = document.createElement('div'); c.className = 'confirm';
-    c.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="cfT"><h2 id="cfT" style="margin:0 0 8px;font:700 20px 'Chakra Petch'">อัปเดต ${sel.length} เครื่อง เป็น ${esc(target.ver)}?</h2><p class="note" style="font-size:14px">${OTA_T[S.otaT].n}${off ? ` · ในนี้ออฟไลน์ ${off} เครื่อง` : ''}<br>ระหว่างอัปเดตบอร์ดจะหยุดส่งข้อมูลชั่วคราว ห้ามถอดไฟ</p><div class="act" style="justify-content:flex-end"><button class="btn" type="button" id="cfNo">ยกเลิก</button><button class="btn y" type="button" id="cfYes">ยืนยันอัปเดต</button></div></div>`;
-    document.body.append(c); $('#cfNo').focus();
-    $('#cfNo').onclick = () => c.remove();
-    $('#cfYes').onclick = async () => { c.remove(); $('#otaGo').disabled = true;
-      const items = sel.map(b => ({id: b.dataset.o, kind: b.dataset.k, url: FW_BASE + target.url}));
-      let res; try { res = await rpc('admin_bulk_ota', {p_items: items}); } catch (e) { toast(thErr(e), 1); sync(); return; }
-      res.forEach(r => { const el = document.getElementById('s_' + r.id); if (el) { el.className = 'st ' + (r.ok ? 'run' : 'err'); el.textContent = r.ok ? 'ส่งคำสั่งแล้ว' : 'ไม่สำเร็จ: ' + thErr({message: r.error}); } });
-      toast('ส่งคำสั่งอัปเดต ' + res.filter(r => r.ok).length + ' เครื่อง');
-      pollOta(res.filter(r => r.ok).map(r => r.id), target.ver);
-    };
+    if (!await ask(`อัปเดต ${sel.length} เครื่อง เป็น ${target.ver}?`, OTA_T[S.otaT].n + (off ? ` ออฟไลน์อยู่ ${off} เครื่อง` : '') + '\nระหว่างอัปเดตบอร์ดจะหยุดส่งข้อมูลชั่วคราว ห้ามถอดไฟ', 'อัปเดตเลย')) return;
+    $('#otaGo').disabled = true;
+    const items = sel.map(b => ({id: b.dataset.o, kind: b.dataset.k, url: FW_BASE + target.url}));
+    let res; try { res = await rpc('admin_bulk_ota', {p_items: items}); } catch (e) { toast(thErr(e), 1); sync(); return; }
+    res.forEach(r => { const el = document.getElementById('s_' + r.id); if (el) { el.className = 'st ' + (r.ok ? 'run' : 'err'); el.textContent = r.ok ? 'ส่งคำสั่งแล้ว' : 'ไม่สำเร็จ: ' + thErr({message: r.error}); } });
+    toast('ส่งคำสั่งอัปเดต ' + res.filter(r => r.ok).length + ' เครื่อง');
+    boxes().forEach(b => b.checked = false); sync();
+    pollOta(res.filter(r => r.ok).map(r => r.id), target.ver);
   };
   sync();
 }
@@ -418,10 +491,10 @@ function pollOta(ids, ver) {
       st.forEach(x => { const el = document.getElementById('s_' + x.id); if (!el) return;
         let cls = 'run', t = 'รอบอร์ดรับคำสั่ง';
         const res = x.result == null ? '' : String(typeof x.result === 'string' ? x.result : (x.result.msg || JSON.stringify(x.result)));
-        if (verNum(x.fw) === verNum(ver)) { cls = 'ok'; t = '✓ เป็น ' + ver + ' แล้ว'; }
+        if (verNum(x.fw) === verNum(ver)) { cls = 'ok'; t = 'เป็น ' + ver + ' แล้ว'; }
         else if (x.status === 'error' || x.status === 'expired') { cls = 'err'; t = x.status === 'expired' ? 'บอร์ดไม่ได้ออนไลน์ คำสั่งหมดอายุ' : 'ไม่สำเร็จ: ' + res.slice(0, 60); }
         else if (x.status === 'done' && /not allowed|unknown|only/i.test(res)) { cls = 'err'; t = 'บอร์ดปฏิเสธ: ' + res.slice(0, 60); }
-        else if (x.status === 'done') { t = 'กำลังดาวน์โหลด/รีสตาร์ต'; }
+        else if (x.status === 'done') { t = 'กำลังดาวน์โหลดและรีสตาร์ต'; }
         else if (x.status === 'queued') { t = 'รอจอรับคำสั่ง'; }
         el.className = 'st ' + cls; el.textContent = t; }); } catch {}
     if (n < 45 && S.tab === 'ota') setTimeout(tick, 4000); else { S.esp = null; }
@@ -430,59 +503,58 @@ function pollOta(ids, ver) {
 }
 
 // ---------- drawer
-function openDrawer(html) { const d = $('#drawer'); $('#panel').innerHTML = '<button type="button" class="x" id="dx" aria-label="ปิด">×</button>' + html; d.hidden = false; $('#dx').onclick = closeDrawer; $('#dx').focus(); }
-function closeDrawer() { $('#drawer').hidden = true; }
+let opener = null;
+function openDrawer(html) { const d = $('#drawer'); if (d.hidden) opener = document.activeElement; $('#panel').innerHTML = html + `<button type="button" class="x" id="dx" aria-label="ปิด">${svg(P.x)}</button>`; $('#panel').scrollTop = 0; d.hidden = false; document.body.style.overflow = 'hidden'; $('#dx').onclick = closeDrawer; $('#dx').focus(); }
+function closeDrawer() { $('#drawer').hidden = true; document.body.style.overflow = ''; if (opener && opener.isConnected) opener.focus(); }
 $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeDrawer(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer(); });
+document.addEventListener('keydown', e => { if ($('#drawer').hidden || $('.dlg')) return; if (e.key === 'Escape') closeDrawer();
+  if (e.key === 'Tab') { const f = $$('#panel button:not(:disabled),#panel a,#panel input,#panel select'); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
 async function act(btn, fn, okMsg, after) { btn.disabled = true; try { const r = await fn(); toast(okMsg || 'สำเร็จ'); if (after) await after(r); } catch (e) { toast(thErr(e), 1); } finally { btn.disabled = false; } }
-const refresh = async () => { S.members = S.esp = null; await loadCounts(); render(); };
+const refresh = async () => { S.members = S.esp = null; await loadCounts(); if (S.tab !== 'mem' && S.tab !== 'esp') render(); };
+const kv = rows => `<dl class="kv">${rows.filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 
 async function openMember(id) {
-  openDrawer(skel(3));
-  let m; try { m = await rpc('admin_member', {p_user: id}); } catch (e) { $('#panel').insertAdjacentHTML('beforeend', `<p>${esc(thErr(e))}</p>`); return; }
+  openDrawer('<div style="padding-right:60px">' + skel(3) + '</div>');
+  let m; try { m = await rpc('admin_member', {p_user: id}); } catch (e) { openDrawer(`<div class="ph"><h2 id="dTitle">เปิดข้อมูลไม่สำเร็จ</h2></div><p style="margin-top:12px">${esc(thErr(e))}</p>`); return; }
+  if ($('#drawer').hidden) return;
   const self = id === S.me.id, sup = isSuper();
-  openDrawer(`<h2 id="dTitle">${esc(m.email)}</h2>
-    <div style="margin-top:6px">${m.role ? `<span class="badge b-${m.role}" style="margin:0">${m.role === 'super' ? 'Super admin' : 'Support'}</span>` : ''}${m.banned ? '<span class="badge b-ban">ถูกระงับ</span>' : ''}${m.confirmed ? '' : '<span class="badge b-unc">ยังไม่ยืนยันอีเมล</span>'}</div>
-    <dl class="kv"><dt>สมัครเมื่อ</dt><dd>${dt(m.created)}</dd><dt>เข้าระบบล่าสุด</dt><dd>${dt(m.last_login)} (${ago(m.last_login)})</dd><dt>LuxPower</dt><dd>${esc(m.lux || 'ไม่ได้เชื่อม')}</dd><dt>ลิงก์แชร์</dt><dd>${m.shares}</dd><dt>รหัสบัญชี</dt><dd class="num" style="font-size:12px">${esc(m.id)}</dd></dl>
-    <div class="sec"><h3>อุปกรณ์ของบัญชีนี้ (${m.devices.length})</h3><div class="list">${m.devices.length ? m.devices.map(d => `<button type="button" class="row" data-d="${d.id}">${icon(d.kind)}<span class="main"><span class="t">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="m"><span class="dot ${d.online ? 'on' : ''}"></span>${d.online ? 'ออนไลน์' : ago(d.last)} · ${KIND[d.kind].n}</span></span></button>`).join('') : '<div class="note">ยังไม่มีอุปกรณ์</div>'}</div></div>
-    <div class="sec"><h3>รหัสผ่านและอีเมล</h3><div class="act"><label class="field">รหัสผ่านใหม่ (8 ตัวขึ้นไป)<input id="pw" type="text" autocomplete="new-password" minlength="8"></label><button class="btn" type="button" id="pwGen">สุ่ม</button><button class="btn y" type="button" id="pwSet">ตั้งรหัสผ่าน</button></div>
-      ${m.confirmed ? '' : '<div class="act" style="margin-top:8px"><button class="btn" type="button" id="conf">ยืนยันอีเมลให้</button></div>'}<p class="note">ตั้งรหัสแล้วแจ้งลูกค้าทางช่องทางอื่น ระบบไม่ส่งอีเมลให้</p></div>
-    ${sup ? `<div class="sec"><h3>สิทธิ์หลังบ้าน</h3><div class="act"><label class="field">สิทธิ์<select id="role"><option value="">สมาชิกทั่วไป</option><option value="support"${m.role === 'support' ? ' selected' : ''}>Support (ดู/แก้ข้อมูลลูกค้า)</option><option value="super"${m.role === 'super' ? ' selected' : ''}>Super admin (ทำได้ทุกอย่าง)</option></select></label><button class="btn y" type="button" id="roleSet"${self ? ' disabled' : ''}>บันทึกสิทธิ์</button></div></div>
-    <div class="sec"><h3>การเข้าใช้งาน</h3><div class="act"><button class="btn ${m.banned ? 'y' : 'red'}" type="button" id="ban"${self ? ' disabled' : ''}>${m.banned ? 'เปิดบัญชีคืน' : 'ระงับบัญชี (ล็อกอินไม่ได้)'}</button></div><p class="note">ระงับแล้วจะออกจากระบบทุกเครื่องทันที อุปกรณ์ยังส่งข้อมูลเข้าบัญชีตามปกติ</p></div>
-    <div class="sec"><h3 style="color:var(--bad)">ลบบัญชี</h3><p class="note">บอร์ด BATTLAB และจอจะถูกปลดออก (ข้อมูลยังอยู่ จับคู่ใหม่ได้) · ถ้ามีโมดูล VOTOL ต้องย้ายไปบัญชีอื่นก่อน · ย้อนกลับไม่ได้</p><div class="act"><label class="field">พิมพ์อีเมลนี้เพื่อยืนยัน<input id="delConf" type="text" autocomplete="off"></label><button class="btn red" type="button" id="del"${self ? ' disabled' : ''}>ลบบัญชีถาวร</button></div></div>` : '<p class="note sec">การตั้งสิทธิ์ ระงับ และลบบัญชี ทำได้เฉพาะ Super admin</p>'}`);
-  document.querySelectorAll('#panel [data-d]').forEach(r => r.onclick = () => openDevice(r.dataset.d));
+  openDrawer(`<div class="ph"><span class="av" style="width:46px;height:46px;font-size:18px">${esc((m.email || '?')[0].toUpperCase())}</span><div><h2 id="dTitle">${esc(m.email)}</h2><p>${m.role ? (m.role === 'super' ? 'Super admin' : 'Support') : 'สมาชิกทั่วไป'}${m.banned ? ' <span class="st err">ถูกระงับ</span>' : ''}${m.confirmed ? '' : ' <span class="st warn">ยังไม่ยืนยันอีเมล</span>'}</p></div></div>
+    ${kv([['สมัครเมื่อ', dt(m.created)], ['เข้าล่าสุด', m.last_login ? `${dt(m.last_login)} (${ago(m.last_login)})` : 'ไม่เคย'], ['LuxPower', esc(m.lux || 'ไม่ได้เชื่อม')], ['ลิงก์แชร์', esc(m.shares)], ['รหัสบัญชี', `<span class="num" style="font-size:13px">${esc(m.id)}</span>`]])}
+    <div class="sec"><h3>อุปกรณ์ ${m.devices.length || ''}</h3>${m.devices.length ? m.devices.map(d => `<button type="button" class="mini" data-d="${esc(d.id)}">${icon(d.kind)}<span style="flex:1"><span class="t">${esc(d.name || '(ไม่มีชื่อ)')}</span><span class="sub">${KIND[d.kind]?.n || ''}</span></span>${live(d, 1)}</button>`).join('') : '<p class="note">ยังไม่มีอุปกรณ์</p>'}</div>
+    <div class="sec"><h3>รหัสผ่านและอีเมล</h3><div class="act"><label class="field">รหัสผ่านใหม่ (8 ตัวขึ้นไป)<input id="pw" type="text" autocomplete="new-password" minlength="8"></label><button class="btn" type="button" id="pwGen">สุ่ม</button><button class="btn y" type="button" id="pwSet">ตั้งรหัส</button></div><p class="note">ระบบไม่ส่งอีเมลให้ ต้องแจ้งรหัสกับลูกค้าเอง</p>${m.confirmed ? '' : '<button class="btn" style="margin-top:12px" type="button" id="conf">ยืนยันอีเมลให้ลูกค้า</button>'}</div>
+    ${sup ? `<div class="sec"><h3>สิทธิ์หลังบ้าน</h3><div class="act"><label class="field">สิทธิ์<select id="role"><option value="">สมาชิกทั่วไป</option><option value="support"${m.role === 'support' ? ' selected' : ''}>Support (ดูและแก้ข้อมูลลูกค้า)</option><option value="super"${m.role === 'super' ? ' selected' : ''}>Super admin (ทำได้ทุกอย่าง)</option></select></label><button class="btn y" type="button" id="roleSet"${self ? ' disabled' : ''}>บันทึก</button></div>${self ? '<p class="note">เปลี่ยนสิทธิ์ ระงับ หรือลบบัญชีตัวเองไม่ได้</p>' : ''}</div>
+    <div class="sec"><h3>${m.banned ? 'บัญชีนี้ถูกระงับ' : 'ระงับบัญชี'}</h3><button class="btn ${m.banned ? 'y' : 'red'}" type="button" id="ban"${self ? ' disabled' : ''}>${m.banned ? 'เปิดบัญชีคืน' : 'ระงับบัญชี'}</button><p class="note">ระงับแล้วจะล็อกอินไม่ได้และหลุดทุกเครื่องทันที อุปกรณ์ยังส่งข้อมูลตามปกติ</p></div>
+    <div class="sec dg"><h3>ลบบัญชี</h3><p class="note" style="margin:0 0 12px">ลบแล้วกู้คืนไม่ได้ บอร์ดและจอจะถูกปลดออกและจับคู่ใหม่ได้ ถ้ามีโมดูล VOTOL ต้องย้ายไปบัญชีอื่นก่อน</p><div class="act"><label class="field">พิมพ์อีเมลนี้เพื่อยืนยัน<input id="delConf" type="text" autocomplete="off"></label><button class="btn red" type="button" id="del"${self ? ' disabled' : ''}>ลบถาวร</button></div></div>` : '<p class="note sec">ตั้งสิทธิ์ ระงับ และลบบัญชี ทำได้เฉพาะ Super admin</p>'}`);
+  $$('#panel [data-d]').forEach(r => r.onclick = () => openDevice(r.dataset.d));
   $('#pwGen').onclick = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; const r = crypto.getRandomValues(new Uint32Array(12)); $('#pw').value = [...r].map(x => a[x % a.length]).join(''); };
-  $('#pwSet').onclick = e => act(e.target, () => rpc('admin_set_password', {p_user: id, p_password: $('#pw').value}), 'ตั้งรหัสผ่านใหม่แล้ว');
-  if ($('#conf')) $('#conf').onclick = e => act(e.target, () => rpc('admin_confirm_user', {p_user: id}), 'ยืนยันอีเมลแล้ว', () => { refresh(); openMember(id); });
+  $('#pwSet').onclick = e => act(e.currentTarget, () => rpc('admin_set_password', {p_user: id, p_password: $('#pw').value}), 'ตั้งรหัสผ่านใหม่แล้ว');
+  if ($('#conf')) $('#conf').onclick = e => act(e.currentTarget, () => rpc('admin_confirm_user', {p_user: id}), 'ยืนยันอีเมลแล้ว', () => { refresh(); openMember(id); });
   if (!sup) return;
-  $('#roleSet').onclick = e => act(e.target, () => rpc('admin_set_role', {p_email: m.email, p_role: $('#role').value || null}), 'บันทึกสิทธิ์แล้ว', () => { refresh(); openMember(id); });
-  $('#ban').onclick = e => act(e.target, () => rpc('admin_ban_user', {p_user: id, p_ban: !m.banned}), m.banned ? 'เปิดบัญชีคืนแล้ว' : 'ระงับบัญชีแล้ว', () => { refresh(); openMember(id); });
-  $('#del').onclick = e => act(e.target, () => rpc('admin_delete_user', {p_user: id, p_confirm_email: $('#delConf').value}), 'ลบบัญชีแล้ว', () => { closeDrawer(); refresh(); });
+  $('#roleSet').onclick = async e => { const b = e.currentTarget, r = $('#role').value; if (r === 'super' && m.role !== 'super' && !await ask('ให้สิทธิ์ Super admin?', m.email + ' จะทำได้ทุกอย่างเหมือนคุณ รวมถึงลบบัญชีและอุปกรณ์', 'ให้สิทธิ์')) return; act(b, () => rpc('admin_set_role', {p_email: m.email, p_role: r || null}), 'บันทึกสิทธิ์แล้ว', () => { refresh(); openMember(id); }); };
+  $('#ban').onclick = async e => { const b = e.currentTarget; if (!m.banned && !await ask('ระงับบัญชีนี้?', m.email + ' จะหลุดจากระบบทุกเครื่องทันที', 'ระงับ', 1)) return; act(b, () => rpc('admin_ban_user', {p_user: id, p_ban: !m.banned}), m.banned ? 'เปิดบัญชีคืนแล้ว' : 'ระงับบัญชีแล้ว', () => { refresh(); openMember(id); }); };
+  $('#del').onclick = e => act(e.currentTarget, () => rpc('admin_delete_user', {p_user: id, p_confirm_email: $('#delConf').value}), 'ลบบัญชีแล้ว', () => { closeDrawer(); refresh(); });
 }
 
 async function openDevice(id) {
-  if (!S.esp) S.esp = await rpc('admin_esp32');
-  let d = S.esp.find(x => x.id === id); if (!d) { S.esp = await rpc('admin_esp32'); d = S.esp.find(x => x.id === id); }
+  let d; try { if (!S.esp) S.esp = await rpc('admin_esp32'); d = S.esp.find(x => x.id === id); if (!d) { S.esp = await rpc('admin_esp32'); d = S.esp.find(x => x.id === id); } } catch (e) { return toast(thErr(e), 1); }
   if (!d) return toast('ไม่พบอุปกรณ์', 1);
   const sup = isSuper(), k = d.kind, canRelease = k === 'board' || k === 'inverter' || k === 'screen';
-  const rows = [['ประเภท', KIND[k].n], ['สถานะ', `<span class="dot ${d.online ? 'on' : ''}"></span>${d.online ? 'ออนไลน์' : 'ออฟไลน์'} · ส่งข้อมูลล่าสุด ${dt(d.last)}`], ['เจ้าของ', esc(d.email || 'ยังไม่จับคู่')],
-    ['เฟิร์มแวร์', esc(d.fw || '—')], d.board ? ['บอร์ด', esc(d.board)] : null, d.pair ? ['รหัสจับคู่', `<span class="num">${esc(d.pair)}</span>`] : null,
-    d.ip ? ['เครือข่าย', esc((d.ssid || '') + ' · ' + d.ip + (d.rssi != null ? ' · ' + d.rssi + ' dBm' : ''))] : null, d.soc != null ? ['SOC', d.soc + '%'] : null,
-    d.rows_24h != null ? ['ข้อมูล 24 ชม.', d.rows_24h + ' แถว'] : null, d.label ? ['ชื่อจากบอร์ด', esc(d.label)] : null, ['เพิ่มเข้าระบบ', dt(d.created)], ['รหัสอุปกรณ์', `<span class="num" style="font-size:12px">${esc(d.id)}</span>`]].filter(Boolean);
-  openDrawer(`<div style="display:flex;gap:12px;align-items:center">${icon(k)}<h2 id="dTitle">${esc(d.name || '(ไม่มีชื่อ)')}</h2></div>
-    <dl class="kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
-    <div class="sec"><h3>ชื่อที่แสดง</h3><div class="act"><label class="field">ชื่อ<input id="nm" value="${esc(d.name || '')}" maxlength="60"></label><button class="btn y" type="button" id="nmSet">บันทึกชื่อ</button></div></div>
-    <div class="sec"><h3>ย้ายไปบัญชีอื่น</h3><div class="act"><label class="field">อีเมลเจ้าของใหม่<input id="ow" type="email" list="mails" autocomplete="off"></label><datalist id="mails">${(S.members || []).map(m => `<option value="${esc(m.email)}">`).join('')}</datalist><button class="btn y" type="button" id="owSet">ย้าย</button>${canRelease && d.owner ? '<button class="btn" type="button" id="rel">ปลดออกจากบัญชี</button>' : ''}</div><p class="note">${k === 'board' ? 'ย้าย/ปลดแล้วลิงก์แชร์ของบอร์ดนี้จะถูกลบ' : k === 'votol' ? 'โมดูลยังส่งข้อมูลต่อตามปกติ แค่ไปแสดงในบัญชีใหม่' : 'จอจะแสดงแบตของบัญชีใหม่'}</p></div>
-    ${k === 'board' ? `<div class="sec"><h3>สั่งงานบอร์ด</h3><div class="act"><button class="btn" type="button" data-cmd="ping">ทดสอบการเชื่อมต่อ</button><button class="btn" type="button" data-cmd="bms_read">อ่านค่า BMS ใหม่</button><button class="btn red" type="button" data-cmd="restart">รีสตาร์ตบอร์ด</button></div><p class="note">บอร์ดรับคำสั่งในรอบส่งข้อมูลถัดไป (ไม่กี่วินาที)</p></div>` : ''}
-    ${k === 'board' || k === 'inverter' ? '<div class="sec"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://batterycloud.battlab.net/#admin/dev" target="_blank" rel="noopener">เปิดรายละเอียดเต็มใน Battery Cloud ↗</a></div>' : ''}
-    ${sup && k !== 'screen' ? `<div class="sec"><h3 style="color:var(--bad)">ลบอุปกรณ์</h3><p class="note">${k === 'votol' ? 'ลบโมดูลและข้อมูลวิ่งทั้งหมด บอร์ดจะส่งข้อมูลไม่ได้จนกว่าจะลงทะเบียนใหม่' : 'ลบอุปกรณ์และประวัติทั้งหมด บอร์ดที่ยังออนไลน์จะลงทะเบียนตัวเองใหม่เป็นอุปกรณ์ที่ยังไม่จับคู่'} · ย้อนกลับไม่ได้</p><div class="act"><label class="field">พิมพ์ชื่ออุปกรณ์เพื่อยืนยัน<input id="delConf" autocomplete="off"></label><button class="btn red" type="button" id="del">ลบถาวร</button></div></div>` : ''}`);
-  const back = () => refresh().then(() => openDevice(id));
-  $('#nmSet').onclick = e => act(e.target, () => k === 'votol' ? rpc('admin_votol_rename', {p_id: id, p_name: $('#nm').value}) : k === 'screen' ? rpc('admin_set_viewer', {p_id: id, p_name: $('#nm').value, p_eco: d.eco ?? -1, p_release: false}) : rpc('admin_update_device', {p_id: id, p_name: $('#nm').value, p_settings: null}), 'บันทึกชื่อแล้ว', back);
-  $('#owSet').onclick = e => { const em = $('#ow').value.trim(); if (!em) return toast('กรอกอีเมลเจ้าของใหม่', 1);
-    act(e.target, () => k === 'votol' ? rpc('admin_votol_set_owner', {p_id: id, p_email: em}) : k === 'screen' ? rpc('admin_viewer_set_owner', {p_id: id, p_email: em}) : rpc('admin_set_owner', {p_id: id, p_email: em}), 'ย้ายเจ้าของแล้ว', back); };
-  if ($('#rel')) $('#rel').onclick = e => act(e.target, () => k === 'screen' ? rpc('admin_viewer_set_owner', {p_id: id, p_email: null}) : rpc('admin_set_owner', {p_id: id, p_email: null}), 'ปลดออกจากบัญชีแล้ว', back);
-  document.querySelectorAll('#panel [data-cmd]').forEach(b => b.onclick = () => act(b, () => rpc('admin_send_command', {p_device: id, p_cmd: b.dataset.cmd, p_args: {}}), 'ส่งคำสั่งแล้ว'));
-  if ($('#del')) $('#del').onclick = e => act(e.target, () => k === 'votol' ? rpc('admin_votol_delete', {p_id: id, p_confirm_name: $('#delConf').value}) : rpc('admin_device_delete', {p_id: id, p_confirm_name: $('#delConf').value}), 'ลบแล้ว', () => { closeDrawer(); refresh(); });
+  openDrawer(`<div class="ph"><span class="av sq" style="width:46px;height:46px">${svg(KIND[k].p)}</span><div><h2 id="dTitle">${esc(d.name || '(ไม่มีชื่อ)')}</h2><p>${KIND[k].n} ${live(d)}</p></div></div>
+    ${kv([['เจ้าของ', esc(d.email || 'ยังไม่จับคู่')], ['ส่งข้อมูลล่าสุด', dt(d.last)], ['เฟิร์มแวร์', `<span class="num">${esc(d.fw || '—')}</span>${isOld(d) ? ` <span class="st run">มีรุ่นใหม่ ${esc(newest(d))}</span>` : ''}`], d.board ? ['บอร์ด', esc(d.board)] : null, d.pair ? [k === 'inverter' ? 'หมายเลข' : 'รหัสจับคู่', `<span class="num">${esc(d.pair)}</span>`] : null,
+      d.ip ? ['เครือข่าย', esc([d.ssid, d.ip, d.rssi != null ? d.rssi + ' dBm' : ''].filter(Boolean).join(', '))] : null, d.soc != null ? ['แบต', Math.round(d.soc) + '%'] : null, d.rows_24h != null ? ['ข้อมูล 24 ชม.', nf(d.rows_24h) + ' แถว'] : null, d.label ? ['ชื่อจากบอร์ด', esc(d.label)] : null, ['เพิ่มเข้าระบบ', dt(d.created)], ['รหัสอุปกรณ์', `<span class="num" style="font-size:13px">${esc(d.id)}</span>`]])}
+    ${k === 'board' || k === 'inverter' ? '<a class="btn" style="margin-top:16px" href="https://batterycloud.battlab.net/#admin/dev" target="_blank" rel="noopener">เปิดรายละเอียดใน Battery Cloud</a>' : ''}
+    ${k === 'board' ? '<div class="sec"><h3>สั่งงานบอร์ด</h3><div class="act"><button class="btn" type="button" data-cmd="ping">ทดสอบการเชื่อมต่อ</button><button class="btn" type="button" data-cmd="bms_read">อ่านค่า BMS ใหม่</button><button class="btn" type="button" data-cmd="restart">รีสตาร์ต</button></div></div>' : ''}
+    <div class="sec"><h3>ชื่อที่แสดง</h3><div class="act"><label class="field">ชื่อ<input id="nm" value="${esc(d.name || '')}" maxlength="60"></label><button class="btn y" type="button" id="nmSet">บันทึก</button></div></div>
+    <div class="sec"><h3>ย้ายไปบัญชีอื่น</h3><div class="act"><label class="field">อีเมลเจ้าของใหม่<input id="ow" type="email" list="mails" autocomplete="off"></label><datalist id="mails">${(S.members || []).map(m => `<option value="${esc(m.email)}">`).join('')}</datalist><button class="btn y" type="button" id="owSet">ย้าย</button></div><p class="note">${k === 'board' ? 'ย้ายหรือปลดแล้ว ลิงก์แชร์ของบอร์ดนี้จะถูกลบ' : k === 'votol' ? 'โมดูลยังส่งข้อมูลต่อตามปกติ แค่ไปแสดงในบัญชีใหม่' : k === 'screen' ? 'จอจะแสดงแบตของบัญชีใหม่' : 'อินเวอร์เตอร์จะไปแสดงในบัญชีใหม่'}</p>${canRelease && d.owner ? '<button class="btn" style="margin-top:12px" type="button" id="rel">ปลดออกจากบัญชี</button>' : ''}</div>
+    ${sup && k !== 'screen' ? `<div class="sec dg"><h3>ลบอุปกรณ์</h3><p class="note" style="margin:0 0 12px">ลบแล้วกู้คืนไม่ได้ ${k === 'votol' ? 'ข้อมูลวิ่งทั้งหมดจะหาย และโมดูลส่งข้อมูลไม่ได้จนกว่าจะลงทะเบียนใหม่' : 'ประวัติทั้งหมดจะหาย บอร์ดที่ยังออนไลน์จะกลับมาเป็นอุปกรณ์ที่ยังไม่จับคู่'}</p><div class="act"><label class="field">พิมพ์ชื่ออุปกรณ์เพื่อยืนยัน<input id="delConf" autocomplete="off"></label><button class="btn red" type="button" id="del">ลบถาวร</button></div></div>` : ''}`);
+  const back = () => refresh().then(() => { if (!$('#drawer').hidden) openDevice(id); });
+  $('#nmSet').onclick = e => act(e.currentTarget, () => k === 'votol' ? rpc('admin_votol_rename', {p_id: id, p_name: $('#nm').value}) : k === 'screen' ? rpc('admin_set_viewer', {p_id: id, p_name: $('#nm').value, p_eco: d.eco ?? -1, p_release: false}) : rpc('admin_update_device', {p_id: id, p_name: $('#nm').value, p_settings: null}), 'บันทึกชื่อแล้ว', back);
+  $('#owSet').onclick = async e => { const b = e.currentTarget, em = $('#ow').value.trim(); if (!em) return toast('กรอกอีเมลเจ้าของใหม่', 1);
+    if (!await ask('ย้ายอุปกรณ์นี้?', `${d.name || ''} จะไปอยู่ในบัญชี ${em}`, 'ย้าย')) return;
+    act(b, () => k === 'votol' ? rpc('admin_votol_set_owner', {p_id: id, p_email: em}) : k === 'screen' ? rpc('admin_viewer_set_owner', {p_id: id, p_email: em}) : rpc('admin_set_owner', {p_id: id, p_email: em}), 'ย้ายเจ้าของแล้ว', back); };
+  if ($('#rel')) $('#rel').onclick = async e => { const b = e.currentTarget; if (!await ask('ปลดออกจากบัญชี?', `${d.email} จะไม่เห็นอุปกรณ์นี้อีก จนกว่าจะจับคู่ใหม่`, 'ปลดออก', 1)) return; act(b, () => k === 'screen' ? rpc('admin_viewer_set_owner', {p_id: id, p_email: null}) : rpc('admin_set_owner', {p_id: id, p_email: null}), 'ปลดออกจากบัญชีแล้ว', back); };
+  $$('#panel [data-cmd]').forEach(b => b.onclick = async () => { if (b.dataset.cmd === 'restart' && !await ask('รีสตาร์ตบอร์ดนี้?', 'บอร์ดจะหยุดส่งข้อมูลประมาณครึ่งนาที', 'รีสตาร์ต')) return; act(b, () => rpc('admin_send_command', {p_device: id, p_cmd: b.dataset.cmd, p_args: {}}), 'ส่งคำสั่งแล้ว'); });
+  if ($('#del')) $('#del').onclick = e => act(e.currentTarget, () => k === 'votol' ? rpc('admin_votol_delete', {p_id: id, p_confirm_name: $('#delConf').value}) : rpc('admin_device_delete', {p_id: id, p_confirm_name: $('#delConf').value}), 'ลบแล้ว', () => { closeDrawer(); refresh(); });
 }
 boot().catch(failGate);
 </script>
