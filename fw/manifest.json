@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-24T05:40:17+07:00",
-  "notes": "Cloud Screen 2.12.0: หน้าตาใหม่แบบเดียวกับเว็บ มีฉากโซลาร์และแสงวิ่งตามไฟจริง โทนสว่าง/มืด สลับภาษาไทย/อังกฤษได้",
+  "updated": "2026-12-27T20:34:42+07:00",
+  "notes": "Cloud Screen 2.12.1: แบตลูกหลัก (JK DIP 0) แสดงเป็น Master แทน #15 และเรียงไว้อันแรก",
   "boards": {
     "s3": {
       "version": "2.10.1",
@@ -29,16 +29,16 @@
       "title": "CYD 3.5\" (BMS screen)"
     },
     "cloudscreen": {
-      "version": "2.12.0",
-      "url": "fw/2.12.0/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
-      "size": 1725680,
-      "sha256": "78d2afe10d462a40ed848a06613cda19ad075a097546f91671567099b9e8c8a5",
+      "version": "2.12.1",
+      "url": "fw/2.12.1/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
+      "size": 1729760,
+      "sha256": "30c7e01d0f92f946edf5ed5ddbb94c3d75acc512a4e563d11a45f390787f4a65",
       "install": {
-        "url": "fw/2.12.0/BATTLAB_CLOUDSCREEN_INSTALL.bin",
-        "size": 1791216,
-        "sha256": "3266e39f0f8cd3ecb591c73d81aa3c31b26da61ad9beea984fafe59fa9b6ef45"
+        "url": "fw/2.12.1/BATTLAB_CLOUDSCREEN_INSTALL.bin",
+        "size": 1795296,
+        "sha256": "c45f5cb6a4b3e5e4a9809d69b77a23ea18432102039ed15e81e00da262b43108"
       },
-      "webtools": "fw/2.12.0/webtools-cloudscreen.json",
+      "webtools": "fw/2.12.1/webtools-cloudscreen.json",
       "title": "Cloud Screen (CYD 3.5\")"
     },
     "es3c40": {
@@ -55,24 +55,55 @@
       "title": "ES3C40 4.0\" (BMS screen, S3)"
     },
     "cloudscreen_es3c40": {
-      "version": "2.12.0",
-      "url": "fw/2.12.0/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
-      "size": 1671248,
-      "sha256": "67178c6f52b25d9c0ca936a4576ce140c357be064be882fb5fb3b488b3f16adb",
+      "version": "2.12.1",
+      "url": "fw/2.12.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
+      "size": 1675312,
+      "sha256": "4db7d42755298917a54534c293eb9ce98e078c5271ad4c8cd4fb306d5af076c7",
       "install": {
-        "url": "fw/2.12.0/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin",
-        "size": 1736784,
-        "sha256": "6d0bfd235dcbba6ba57bd63f28d5e134c257bb406ea077ca4ae3f4bf58697e77"
+        "url": "fw/2.12.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin",
+        "size": 1740848,
+        "sha256": "4e4487df216218ceba847904057cb5595bb473037cb95f9d30e3dda046e2805d"
       },
-      "webtools": "fw/2.12.0/webtools-cloudscreen_es3c40.json",
+      "webtools": "fw/2.12.1/webtools-cloudscreen_es3c40.json",
       "title": "Cloud Screen (ES3C40 4.0\")"
     }
   },
   "zip": {
-    "url": "fw/2.12.0/BATTLAB_v2.12.0_FLASH_NO_PYTHON.zip",
-    "size": 19013353
+    "url": "fw/2.12.1/BATTLAB_v2.12.1_FLASH_NO_PYTHON.zip",
+    "size": 19093278
   },
   "history": [
+    {
+      "version": "2.12.1",
+      "date": "2026-12-27",
+      "notes": "Cloud Screen 2.12.1: แบตลูกหลัก (JK DIP 0) แสดงเป็น Master แทน #15 และเรียงไว้อันแรก",
+      "zip": {
+        "url": "fw/2.12.1/BATTLAB_v2.12.1_FLASH_NO_PYTHON.zip",
+        "size": 19093278
+      },
+      "boards": {
+        "s3": {
+          "app": "fw/2.10.1/BATTLAB_S3_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_S3_BLEFIX_INSTALL.bin"
+        },
+        "cyd35": {
+          "app": "fw/2.10.1/BATTLAB_CYD35_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_CYD35_INSTALL.bin"
+        },
+        "cloudscreen": {
+          "app": "fw/2.12.1/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
+          "install": "fw/2.12.1/BATTLAB_CLOUDSCREEN_INSTALL.bin"
+        },
+        "es3c40": {
+          "app": "fw/2.10.1/BATTLAB_ES3C40_APP_UPDATE.bin",
+          "install": "fw/2.10.1/BATTLAB_ES3C40_INSTALL.bin"
+        },
+        "cloudscreen_es3c40": {
+          "app": "fw/2.12.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
+          "install": "fw/2.12.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin"
+        }
+      }
+    },
     {
       "version": "2.12.0",
       "date": "2026-12-24",
@@ -185,29 +216,6 @@
         "cloudscreen_es3c40": {
           "app": "fw/2.10.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
           "install": "fw/2.10.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin"
-        }
-      }
-    },
-    {
-      "version": "2.10.0",
-      "date": "2026-11-11",
-      "notes": "อ่านอินเวอร์เตอร์ยี่ห้ออื่นผ่านดองเกิลในบ้าน (Deye, Sofar, Solis, PowMr/SmartESS) + ย้ายเว็บไป batterycloud.battlab.net — บอร์ด S3 และจอ CYD",
-      "zip": {
-        "url": "fw/2.10.0/BATTLAB_v2.10.0_READY_TO_FLASH.zip",
-        "size": 15912675
-      },
-      "boards": {
-        "s3": {
-          "app": "fw/2.10.0/BATTLAB_S3_APP_UPDATE.bin",
-          "install": "fw/2.10.0/BATTLAB_S3_BLEFIX_INSTALL.bin"
-        },
-        "cyd35": {
-          "app": "fw/2.10.0/BATTLAB_CYD35_APP_UPDATE.bin",
-          "install": "fw/2.10.0/BATTLAB_CYD35_INSTALL.bin"
-        },
-        "cloudscreen": {
-          "app": "fw/2.9.3/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
-          "install": "fw/2.9.3/BATTLAB_CLOUDSCREEN_INSTALL.bin"
         }
       }
     }
