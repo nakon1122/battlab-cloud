@@ -926,7 +926,7 @@ function derive(l,s){const d=(l&&l.data)||{},x={live:false};if(!l)return x;
  x.age=(Date.now()-new Date(l.ts))/1000;x.online=x.age<180||Date.now()-fetchOkAt>45000||Date.now()-resumedAt<10000;x.live=x.online&&num(d.v);
  const c=(d.cells||[]).filter(v=>v>0);if(c.length){x.cells=c;x.cmin=Math.min(...c);x.cmax=Math.max(...c);x.cavg=c.reduce((a,b)=>a+b,0)/c.length;x.delta=Math.round((x.cmax-x.cmin)*1000);x.imin=c.indexOf(x.cmin)+1;x.imax=c.indexOf(x.cmax)+1}
  else if(num(d.cmin)&&num(d.cmax)&&d.cmax>0){x.cmin=d.cmin;x.cmax=d.cmax;x.delta=Math.round((d.cmax-d.cmin)*1000);x.imin=x.imax='?';
-  if(Array.isArray(d.packs))for(const p of d.packs){const c=(p.cells||[]).map(Number);c.forEach((v,i)=>{if(Math.abs(v-d.cmin)<6e-4)x.imin='#'+p.a+'/'+(i+1);if(Math.abs(v-d.cmax)<6e-4)x.imax='#'+p.a+'/'+(i+1)})}}
+  if(Array.isArray(d.packs))for(const p of d.packs){const c=(p.cells||[]).map(Number);c.forEach((v,i)=>{if(Math.abs(v-d.cmin)<6e-4)x.imin=packTag(p.a,d)+'/'+(i+1);if(Math.abs(v-d.cmax)<6e-4)x.imax=packTag(p.a,d)+'/'+(i+1)})}}
  x.chem=chem(s,x);
  x.full=s.capAh>0?s.capAh:num(d.full)&&d.full>0?+d.full:(num(d.cap)&&num(d.soc)&&d.soc>3?d.cap/(d.soc/100):null);x.fullSrc=s.capAh>0?'set':num(d.full)&&d.full>0?'bms':'est';
  const I=d.i;x.mode=!num(I)?'idle':I>0.3?'chg':I<-0.3?'dsg':'idle';
@@ -959,12 +959,16 @@ function flowSvg(mode,d,s){const pt=(s&&s.profile&&s.profile.type)||'solar',ev=p
 function liqHtml(key,soc,mode){if(mode===true)mode='chg';else if(mode===false||!mode)mode='idle';const c=socColor(soc),o=twOld('liq:'+key,soc),w=Math.max(4,Math.min(100,soc));
  return '<span class="bic '+mode+'" style="--bc:'+c+'" title="'+(mode==='chg'?'กำลังชาร์จ':mode==='dsg'?'กำลังจ่ายไฟ':'พัก')+'"><span class="bin"><i data-w="'+w+'%" style="width:'+Math.max(4,Math.min(100,o??0))+'%"></i>'+(mode==='chg'?'<em>⚡</em>':mode==='dsg'?'<em>←</em>':'')+'</span></span>'}
 let enterKey='';function enterAnim(id){const k=id+(cur&&cur.id);const e=$(id);if(!e)return;if(enterKey!==k){enterKey=k;e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter');setTimeout(()=>e.classList.remove('enter'),900)}}
-function packsOf(d){return Array.isArray(d&&d.packs)&&d.packs.length?d.packs.slice().sort((a,b)=>a.a-b.a):null}
+// the parallel master (DIP 0) sends its own data right after it has asked address 15, so listening boards file it under 15
+function isMaster(a,d){return !!d&&d.busm===1&&(a===0||(a===15&&!(d.packs||[]).some(q=>q.a===0&&(q.age||0)<=90)))}
+function packTag(a,d){return isMaster(a,d)?'Master':'#'+a}
+function packsOf(d){return Array.isArray(d&&d.packs)&&d.packs.length?d.packs.slice().sort((a,b)=>isMaster(b.a,d)-isMaster(a.a,d)||a.a-b.a):null}
 function packL(l,p){return {ts:new Date(new Date(l.ts).getTime()-(p.age||0)*1000).toISOString(),data:{...p,p:num(p.v)&&num(p.i)?p.v*p.i:null}}}
-function packName(p,d){return 'ลูก #'+p.a+(p.a===0&&d.busm===1?' (หลัก)':'')}
+function packName(p,d){return isMaster(p.a,d)?'ลูก Master':'ลูก #'+p.a}
+const packNm=a=>packName({a},cur&&latest[cur.id]&&latest[cur.id].data);
 const OKMARK='<svg width="16" height="16" viewBox="0 0 22 22" style="vertical-align:-3px;margin-right:4px"><circle cx="11" cy="11" r="10" fill="none" stroke="var(--good)" stroke-width="2"/><path d="M6 11.5l3.2 3.2L16 8" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:30;stroke-dashoffset:30;animation:tick .5s .1s forwards"/></svg>';
 function pwHtml(c,d){const L=c&&Array.isArray(c.pw)?c.pw:[];if(!L.length)return '';const ST={bt:['กำลังเชื่อมบลูทูธ…','var(--warn)'],sent:['เขียนแล้ว กำลังอ่านกลับ','var(--warn)'],ok:[OKMARK+'ยืนยันแล้ว','var(--good)'],nochg:['⚠️ BMS ไม่รับค่า','var(--bad)'],nobt:['⏱ เชื่อมบลูทูธไม่ได้','var(--bad)']};
- return '<div class="card"><h3>การตั้งค่าที่ส่งไปแต่ละลูก</h3>'+L.map(w=>{const t=ST[w.st]||[w.st,'var(--muted)'];return '<div class="devrow"><div class="l"><b>ลูก #'+w.a+' · '+esc(w.what)+'</b><span class="tiny muted">'+(w.st==='sent'||w.st==='bt'?'ผ่านบลูทูธ':ago(Date.now()-(w.age||0)*1000))+'</span></div><span class="small" style="color:'+t[1]+';font-weight:700">'+t[0]+'</span></div>'}).join('')+'</div>'}
+ return '<div class="card"><h3>การตั้งค่าที่ส่งไปแต่ละลูก</h3>'+L.map(w=>{const t=ST[w.st]||[w.st,'var(--muted)'];return '<div class="devrow"><div class="l"><b>'+packNm(w.a)+' · '+esc(w.what)+'</b><span class="tiny muted">'+(w.st==='sent'||w.st==='bt'?'ผ่านบลูทูธ':ago(Date.now()-(w.age||0)*1000))+'</span></div><span class="small" style="color:'+t[1]+';font-weight:700">'+t[0]+'</span></div>'}).join('')+'</div>'}
 function btmBusy(m){return !!m&&(m==='queued'||m==='scan'||m.startsWith('check'))}
 function btmText(m){if(!m)return '🔵 จับคู่อัตโนมัติ';if(m==='queued')return 'รอเริ่ม…';if(m==='scan')return 'กำลังค้นหา JK ใกล้ๆ…';if(m.startsWith('check:'))return 'กำลังตรวจเครื่องที่ '+m.slice(6)+'…';if(m.startsWith('done:')){const p=m.slice(5).split(':');if(p.length>=4){const [s,j,n,t]=p;return '🔵 จับคู่ใหม่ · สแกนเจอ '+s+' · JK '+j+' · จับคู่ '+(n||0)+'/'+(t||0)+' ลูก'}const [a,b,c]=p;return '🔵 จับคู่ใหม่ (รอบล่าสุด '+a+'/'+b+' ลูก · เจอ '+(c||0)+' เครื่อง)'}return '🔵 จับคู่อัตโนมัติ'}
 function btCardHtml(c,d,PK){if(!PK||!c)return '';const BT=c.bt||{};const n=PK.filter(p=>BT[p.a]).length;
@@ -982,7 +986,7 @@ function bankHtml(d,l){const PK=packsOf(d);if(!PK)return '';const s=dset(cur);le
   '<div class="mos"><span class="'+(p.chg?'on':'')+'">CHG</span><span class="'+(p.dsg?'on':'')+'">DSG</span></div></div>'}).join('');
  const socs=PK.filter(p=>num(p.soc)).map(p=>p.soc);
  return '<div class="card"><div class="row"><h3 style="margin:0">แบตแต่ละลูก · '+PK.length+' ลูก</h3><span class="nf tiny muted">'+(d.busm===1?'ฟังจากลูกหลัก DIP 0':'บอร์ดถามผ่าน RS485')+'</span></div>'+
-  '<div class="info" style="margin-top:10px"><div><span>SOC ต่ำสุด–สูงสุด</span><b>'+(socs.length?Math.round(Math.min(...socs))+'–'+Math.round(Math.max(...socs))+' %':'--')+'</b></div><div><span>เซลล์ต่ำสุด</span><b>'+(lo?lo.v.toFixed(3)+' V (#'+lo.a+' เซลล์ '+lo.k+')':'--')+'</b></div><div><span>เซลล์สูงสุด</span><b>'+(hi?hi.v.toFixed(3)+' V (#'+hi.a+' เซลล์ '+hi.k+')':'--')+'</b></div><div><span>ความจุคงเหลือรวม</span><b>'+(num(d.cap)?fmt(d.cap,0)+' Ah':'--')+'</b></div></div>'+
+  '<div class="info" style="margin-top:10px"><div><span>SOC ต่ำสุด–สูงสุด</span><b>'+(socs.length?Math.round(Math.min(...socs))+'–'+Math.round(Math.max(...socs))+' %':'--')+'</b></div><div><span>เซลล์ต่ำสุด</span><b>'+(lo?lo.v.toFixed(3)+' V ('+packTag(lo.a,d)+' เซลล์ '+lo.k+')':'--')+'</b></div><div><span>เซลล์สูงสุด</span><b>'+(hi?hi.v.toFixed(3)+' V ('+packTag(hi.a,d)+' เซลล์ '+hi.k+')':'--')+'</b></div><div><span>ความจุคงเหลือรวม</span><b>'+(num(d.cap)?fmt(d.cap,0)+' Ah':'--')+'</b></div></div>'+
   '<div class="pkg">'+cards+'</div><div class="tiny muted" style="margin-top:8px">แตะการ์ดเพื่อดูเซลล์ทุกก้อนของลูกนั้น</div></div>'}
 function evalAlerts(dev,l){const a=dset(dev).alerts,out=[];if(!a.on||!l)return out;const d=l.data||{},x=derive(l,dset(dev));
  if(a.offlineMin>0&&x.age>a.offlineMin*60)out.push({k:'off',t:'ออฟไลน์เกิน '+a.offlineMin+' นาที',lv:'bad'});
@@ -1542,7 +1546,7 @@ function invBat(d){const B=tiBank(d.v),kv=(k,v)=>'<div><span>'+k+'</span><b>'+v+
  const {o,PK,iso,md,I,cap,full,ucap,eta}=B,b=o.x,V=md,all=packsOf(b)||[],kwh=a=>num(a)?fmt(a*V/1000,1)+' kWh':'--';
  const S=num(b.soc)?b.soc:cap&&full?cap/full*100:0;
  let lo=null,hi=null,dl=null,tm=null,ms=null;const each=PK.length?PK:[{...b,a:null}];
- each.forEach(p=>{const c=(p.cells||[]).filter(z=>z>0),t=Math.max(num(p.t1)?p.t1:-99,num(p.t2)?p.t2:-99),w=p.a==null?'':' (#'+p.a;
+ each.forEach(p=>{const c=(p.cells||[]).filter(z=>z>0),t=Math.max(num(p.t1)?p.t1:-99,num(p.t2)?p.t2:-99),w=p.a==null?'':' ('+packTag(p.a,b);
   if(c.length){const mn=Math.min(...c),mx=Math.max(...c),q=Math.round((mx-mn)*1000);if(!lo||mn<lo.v)lo={v:mn,w:(w||' (')+(w?' ':'')+'เซลล์ '+(c.indexOf(mn)+1)+')'};if(!hi||mx>hi.v)hi={v:mx,w:(w||' (')+(w?' ':'')+'เซลล์ '+(c.indexOf(mx)+1)+')'};if(!dl||q>dl.v)dl={v:q,w:w?w+')':''}}
   if(t>-50&&(!tm||t>tm.v))tm={v:t,w:w?w+')':''};if(num(p.mos)&&(!ms||p.mos>ms.v))ms={v:p.mos,w:w?w+')':''}});
  const cy=each.filter(p=>num(p.cyc)).map(p=>p.cyc),off=each.filter(p=>p.chg===false||p.dsg===false),st=q=>q.i>.3?'กำลังชาร์จ':q.i<-.3?'กำลังจ่ายไฟ':'พัก',id=esc(o.d.id),gone=all.length-PK.length;
@@ -1552,8 +1556,8 @@ function invBat(d){const B=tiBank(d.v),kv=(k,v)=>'<div><span>'+k+'</span><b>'+v+
  return '<div class="card ib"><div class="row"><h3 style="margin:0">แบตเตอรี่'+(PK.length?' · '+PK.length+' ลูก':'')+'</h3><button class="ghost nf" style="padding:6px 12px;font-size:13px" onclick="go(\'d/'+id+'/ov\')">ดูทั้งหมด ›</button></div>'+
   '<div class="ibTop"><div><div class="muted small">พลังงานคงเหลือ</div><div class="ibBig">'+(cap!=null?fmt(cap*V/1000,1):'--')+' <small>/ '+kwh(full)+'</small></div><div class="ibBar"><i style="width:'+Math.max(2,Math.min(100,S))+'%;background:'+socColor(S)+'"></i></div></div>'+
   '<div><div class="ibKv"><span>ความจุคงเหลือ</span><b>'+N(cap,'Ah',0)+'</b></div><div class="ibKv"><span>ความจุเต็ม</span><b>'+N(full,'Ah',0)+'</b></div><div class="ibKv"><span>'+(I>.3?'เต็มในอีกประมาณ':I<-.3?'ใช้ได้อีกประมาณ':'สถานะ')+'</span><b>'+(Math.abs(I)>.3?hm(eta):'พัก')+'</b></div></div></div>'+
-  (iso.length?'<div class="ibWarn">⚠️ <b>'+iso.map(p=>'ลูก #'+p.a).join(', ')+'</b> แรงดันต่างจากชุด '+fmt(Math.max(...iso.map(p=>Math.abs(p.v-md))),1)+' V และแทบไม่มีกระแสไหล อาจยังไม่เชื่อมกับสายเมน ตรวจเบรกเกอร์และจุดต่อสาย · ตอนนี้ใช้ได้จริง '+fmt(ucap,0)+' Ah ('+kwh(ucap)+')</div>':'')+
-  (off.length?'<div class="ibWarn">⚠️ สวิตช์ใน BMS ปิดอยู่: '+off.map(p=>(p.a==null?'':'ลูก #'+p.a+' ')+[p.chg===false?'ชาร์จ':'',p.dsg===false?'จ่ายไฟ':''].filter(Boolean).join(' และ ')).join(' · ')+'</div>':'')+
+  (iso.length?'<div class="ibWarn">⚠️ <b>'+iso.map(p=>packName(p,b)).join(', ')+'</b> แรงดันต่างจากชุด '+fmt(Math.max(...iso.map(p=>Math.abs(p.v-md))),1)+' V และแทบไม่มีกระแสไหล อาจยังไม่เชื่อมกับสายเมน ตรวจเบรกเกอร์และจุดต่อสาย · ตอนนี้ใช้ได้จริง '+fmt(ucap,0)+' Ah ('+kwh(ucap)+')</div>':'')+
+  (off.length?'<div class="ibWarn">⚠️ สวิตช์ใน BMS ปิดอยู่: '+off.map(p=>(p.a==null?'':packName(p,b)+' ')+[p.chg===false?'ชาร์จ':'',p.dsg===false?'จ่ายไฟ':''].filter(Boolean).join(' และ ')).join(' · ')+'</div>':'')+
   (PK.length?'<div style="margin-top:8px"><div class="ibR h"><span>แบตแต่ละลูก</span><span>SOC</span><span class="n">ความจุ</span><span class="n">แรงดัน</span><span class="n">กระแส</span><span class="n">อุณหภูมิ</span></div>'+PK.map(row).join('')+'</div>':'')+
   '<div class="info" style="margin-top:14px">'+kv('SOC จาก BMS',fmt(S,0)+' %')+kv('SOC ที่อินเวอร์เตอร์อ่าน',N(d.soc,'%',0))+kv('แรงดัน',N(V,'V',2))+kv('กระแสรวม',N(b.i,'A',1))+kv('กำลังรวม',pw(num(b.p)?b.p:num(b.i)?b.i*V:null))+day+
   (lo?kv('เซลล์ต่ำสุด',lo.v.toFixed(3)+' V'+lo.w):'')+(hi?kv('เซลล์สูงสุด',hi.v.toFixed(3)+' V'+hi.w):'')+(dl?kv('เซลล์ต่างกันมากสุด',dl.v+' mV'+dl.w):'')+(tm?kv('แบตร้อนสุด',fmtT(tm.v)+tU()+tm.w):'')+(ms?kv('MOS ร้อนสุด',fmtT(ms.v)+tU()+ms.w):'')+
@@ -2047,7 +2051,7 @@ async function setAllPacks(idx,value){
  // STEP 1 — read current values out and let the user review before any write
  const writeList=targets.filter(a=>!same(a));
  const go=await new Promise(res=>{
-  const rows=targets.map(a=>{const cv=curv(a),s=same(a);return '<div class="devrow"><div class="l"><b>ลูก #'+a+'</b></div><span class="small"><span class="muted">'+(num(cv)?cv.toFixed(p[6]):'— ยังไม่ได้อ่าน')+'</span> → <b style="color:'+(s?'var(--muted)':'var(--accent)')+'">'+vs+'</b>'+(s?' <span class="tiny muted">(เท่าเดิม)</span>':'')+'</span></div>'}).join('');
+  const rows=targets.map(a=>{const cv=curv(a),s=same(a);return '<div class="devrow"><div class="l"><b>'+packNm(a)+'</b></div><span class="small"><span class="muted">'+(num(cv)?cv.toFixed(p[6]):'— ยังไม่ได้อ่าน')+'</span> → <b style="color:'+(s?'var(--muted)':'var(--accent)')+'">'+vs+'</b>'+(s?' <span class="tiny muted">(เท่าเดิม)</span>':'')+'</span></div>'}).join('');
   $('mAllBody').innerHTML='<div class="row"><div class="big">อ่านค่าปัจจุบันก่อนเขียน</div><button class="ghost icon nf" id="rX">✕</button></div>'+
    '<div class="small muted" style="margin:2px 0 8px">'+esc(p[1])+' · จะเขียนเป็น <b style="color:var(--text)">'+vs+' '+p[2]+'</b> · ลูกที่ค่าต่าง <b style="color:var(--text)">'+writeList.length+'/'+targets.length+'</b>'+(skipped.length?' · ข้าม (ไม่จับคู่บลูทูธ) #'+skipped.join(', #'):'')+'</div>'+
    '<div style="max-height:40vh;overflow:auto">'+rows+'</div>'+
@@ -2064,7 +2068,7 @@ async function setAllPacks(idx,value){
  const LAB={wait:['รอ','var(--muted)'],now:['◉ กำลังเขียน…','var(--warn)'],ok:[OKMARK+'สำเร็จ','var(--good)'],nochg:['⚠️ BMS ไม่รับค่า','var(--bad)'],nobt:['✗ เชื่อมบลูทูธไม่ได้','var(--bad)'],timeout:['✗ ไม่ตอบ (timeout)','var(--bad)'],skip:['— ยังไม่จับคู่บลูทูธ','var(--muted)'],same:['เท่าเดิม (ข้าม)','var(--muted)']};
  function paint(){
   const busy=done<total;
-  const rows=order.map(a=>{const L=LAB[stt[a]]||[stt[a],'var(--muted)'];const el=(stt[a]==='now'&&activeStart)?' <span class="tiny muted">'+Math.round((Date.now()-activeStart)/1000)+' วิ</span>':'';return '<div class="devrow"><div class="l"><b>ลูก #'+a+'</b></div><span class="small" style="color:'+L[1]+';font-weight:700">'+L[0]+el+'</span></div>'}).join('');
+  const rows=order.map(a=>{const L=LAB[stt[a]]||[stt[a],'var(--muted)'];const el=(stt[a]==='now'&&activeStart)?' <span class="tiny muted">'+Math.round((Date.now()-activeStart)/1000)+' วิ</span>':'';return '<div class="devrow"><div class="l"><b>'+packNm(a)+'</b></div><span class="small" style="color:'+L[1]+';font-weight:700">'+L[0]+el+'</span></div>'}).join('');
   const remain=Math.max(0,Math.ceil((total-done)*PER-(activeStart?(Date.now()-activeStart)/1000:0)));
   const bar='<div style="height:9px;border-radius:5px;background:rgba(140,170,190,.2);margin:10px 0;overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(done/total*100)+'%;background:linear-gradient(135deg,var(--accent),#4f8ff0);transition:width .4s"></i></div>';
   $('mAllBody').innerHTML='<div class="row"><div class="big">⚡ ตั้ง '+esc(p[1])+' = '+vs+' '+p[2]+'</div>'+(busy?'':'<button class="ghost icon nf" id="mAllX">✕</button>')+'</div>'+
@@ -2090,7 +2094,7 @@ async function setAllPacks(idx,value){
    const e=find(a),elapsed=(Date.now()-sentAt)/1000;if(e&&e.age<=elapsed+6)res=e.st;  // only our fresh write (age reset on completion), not a stale log entry
   }
   stt[a]=res||'timeout';activeStart=0;done++;if(res==='ok')okN++;else failN++;
-  toast('ลูก #'+a+': '+(res==='ok'?'✓ สำเร็จ':res==='nochg'?'⚠️ BMS ไม่รับค่า':res==='nobt'?'✗ เชื่อมบลูทูธไม่ได้':'✗ ไม่ตอบ'));
+  toast(packNm(a)+': '+(res==='ok'?'✓ สำเร็จ':res==='nochg'?'⚠️ BMS ไม่รับค่า':res==='nobt'?'✗ เชื่อมบลูทูธไม่ได้':'✗ ไม่ตอบ'));
   paint();
  }
  clearInterval(tick);paint();refresh();
