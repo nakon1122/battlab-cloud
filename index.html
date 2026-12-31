@@ -637,6 +637,22 @@ button.soft,button.ghost{background:transparent;border:1px solid var(--line)}
 .dtabs{background:var(--bg)}
 .battlab-logo:focus-visible,button:focus-visible,a:focus-visible,[role=button]:focus-visible,.dcard:focus-visible{outline:2px solid var(--ti-y);outline-offset:3px}
 summary{font-weight:400!important}
+/* settings headings that open and close */
+.card.fold{padding:0;margin-bottom:10px}
+.fold>h3{margin:0}
+.fold>h3>button.fold-h,.psec>h4>button.fold-h{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:0;padding:12px 16px;background:none;border:0;border-radius:18px;color:var(--text);font:inherit;font-weight:400;text-align:left;box-shadow:none;cursor:pointer}
+.fold-h .ft{flex:0 1 auto;min-width:0}
+.fold-h .fs{flex:1 1 0;min-width:0;text-align:right;color:var(--muted);font-size:13px;font-weight:300;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fold-h .fs.warn{color:var(--warn)}.fold-h .fs.bad{color:var(--bad)}.fold-h .fs.good{color:var(--good)}
+.fold-h svg{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.fold-h[aria-expanded=true] svg{transform:rotate(180deg)}
+.fold-b{padding:2px 16px 16px}.fold-b.go{animation:foldIn .22s ease-out}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fold-b>.row:first-child{margin-bottom:10px}.psec{border-top:1px solid var(--line)}.psec>h4{margin:0}
+.psec>h4>button.fold-h{padding:10px 0;min-height:50px;font-size:15px;border-radius:0}
+.psec>.fold-b{padding:0 0 10px}.psec .prm:last-child{border-bottom:0}
+.fold-all{display:flex;justify-content:flex-end;margin:0 0 8px}.fold-all button{padding:8px 14px;font-size:13px;min-height:40px}
+@media(prefers-reduced-motion:reduce){.fold-b.go{animation:none}.fold-h svg{transition:none}}
 .flt-bar i{background:var(--ti-y)}
 /* studio scene */
 .tiS{position:relative;overflow:hidden;background:#1c1c1f;isolation:isolate}
@@ -1985,7 +2001,8 @@ function renderAlert(){const s=dset(cur),a=s.alerts,al=evalAlerts(cur,latest[cur
 const ICONS=['🔋','⚡','🚗','🛵','🏍️','🚲','🛻','🚤','🏠','☀️','🔌','🏕️','🚐','🔦'];
 const TILE_NAMES={v:'แรงดันรวม',i:'กระแส',p:'กำลังไฟ',cap:'ความจุคงเหลือ',full:'ความจุเต็ม',eta:'เวลาจนเต็ม/หมด',delta:'เซลล์ต่างกัน',cavg:'เซลล์เฉลี่ย',t1:'อุณหภูมิ 1',t2:'อุณหภูมิ 2',mos:'อุณหภูมิ MOS',cyc:'รอบการชาร์จ',energy:'พลังงานวันนี้',rssi:'สัญญาณ Bluetooth',up:'บอร์ดทำงานมา'};
 let editS=null;
-function renderSet(){if(!editS||editS._id!==cur.id){editS=JSON.parse(JSON.stringify(dset(cur)));editS._id=cur.id}const s=editS;
+function renderSet(){renderSet0();foldTab($('tab_set'),'set')}
+function renderSet0(){if(!editS||editS._id!==cur.id){editS=JSON.parse(JSON.stringify(dset(cur)));editS._id=cur.id}const s=editS;
  $('tab_set').innerHTML='<div class="card"><h3>ชื่อและไอคอน</h3><label>ชื่ออุปกรณ์<input id="sName" maxlength="40" value="'+esc(cur.name)+'"'+(cur.demo?' disabled':'')+'></label><div class="emojis" id="sIcons">'+ICONS.map(i=>'<span class="'+(i===s.icon?'on':'')+'">'+i+'</span>').join('')+'</div></div>'+
  '<div class="card"><h3>การใช้งานและกรุ๊ป</h3><div class="small muted">เลือกครั้งเดียว ระบบจะเลือกหน้าตา แอนิเมชัน และค่าแจ้งเตือนให้ตรงกับการใช้งาน (บอร์ดและจอจะเปลี่ยนตามด้วย)</div><div class="chips" id="sProf" style="margin:10px 0;flex-wrap:wrap;overflow:visible">'+PROFILES.map(p=>'<span class="chip'+(s.profile.type===p[0]?' on':'')+'" data-pf="'+p[0]+'">'+p[1]+'</span>').join('')+'</div>'+
   (s.profile.type==='ev'||s.profile.type==='car'?'<div class="th3"><label>อัตรากินไฟเฉลี่ย (Wh/กม.)<input id="sWhkm" type="number" min="0" max="2000" step="1" value="'+(s.profile.whkm||'')+'" placeholder="เช่น 32"></label><label>เตือนเมื่อระยะเหลือน้อยกว่า (กม.)<input id="sRange" type="number" min="0" max="200" value="'+(s.profile.rangeAlarm??10)+'"></label></div><div class="small muted" style="margin:-4px 0 8px">บอร์ดไม่มี GPS ระยะทางคำนวณจาก พลังงานคงเหลือ ÷ อัตรากินไฟ · มอเตอร์ไซค์ทั่วไป 25–45 Wh/กม.</div>':'')+
@@ -2122,7 +2139,7 @@ async function setAllPacks(idx,value){
  }
  clearInterval(tick);paint();refresh();
 }
-function renderCmdLog(){const e=$('cmdLog');if(!e)return;e.innerHTML=cmds.length?cmds.map(c=>'<div class="cl"><b>'+esc(CMD_TH[c.cmd]||c.cmd)+(c.args&&Object.keys(c.args).length&&c.cmd!=='home_wifi'&&c.cmd!=='ota'?' <span class="muted tiny">'+esc(JSON.stringify(c.args))+'</span>':'')+'</b><span class="muted tiny">'+new Date(c.created_at).toLocaleTimeString('th-TH')+'</span><span class="st '+c.status+'" title="'+esc(c.cmd==='jk_codes'?'':(c.result||''))+'">'+(c.status==='done'?OKMARK:'')+(ST_TH[c.status]||c.status)+'</span></div>'+(c.result&&c.status!=='done'&&c.cmd!=='jk_codes'?'<div class="tiny muted" style="padding:0 0 6px">'+esc(c.result)+'</div>':'')).join(''):'<div class="small muted">ยังไม่มีคำสั่ง</div>'}
+function renderCmdLog(){const e=$('cmdLog');if(!e)return;foldLive('คำสั่งล่าสุด');e.innerHTML=cmds.length?cmds.map(c=>'<div class="cl"><b>'+esc(CMD_TH[c.cmd]||c.cmd)+(c.args&&Object.keys(c.args).length&&c.cmd!=='home_wifi'&&c.cmd!=='ota'?' <span class="muted tiny">'+esc(JSON.stringify(c.args))+'</span>':'')+'</b><span class="muted tiny">'+new Date(c.created_at).toLocaleTimeString('th-TH')+'</span><span class="st '+c.status+'" title="'+esc(c.cmd==='jk_codes'?'':(c.result||''))+'">'+(c.status==='done'?OKMARK:'')+(ST_TH[c.status]||c.status)+'</span></div>'+(c.result&&c.status!=='done'&&c.cmd!=='jk_codes'?'<div class="tiny muted" style="padding:0 0 6px">'+esc(c.result)+'</div>':'')).join(''):'<div class="small muted">ยังไม่มีคำสั่ง</div>'}
 function tgl(id,label,sub,on,dis){return '<div class="tg"><div class="l">'+label+(sub?'<small>'+sub+'</small>':'')+'</div><button class="sw2'+(on?' on':'')+'" id="'+id+'" '+(dis?'disabled':'')+' aria-pressed="'+(!!on)+'"></button></div>'}
 function bleInfoHtml(c){if(!cur.ble||!c)return '';return '<div class="card"><div class="row wrap"><div><b>'+(ble&&ble.dev&&ble.dev.usb?'🔌 ':'🔵 ')+esc(c.name||'')+'</b>'+(c.hwid?'<span class="tiny muted"> · '+esc(c.hwid)+'</span>':'')+'<div class="small muted">รหัสจับคู่ <b style="color:var(--text);letter-spacing:1px">'+esc(c.pair||'')+'</b> · Cloud: '+esc(c.cloud||'')+'</div><div class="small muted">Wi-Fi บ้าน: '+(c.ssid?esc(c.ssid)+(c.conn?' ✓ '+esc(c.ip):' (กำลังเชื่อมต่อ)'):'ยังไม่ได้ตั้ง')+'</div></div>'+(c.paired?'<span class="nf pill on">อยู่ในบัญชีแล้ว</span>':'<button class="nf" id="bClaim">เพิ่มเข้าบัญชีของฉัน</button>')+'</div>'+(c.ssid?'<button class="danger" id="bForget" style="margin-top:10px;padding:8px 12px">ลืม Wi-Fi บ้าน</button>':'')+'</div>'}
 // ---------- full-screen pickers for BMS (Bluetooth) and Wi-Fi scan results
@@ -2174,7 +2191,59 @@ function renderPicker(){if(!pick||!cur)return;const ae=document.activeElement;if
 // the board flips to RS485_NO_FRAMES between uploads even while JK frames keep arriving; show LIVE while frames are fresh
 function bmsStateTxt(d){const r=d.rd;if(d.state==='RS485_NO_FRAMES'&&r&&r.ok>0&&r.ago>=0&&r.ago<15)return 'LIVE';return d.state||'--'}
 function ctlLive(d,c){const s=$('bmsSt');if(s){const v=bmsStateTxt(d);if(s.textContent!==v)s.textContent=v}const g=$('rsDiag');if(g&&c&&!(d.rd&&d.rd.paused)){const h=rsDiagHtml(d,c);if(g.innerHTML!==h)g.innerHTML=h}const r=$('rtNow');if(r&&num(d.rt)){const v=fmtDur(d.rt);if(r.textContent!==v)r.textContent=v}}
-function renderCtl(){const k0=ctlKey;renderCtl0();if(ctlKey!==k0){restoreTyped();const b=$('jkcBtn');if(b)b.onclick=()=>jkcAsk(+b.dataset.a);jkcPaint()}}
+// ---------- settings headings that open and close (remembered on this device)
+const FOLD_OPEN=['ctl:สวิตช์ MOS','ctl:พารามิเตอร์ BMS','set:ชื่อและไอคอน'],FOLD_KEEP=['เลือกลูกที่จะดู/ตั้งค่า'];
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const foldIs=k=>{const o=ls.get('bl_fold',{})||{};return k in o?!!o[k]:FOLD_OPEN.includes(k)};
+function foldPut(ks,v){const o=ls.get('bl_fold',{})||{};ks.forEach(k=>o[k]=v);ls.set('bl_fold',o)}
+function foldShow(b,v,go){b.setAttribute('aria-expanded',v);const y=$(b.getAttribute('aria-controls'));if(!y)return;y.hidden=!v;y.classList.toggle('go',!!(v&&go))}
+function foldSum(b,t){const e=b&&b.querySelector('.fs');if(!e)return;t=t||'';const a=Array.isArray(t)?t:[t,''];e.textContent=a[0];e.className='fs'+(a[1]?' '+a[1]:'')}
+let foldN=0;
+function foldMake(box,tag,title,k,nodes,sum){const id='fb'+(++foldN),h=document.createElement(tag),y=document.createElement('div');
+ h.innerHTML='<button type="button" class="ghost fold-h" aria-controls="'+id+'"><span class="ft"></span><span class="fs"></span>'+CHEV+'</button>';
+ const b=h.firstChild;b.dataset.fk=k;b.querySelector('.ft').textContent=title;y.className='fold-b';y.id=id;nodes.forEach(n=>y.appendChild(n));box.append(h,y);foldSum(b,sum);foldShow(b,foldIs(k));
+ b.onclick=()=>{const v=b.getAttribute('aria-expanded')!=='true';foldPut([k],v);foldShow(b,v,true);foldAllTxt(b.closest('#tab_ctl,#tab_set'))};return b}
+function foldAllTxt(root){const a=root&&root.querySelector('.fold-all button');if(!a)return;const any=[...root.querySelectorAll('.card>h3>.fold-h')].some(b=>b.getAttribute('aria-expanded')==='true');a.textContent=any?'ปิดทุกหัวข้อ':'เปิดทุกหัวข้อ';a.dataset.v=any?'':'1'}
+// one short line per heading, so the page can be read while everything is closed
+function foldInfo(tab,k){const d=((latest[cur.id]||{}).data)||{},c=d.cfg||{};
+ if(tab==='set'){const s=editS||dset(cur);if(k==='ชื่อและไอคอน')return (s.icon||'')+' '+cur.name;
+  if(k==='การใช้งานและกรุ๊ป')return ((PROFILES.find(p=>p[0]===s.profile.type)||[])[1]||'')+(s.group?' · '+s.group:'');
+  if(k==='แบตเตอรี่')return ({LFP:'LiFePO4',NMC:'Li-ion',LTO:'LTO'}[s.chem]||'อัตโนมัติ')+(s.capAh?' · '+s.capAh+' Ah':'');
+  if(k==='การ์ดในหน้าภาพรวม')return 'แสดง '+s.order.filter(x=>!s.hidden.includes(x)).length+' จาก '+s.order.length;return ''}
+ if(k==='สวิตช์ MOS'){const off=[['cChg','ชาร์จ'],['cDsg','จ่ายไฟ'],['cBal','บาลานซ์']].filter(q=>$(q[0])&&!$(q[0]).classList.contains('on'));return $('cChg').disabled&&!d.packs?'':off.length?[off.map(q=>q[1]).join(', ')+' ปิดอยู่','warn']:'เปิดทุกตัว'}
+ if(k==='บลูทูธของแต่ละลูก'){const PK=packsOf(d)||[],n=PK.filter(p=>(c.bt||{})[p.a]).length;return btmBusy(c.btm)?['กำลังค้นหา…','warn']:['จับคู่แล้ว '+n+'/'+PK.length,n<PK.length?'warn':'']}
+ if(k==='การตั้งค่าที่ส่งไปแต่ละลูก'){const w=(c.pw||[]).slice().sort((a,b)=>(a.age||0)-(b.age||0))[0];const S={bt:['กำลังส่ง…','warn'],sent:['กำลังตรวจ…','warn'],ok:['ยืนยันแล้ว','good'],nochg:['BMS ไม่รับค่า','bad'],nobt:['เชื่อมบลูทูธไม่ได้','bad']}[w&&w.st];return w&&S?[packNm(w.a)+' '+S[0],S[1]]:''}
+ if(k==='ช่องทางเชื่อม BMS')return d.rd&&d.rd.paused?['RS485 ถูกพักไว้','bad']:c.link==='rs485'?'สาย RS485'+(d.bank?' · '+d.bank+' ลูก':''):'บลูทูธ';
+ if(k==='การเชื่อมต่อ BMS')return bmsStateTxt(d)==='LIVE'?'เชื่อมต่ออยู่':['ยังไม่ได้รับข้อมูล','warn'];
+ if(k==='ไฟ RGB')return c.led&&c.led.on?LED_MODES[c.led.mode]||'เปิด':'ปิด';
+ if(k.startsWith('หน้าจอ'))return c.disp?'ความสว่าง '+c.disp.bl:'';
+ if(k==='Wi-Fi และวิทยุ')return c.ssid||'ยังไม่ได้ตั้ง';
+ if(k==='อินเวอร์เตอร์')return (c.lux&&c.lux.on)||(c.inv&&c.inv.on)?'เปิดอ่านดองเกิล':'ปิด';
+ if(k==='เฟิร์มแวร์'){const u=fwUpdate(d);return u?['มีรุ่นใหม่ '+u.version,'warn']:String(d.fw||'').split('-')[0]}
+ if(k==='ระบบ')return 'รีสตาร์ทบอร์ด';
+ if(k==='คำสั่งล่าสุด'){const m=cmds[0];return m?[(CMD_TH[m.cmd]||m.cmd)+' · '+(ST_TH[m.status]||m.status),m.status==='error'||m.status==='expired'?'bad':m.status==='done'?'':'warn']:'ยังไม่มีคำสั่ง'}
+ return ''}
+function foldLive(k){const b=document.querySelector('#tab_ctl [data-fk="ctl:'+k+'"]');if(b)foldSum(b,foldInfo('ctl',k))}
+// BMS parameters by subject: [heading, test, values named on the closed heading]
+const PSEC=[['บาลานซ์',(n,u)=>/balance|^bal\b|^bal\./i.test(n),{'Balance start':'เริ่มที่'}],
+ ['แรงดัน',(n,u)=>u==='V',{'Cell OVP':'ตัดบน','Cell UVP':'ตัดล่าง'}],
+ ['อุณหภูมิ',(n,u)=>/C$/.test(u),{'Charge OTP':'ชาร์จไม่เกิน','Charge high temp':'ชาร์จไม่เกิน'}],
+ ['ความจุและ SOC',(n,u)=>u==='Ah'||u==='%',{'Capacity':'','Design capacity':'','Nominal capacity':''}],
+ ['กระแสและเวลาหน่วง',()=>true,{'Max charge I':'ชาร์จ','Max discharge I':'จ่าย','Charge OC':'ชาร์จ','Discharge OC':'จ่าย'}]],PSEC_ORDER=[1,0,4,2,3];
+function foldParams(body,fam){const rows=[...body.querySelectorAll('.prm')];if(rows.length<6)return;
+ const G=PSEC.map(()=>[]);rows.forEach(r=>{const b=r.querySelector('[data-p],[data-q]'),j=b.dataset.p!=null,p=j?JKP[+b.dataset.p]:(BMS_PARAMS[fam]||[])[+b.dataset.q],n=j?p[0]:p[1],u=j?p[2]:p[3];G[PSEC.findIndex(q=>q[1](n,u))].push({r,n,u})});
+ const at=document.createElement('div');rows[0].before(at);
+ PSEC_ORDER.forEach(g=>{if(!G[g].length)return;const q=PSEC[g],box=document.createElement('div');box.className='psec';
+  const v=G[g].filter(x=>x.n in q[2]).map(x=>{const i=x.r.querySelector('input').defaultValue;return i?(q[2][x.n]+' '+(+i)).trim()+' '+x.u:''}).filter(Boolean);
+  at.appendChild(box);foldMake(box,'h4',q[0]+' ('+G[g].length+')','p:'+q[0],G[g].map(x=>x.r),v.join(' · '))})}
+function foldTab(root,tab,fam){const L=[...root.children].filter(e=>e.classList.contains('card')).map(e=>({e,h:e.querySelector(':scope>h3,:scope>.row>h3')})).filter(x=>x.h&&!FOLD_KEEP.includes(x.h.textContent.trim()));if(L.length<3)return;
+ L.forEach(({e,h})=>{const t=h.textContent.replace(/^[^\p{L}]+/u,'').trim(),k=t.split(' · ')[0].replace(/\s*\(.*$/,'').trim(),row=h.parentNode!==e?h.parentNode:null;h.remove();
+  if(row){if(k==='บลูทูธของแต่ละลูก')row.remove();else row.style.justifyContent='flex-end'}
+  const kids=[...e.childNodes];e.classList.add('fold');foldMake(e,'h3',t.replace(/ \(ใช้ตั้งค่า\)$/,'').replace(/^(สวิตช์ MOS) · BMS [^·]*?(?= ·|$)/,'$1'),tab+':'+k,kids,foldInfo(tab,k));
+  if(k==='พารามิเตอร์ BMS')foldParams(e.querySelector('.fold-b'),fam)});
+ const a=document.createElement('div');a.className='fold-all';a.innerHTML='<button type="button" class="ghost"></button>';L[0].e.before(a);
+ a.firstChild.onclick=()=>{const v=!!a.firstChild.dataset.v,B=[...root.querySelectorAll('.fold-h')].filter(b=>!v||!b.closest('.psec'));foldPut(B.map(b=>b.dataset.fk),v);B.forEach(b=>foldShow(b,v));foldAllTxt(root)};foldAllTxt(root)}
+function renderCtl(){const k0=ctlKey,ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.fk;renderCtl0();if(ctlKey!==k0){const d=((latest[cur.id]||{}).data)||{};foldTab($('tab_ctl'),'ctl',d.cfg&&d.cfg.fam);restoreTyped();const b=$('jkcBtn');if(b)b.onclick=()=>jkcAsk(+b.dataset.a);jkcPaint();if(fk){const f=[...document.querySelectorAll('#tab_ctl [data-fk]')].find(x=>x.dataset.fk===fk);if(f)f.focus({preventScroll:true})}}}
 function renderCtl0(){if(pick)setTimeout(renderPicker,0);const l=latest[cur.id],d=l&&l.data||{},c=d.cfg,x=derive(l,dset(cur));
  const PK=packsOf(d);let pkS=null;if(PK){if(packSel==null||!PK.some(p=>p.a===packSel))packSel=PK[0].a;pkS=PK.find(p=>p.a===packSel)}
  const BT=c&&c.bt||{},BTM=pkS?BT[pkS.a]:null,RO=!!PK&&d.busm===1&&!BTM,J=pkS?pkS.jk:d.jk,PA=pkS?{a:pkS.a}:{};
