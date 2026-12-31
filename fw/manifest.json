@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-31T15:58:15+07:00",
-  "notes": "บอร์ด S3 / จอ 4.0\" 2.10.2: ค้นหาบลูทูธของแบตแต่ละลูกได้ครบแม้มีอุปกรณ์อื่นอยู่เยอะ ไม่ต้องพึ่งชื่อ BMS ลองซ้ำเอง บอกผลทีละตัว เลือกเองได้ และไม่เขียนค่าลงผิดลูก",
+  "updated": "2026-12-31T16:39:20+07:00",
+  "notes": "บอร์ด S3 / จอ 4.0\" 2.10.3: จับคู่บลูทูธกับแบตแต่ละลูกได้ครบแม้มีอุปกรณ์อื่นอยู่เยอะ รองรับโมดูลบลูทูธ JK รุ่นใหม่ ไม่ต้องพึ่งชื่อ BMS เลือกเองได้ และไม่เขียนค่าลงผิดลูก",
   "boards": {
     "s3": {
-      "version": "2.10.2",
-      "url": "fw/2.10.2/BATTLAB_S3_APP_UPDATE.bin",
-      "size": 1500208,
-      "sha256": "92b7d91001140274abac81082262a86c04285bf84a3e4e9d1ddaa44bc0a00bf1",
+      "version": "2.10.3",
+      "url": "fw/2.10.3/BATTLAB_S3_APP_UPDATE.bin",
+      "size": 1501216,
+      "sha256": "2356e101ce0188c445823a5c7ac9f7bca072cdfca47bd374be800e4361428ebc",
       "install": {
-        "url": "fw/2.10.2/BATTLAB_S3_BLEFIX_INSTALL.bin",
-        "size": 1565744,
-        "sha256": "f59db4e937010ed42a199f53a2daa2b122cbdb7cd18dfb137a585473647f01ab"
+        "url": "fw/2.10.3/BATTLAB_S3_BLEFIX_INSTALL.bin",
+        "size": 1566752,
+        "sha256": "1d4d563861e0b719b181164a5bdcf5e02d2c11509e75938d49ebdf14d340c022"
       },
-      "webtools": "fw/2.10.2/webtools-s3.json",
+      "webtools": "fw/2.10.3/webtools-s3.json",
       "title": "ESP32-S3 (BMS board)"
     },
     "cyd35": {
@@ -42,16 +42,16 @@
       "title": "Cloud Screen (CYD 3.5\")"
     },
     "es3c40": {
-      "version": "2.10.2",
-      "url": "fw/2.10.2/BATTLAB_ES3C40_APP_UPDATE.bin",
-      "size": 1755552,
-      "sha256": "4ea5e714fd9bd1a37ef509d1b2b76eac89816b398a1a6b4098940a45af787311",
+      "version": "2.10.3",
+      "url": "fw/2.10.3/BATTLAB_ES3C40_APP_UPDATE.bin",
+      "size": 1756528,
+      "sha256": "2f90f034eb3c2a1427008e5ecc83ab60e9ca17fd5ca2d7dca83f62de4f0c5d02",
       "install": {
-        "url": "fw/2.10.2/BATTLAB_ES3C40_INSTALL.bin",
-        "size": 1821088,
-        "sha256": "b32c427108eb9150bd8c5379dc8928f5c5d235182071fb246cc7d81bd97c6006"
+        "url": "fw/2.10.3/BATTLAB_ES3C40_INSTALL.bin",
+        "size": 1822064,
+        "sha256": "cdcf9fd054b77212d3616129b84a15c60eb5279b0ec5bb57561d1d1587cc2d09"
       },
-      "webtools": "fw/2.10.2/webtools-es3c40.json",
+      "webtools": "fw/2.10.3/webtools-es3c40.json",
       "title": "ES3C40 4.0\" (BMS screen, S3)"
     },
     "cloudscreen_es3c40": {
@@ -69,22 +69,22 @@
     }
   },
   "zip": {
-    "url": "fw/2.12.1/BATTLAB_v2.12.1-S3-2.10.2_FLASH_NO_PYTHON.zip",
-    "size": 19108501
+    "url": "fw/2.12.1/BATTLAB_v2.12.1-S3-2.10.3_FLASH_NO_PYTHON.zip",
+    "size": 19112282
   },
   "history": [
     {
       "version": "2.12.1",
       "date": "2026-12-31",
-      "notes": "บอร์ด S3 / จอ 4.0\" 2.10.2: ค้นหาบลูทูธของแบตแต่ละลูกได้ครบแม้มีอุปกรณ์อื่นอยู่เยอะ ไม่ต้องพึ่งชื่อ BMS ลองซ้ำเอง บอกผลทีละตัว เลือกเองได้ และไม่เขียนค่าลงผิดลูก",
+      "notes": "บอร์ด S3 / จอ 4.0\" 2.10.3: จับคู่บลูทูธกับแบตแต่ละลูกได้ครบแม้มีอุปกรณ์อื่นอยู่เยอะ รองรับโมดูลบลูทูธ JK รุ่นใหม่ ไม่ต้องพึ่งชื่อ BMS เลือกเองได้ และไม่เขียนค่าลงผิดลูก",
       "zip": {
-        "url": "fw/2.12.1/BATTLAB_v2.12.1-S3-2.10.2_FLASH_NO_PYTHON.zip",
-        "size": 19108501
+        "url": "fw/2.12.1/BATTLAB_v2.12.1-S3-2.10.3_FLASH_NO_PYTHON.zip",
+        "size": 19112282
       },
       "boards": {
         "s3": {
-          "app": "fw/2.10.2/BATTLAB_S3_APP_UPDATE.bin",
-          "install": "fw/2.10.2/BATTLAB_S3_BLEFIX_INSTALL.bin"
+          "app": "fw/2.10.3/BATTLAB_S3_APP_UPDATE.bin",
+          "install": "fw/2.10.3/BATTLAB_S3_BLEFIX_INSTALL.bin"
         },
         "cyd35": {
           "app": "fw/2.10.1/BATTLAB_CYD35_APP_UPDATE.bin",
@@ -95,8 +95,8 @@
           "install": "fw/2.12.1/BATTLAB_CLOUDSCREEN_INSTALL.bin"
         },
         "es3c40": {
-          "app": "fw/2.10.2/BATTLAB_ES3C40_APP_UPDATE.bin",
-          "install": "fw/2.10.2/BATTLAB_ES3C40_INSTALL.bin"
+          "app": "fw/2.10.3/BATTLAB_ES3C40_APP_UPDATE.bin",
+          "install": "fw/2.10.3/BATTLAB_ES3C40_INSTALL.bin"
         },
         "cloudscreen_es3c40": {
           "app": "fw/2.12.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",

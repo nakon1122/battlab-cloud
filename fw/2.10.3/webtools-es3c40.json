@@ -1,6 +1,6 @@
 {
   "name": "BATTLAB ES3C40 4.0\" (BMS screen, S3)",
-  "version": "2.10.2",
+  "version": "2.10.3",
   "new_install_prompt_erase": true,
   "builds": [
     {
