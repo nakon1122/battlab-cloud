@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-27T20:34:42+07:00",
-  "notes": "Cloud Screen 2.12.1: แบตลูกหลัก (JK DIP 0) แสดงเป็น Master แทน #15 และเรียงไว้อันแรก",
+  "updated": "2026-12-31T15:58:15+07:00",
+  "notes": "บอร์ด S3 / จอ 4.0\" 2.10.2: ค้นหาบลูทูธของแบตแต่ละลูกได้ครบแม้มีอุปกรณ์อื่นอยู่เยอะ ไม่ต้องพึ่งชื่อ BMS ลองซ้ำเอง บอกผลทีละตัว เลือกเองได้ และไม่เขียนค่าลงผิดลูก",
   "boards": {
     "s3": {
-      "version": "2.10.1",
-      "url": "fw/2.10.1/BATTLAB_S3_APP_UPDATE.bin",
-      "size": 1496192,
-      "sha256": "e0eb5d669ff270b89faa962fad3d97018132e150c3c0d9d7d898c445adcb076d",
+      "version": "2.10.2",
+      "url": "fw/2.10.2/BATTLAB_S3_APP_UPDATE.bin",
+      "size": 1500208,
+      "sha256": "92b7d91001140274abac81082262a86c04285bf84a3e4e9d1ddaa44bc0a00bf1",
       "install": {
-        "url": "fw/2.10.1/BATTLAB_S3_BLEFIX_INSTALL.bin",
-        "size": 1561728,
-        "sha256": "0cd9974710c30e47ebcbbe46b0f70fc4641b9738d885ea3423098677a3d47ac1"
+        "url": "fw/2.10.2/BATTLAB_S3_BLEFIX_INSTALL.bin",
+        "size": 1565744,
+        "sha256": "f59db4e937010ed42a199f53a2daa2b122cbdb7cd18dfb137a585473647f01ab"
       },
-      "webtools": "fw/2.10.1/webtools-s3.json",
+      "webtools": "fw/2.10.2/webtools-s3.json",
       "title": "ESP32-S3 (BMS board)"
     },
     "cyd35": {
@@ -42,16 +42,16 @@
       "title": "Cloud Screen (CYD 3.5\")"
     },
     "es3c40": {
-      "version": "2.10.1",
-      "url": "fw/2.10.1/BATTLAB_ES3C40_APP_UPDATE.bin",
-      "size": 1751584,
-      "sha256": "a176e8f50787565f3fcb27cda5d3c6d1973928834769da23075ff83171f92b35",
+      "version": "2.10.2",
+      "url": "fw/2.10.2/BATTLAB_ES3C40_APP_UPDATE.bin",
+      "size": 1755552,
+      "sha256": "4ea5e714fd9bd1a37ef509d1b2b76eac89816b398a1a6b4098940a45af787311",
       "install": {
-        "url": "fw/2.10.1/BATTLAB_ES3C40_INSTALL.bin",
-        "size": 1817120,
-        "sha256": "b1f49e8979d89f7557664845d1375602205566c983ed7861a5618fc745e2cb64"
+        "url": "fw/2.10.2/BATTLAB_ES3C40_INSTALL.bin",
+        "size": 1821088,
+        "sha256": "b32c427108eb9150bd8c5379dc8928f5c5d235182071fb246cc7d81bd97c6006"
       },
-      "webtools": "fw/2.10.1/webtools-es3c40.json",
+      "webtools": "fw/2.10.2/webtools-es3c40.json",
       "title": "ES3C40 4.0\" (BMS screen, S3)"
     },
     "cloudscreen_es3c40": {
@@ -69,22 +69,22 @@
     }
   },
   "zip": {
-    "url": "fw/2.12.1/BATTLAB_v2.12.1_FLASH_NO_PYTHON.zip",
-    "size": 19093278
+    "url": "fw/2.12.1/BATTLAB_v2.12.1-S3-2.10.2_FLASH_NO_PYTHON.zip",
+    "size": 19108501
   },
   "history": [
     {
       "version": "2.12.1",
-      "date": "2026-12-27",
-      "notes": "Cloud Screen 2.12.1: แบตลูกหลัก (JK DIP 0) แสดงเป็น Master แทน #15 และเรียงไว้อันแรก",
+      "date": "2026-12-31",
+      "notes": "บอร์ด S3 / จอ 4.0\" 2.10.2: ค้นหาบลูทูธของแบตแต่ละลูกได้ครบแม้มีอุปกรณ์อื่นอยู่เยอะ ไม่ต้องพึ่งชื่อ BMS ลองซ้ำเอง บอกผลทีละตัว เลือกเองได้ และไม่เขียนค่าลงผิดลูก",
       "zip": {
-        "url": "fw/2.12.1/BATTLAB_v2.12.1_FLASH_NO_PYTHON.zip",
-        "size": 19093278
+        "url": "fw/2.12.1/BATTLAB_v2.12.1-S3-2.10.2_FLASH_NO_PYTHON.zip",
+        "size": 19108501
       },
       "boards": {
         "s3": {
-          "app": "fw/2.10.1/BATTLAB_S3_APP_UPDATE.bin",
-          "install": "fw/2.10.1/BATTLAB_S3_BLEFIX_INSTALL.bin"
+          "app": "fw/2.10.2/BATTLAB_S3_APP_UPDATE.bin",
+          "install": "fw/2.10.2/BATTLAB_S3_BLEFIX_INSTALL.bin"
         },
         "cyd35": {
           "app": "fw/2.10.1/BATTLAB_CYD35_APP_UPDATE.bin",
@@ -95,8 +95,8 @@
           "install": "fw/2.12.1/BATTLAB_CLOUDSCREEN_INSTALL.bin"
         },
         "es3c40": {
-          "app": "fw/2.10.1/BATTLAB_ES3C40_APP_UPDATE.bin",
-          "install": "fw/2.10.1/BATTLAB_ES3C40_INSTALL.bin"
+          "app": "fw/2.10.2/BATTLAB_ES3C40_APP_UPDATE.bin",
+          "install": "fw/2.10.2/BATTLAB_ES3C40_INSTALL.bin"
         },
         "cloudscreen_es3c40": {
           "app": "fw/2.12.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
@@ -188,34 +188,6 @@
         "cloudscreen_es3c40": {
           "app": "fw/2.11.0/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
           "install": "fw/2.11.0/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin"
-        }
-      }
-    },
-    {
-      "version": "2.10.1",
-      "date": "2026-11-13",
-      "notes": "2.10.1: new board ES3C40P 4.0\" (ESP32-S3, capacitive touch) - BMS screen with RS485 + Cloud Screen",
-      "zip": null,
-      "boards": {
-        "s3": {
-          "app": "fw/2.10.1/BATTLAB_S3_APP_UPDATE.bin",
-          "install": "fw/2.10.1/BATTLAB_S3_BLEFIX_INSTALL.bin"
-        },
-        "cyd35": {
-          "app": "fw/2.10.1/BATTLAB_CYD35_APP_UPDATE.bin",
-          "install": "fw/2.10.1/BATTLAB_CYD35_INSTALL.bin"
-        },
-        "cloudscreen": {
-          "app": "fw/2.9.3/BATTLAB_CLOUDSCREEN_APP_UPDATE.bin",
-          "install": "fw/2.9.3/BATTLAB_CLOUDSCREEN_INSTALL.bin"
-        },
-        "es3c40": {
-          "app": "fw/2.10.1/BATTLAB_ES3C40_APP_UPDATE.bin",
-          "install": "fw/2.10.1/BATTLAB_ES3C40_INSTALL.bin"
-        },
-        "cloudscreen_es3c40": {
-          "app": "fw/2.10.1/BATTLAB_ES3C40_CLOUDSCREEN_APP_UPDATE.bin",
-          "install": "fw/2.10.1/BATTLAB_ES3C40_CLOUDSCREEN_INSTALL.bin"
         }
       }
     }
